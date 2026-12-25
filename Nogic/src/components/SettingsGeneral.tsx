@@ -1,23 +1,14 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { disable, enable, isEnabled } from "@tauri-apps/plugin-autostart";
 import { cn } from "@/lib/utils";
 import { SettingsToggle } from "./SettingsToggle.tsx";
-import { useSettings, type Theme } from "@/contexts/SettingsContext.tsx";
+import { SettingsNogicBrain } from "./SettingsNogicBrain.tsx";
+import { SettingsAppearanceSection } from "./SettingsAppearanceSection.tsx";
+import { SettingsLanguageSection } from "./SettingsLanguageSection.tsx";
+import { SettingsRegionSection } from "./SettingsRegionSection.tsx";
+import { Section, ToggleGroup } from "./SettingsSection.tsx";
+import { useSettings } from "@/contexts/SettingsContext.tsx";
 import { useTranslation } from "react-i18next";
-
-const THEMES: ReadonlyArray<{ value: Theme; key: string }> = [
-  { value: "system", key: "windowsTheme" },
-  { value: "light", key: "light" },
-  { value: "dark", key: "dark" },
-];
-
-const LANGUAGES = [
-  "English",
-  "Français",
-  "العربية",
-  "Español",
-  "Português",
-] as const;
 
 const SHORTCUTS = [
   { key: "newChat", keys: ["Ctrl", "N"] },
@@ -27,53 +18,16 @@ const SHORTCUTS = [
   { key: "openSettings", keys: ["Ctrl", ","] },
 ] as const;
 
-interface SectionProps {
-  title: string;
-  description?: string;
-  children: ReactNode;
-}
-
-function Section({ title, description, children }: SectionProps) {
-  return (
-    <section>
-      <h3 className="text-sec font-medium text-[var(--text-primary)]">{title}</h3>
-      {description ? (
-        <p className="mt-0.5 text-meta text-[var(--text-secondary)]">
-          {description}
-        </p>
-      ) : null}
-      {children}
-    </section>
-  );
-}
-
-/** Group several switch rows behind quiet shared dividers. */
-function ToggleGroup({ children }: { children: ReactNode }) {
-  return (
-    <div className="mt-2 divide-y divide-[var(--border)] border-y border-[var(--border)]">
-      {children}
-    </div>
-  );
-}
-
 export function SettingsGeneral() {
   const {
-    theme,
-    setTheme,
-    language,
-    setLanguage,
     showSources,
     setShowSources,
     sendWithEnter,
     setSendWithEnter,
-    userName,
-    setUserName,
     enableShortcuts,
     setEnableShortcuts,
     persona,
     setPersona,
-    auto_save_prompts,
-    setAutoSavePrompts,
   } = useSettings();
   const { t } = useTranslation();
   const [launchOnStartup, setLaunchOnStartup] = useState(false);
@@ -107,51 +61,13 @@ export function SettingsGeneral() {
   };
 
   return (
-    <div className="space-y-7">
-      <Section title={t("settings.appearance")} description={t("settings.appearanceDescription")}>
-        <div
-          role="group"
-          aria-label="Appearance"
-          className="mt-3 inline-flex rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] p-0.5"
-        >
-          {THEMES.map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              aria-pressed={theme === option.value}
-              onClick={() => setTheme(option.value)}
-              className={cn(
-                "rounded px-3 py-1 text-sec transition-colors duration-[120ms]",
-                theme === option.value
-                  ? "bg-[var(--accent-subtle)] text-[var(--accent)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
-              )}
-            >
-              {t(`settings.${option.key}`)}
-            </button>
-          ))}
-        </div>
-        <div className="mt-4">
-          <label
-            htmlFor="settings-user-name"
-            className="text-sec font-medium text-[var(--text-primary)]"
-          >
-            {t("settings.yourName")}
-          </label>
-          <p className="mt-0.5 text-meta text-[var(--text-secondary)]">
-            {t("settings.yourNameDescription")}
-          </p>
-          <input
-            id="settings-user-name"
-            type="text"
-            value={userName}
-            onChange={(event) => setUserName(event.target.value)}
-            className="mt-2 block w-full rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sec text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)] focus:ring-2 focus:ring-[var(--focus)]"
-          />
-        </div>
-      </Section>
+    <div>
+      <SettingsAppearanceSection />
 
-      <Section title={t("settings.aiPersona")}>
+      <Section
+        title={t("settings.aiPersona")}
+        description={t("settings.aiPersonaDesc")}
+      >
         <label
           htmlFor="settings-persona"
           className="sr-only"
@@ -163,55 +79,23 @@ export function SettingsGeneral() {
           rows={3}
           value={persona}
           onChange={(event) => setPersona(event.target.value)}
-          placeholder="e.g., You are a strict academic tutor. Always answer in French."
-          className="mt-2 block w-full resize-y rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sec text-[var(--text-primary)] outline-none placeholder:text-[var(--text-tertiary)] focus:border-[var(--border-strong)] focus:ring-2 focus:ring-[var(--focus)]"
+          placeholder={t("settings.aiPersonaPlaceholder")}
+          className="w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-tertiary)] focus:border-[var(--accent)] focus:outline-none"
         />
         <button
           type="button"
           onClick={() => setPersona("")}
-          className="mt-1 block text-meta text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="mt-1 block text-meta text-[var(--accent)] hover:text-[var(--text-primary)]"
         >
-          {t("settings.resetToDefault", "Reset to default")}
+          {t("settings.resetToDefault")}
         </button>
-        <p className="mt-0.5 text-meta text-[var(--text-secondary)]">
-          Customize how the AI speaks to you. Leave blank for the default Nogic landscape architect persona.
-        </p>
       </Section>
 
-      <Section title="AI Settings">
-        <ToggleGroup>
-          <SettingsToggle
-            label="Auto-save frequent prompts to Library"
-            checked={auto_save_prompts}
-            onChange={setAutoSavePrompts}
-          />
-        </ToggleGroup>
-      </Section>
+      <SettingsNogicBrain />
 
-      <Section title={t("settings.language")} description={t("settings.chooseLanguage", "Choose the language for the interface.")}>
-        <div
-          role="group"
-          aria-label="Language"
-          className="mt-3 flex flex-wrap gap-2"
-        >
-          {LANGUAGES.map((option) => (
-            <button
-              key={option}
-              type="button"
-              aria-pressed={language === option}
-              onClick={() => setLanguage(option)}
-              className={cn(
-                "rounded-md border px-3 py-1 text-sec transition-colors duration-[120ms]",
-                language === option
-                  ? "border-[var(--accent)] bg-[var(--accent-subtle)] text-[var(--accent)]"
-                  : "border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]",
-              )}
-            >
-              {option}
-            </button>
-          ))}
-        </div>
-      </Section>
+      <SettingsLanguageSection />
+
+      <SettingsRegionSection />
 
       <Section title={t("settings.answers")}>
         <ToggleGroup>

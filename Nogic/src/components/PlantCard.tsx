@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Pill } from "./Pill.tsx";
 
 /** Latin binomials stay LTR in JetBrains Mono, isolated so they never break RTL flow. */
@@ -22,23 +23,19 @@ export interface Plant {
   /** Verbatim quote. Never invent: use the TODO placeholder until sourced. */
   quote: string;
   verified: boolean;
+  verification: PlantVerification;
 }
+
+export type PlantVerification = "verified" | "gbif" | "unverified";
 
 export interface PlantLabels {
   verified: string;
+  gbif: string;
   unverified: string;
   water: string;
   sun: string;
   source: string;
 }
-
-export const DEFAULT_PLANT_LABELS: PlantLabels = {
-  verified: "Verified",
-  unverified: "Unverified",
-  water: "Water",
-  sun: "Sun",
-  source: "Source",
-};
 
 /**
  * Bulk-imported rows may carry several ` | `-joined provenance URLs.
@@ -73,11 +70,12 @@ interface PlantCardProps {
 
 export function PlantCard({
   plant,
-  labels = DEFAULT_PLANT_LABELS,
+  labels,
   defaultOpen = false,
   selected = false,
   onSelectionChange,
 }: PlantCardProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(defaultOpen);
 
   // Imported rows may leave trait or name fields blank. Treat whitespace as
@@ -88,72 +86,94 @@ export function PlantCard({
   const sun = plant.sun.trim();
   const quote = plant.quote.trim();
   const sourceUrl = primarySourceUrl(plant.sourceUrl);
+  const cardLabels: PlantLabels = labels ?? {
+    verified: t("plants.verified"),
+    gbif: t("plants.verifiedByGbif"),
+    unverified: t("plants.unverified"),
+    water: t("plants.water"),
+    sun: t("plants.sun"),
+    source: t("plants.source"),
+  };
+  const verificationLabel = cardLabels[plant.verification];
+  const verificationVariant =
+    plant.verification === "verified"
+      ? "accent"
+      : plant.verification === "gbif"
+        ? "gbif"
+        : "warning";
 
   return (
-    <li className={selected ? "rounded-lg ring-1 ring-[var(--accent)]" : undefined}>
+    <li>
       <div
-        className={cn(
-          "rounded-lg border transition-colors",
-          open ? "border-border bg-elevated shadow-quiet" : "border-transparent hover:bg-muted",
-        )}
+        className={`overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] ${
+          selected ? "ring-1 ring-[var(--accent)]" : ""
+        }`}
       >
-        <div className="flex w-full items-center gap-x-2 rounded-lg px-3 py-2">
-          {onSelectionChange && (
-            <input
-              type="checkbox"
-              checked={selected}
-              aria-label={`Select ${common || latin} for comparison`}
-              onChange={(event) => onSelectionChange(event.target.checked)}
-              onClick={(event) => event.stopPropagation()}
-              className="accent-[var(--accent)]"
-            />
-          )}
+        <div className="flex items-center justify-between p-3 hover:bg-[var(--bg-muted)]/50">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            {onSelectionChange && (
+              <input
+                type="checkbox"
+                checked={selected}
+                aria-label={t("plants.selectForComparison", {
+                  name: common || latin,
+                })}
+                onChange={(event) => onSelectionChange(event.target.checked)}
+                onClick={(event) => event.stopPropagation()}
+                className="accent-[var(--accent)]"
+              />
+            )}
+            <button
+              type="button"
+              aria-expanded={open}
+              onClick={() => setOpen((current) => !current)}
+              className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 text-start text-sm"
+            >
+              <Latin>{latin}</Latin>
+              {common && <span className="text-secondary">{common}</span>}
+              <Pill variant={verificationVariant}>{verificationLabel}</Pill>
+              {water && (
+                <span className="text-secondary">
+                  {cardLabels.water}: {water}
+                </span>
+              )}
+            </button>
+          </div>
           <button
             type="button"
-            aria-expanded={open}
-            onClick={() => setOpen((o) => !o)}
-            className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 text-start text-body"
-          >
-            <Latin>{latin}</Latin>
-            {common && (
-              <>
-                <span className="text-tertiary">·</span>
-                <span>{common}</span>
-              </>
+            aria-label={t(
+              open ? "plants.collapseDetails" : "plants.expandDetails",
             )}
-            <span className="text-tertiary">·</span>
-            <Pill variant={plant.verified ? "accent" : "warning"}>
-              {plant.verified ? labels.verified : labels.unverified}
-            </Pill>
-            {water && (
-              <>
-                <span className="text-tertiary">·</span>
-                <span className="text-secondary">
-                  {labels.water}: {water}
-                </span>
-              </>
+            aria-expanded={open}
+            onClick={() => setOpen((current) => !current)}
+            className="ml-2 shrink-0 rounded-md p-1 text-secondary hover:bg-[var(--bg-muted)]"
+          >
+            {open ? (
+              <ChevronUp size={16} aria-hidden="true" />
+            ) : (
+              <ChevronDown size={16} aria-hidden="true" />
             )}
           </button>
         </div>
 
         {open && (
-          <div className="space-y-3 border-t border-border px-3 pb-3 pt-3 text-sec">
+          <div className="border-t border-[var(--border)] p-4 text-sm text-secondary">
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
               {water && (
                 <>
-                  <dt className="text-secondary">{labels.water}</dt>
+                  <dt>{cardLabels.water}</dt>
                   <dd>{water}</dd>
                 </>
               )}
               {sun && (
                 <>
-                  <dt className="text-secondary">{labels.sun}</dt>
+                  <dt>{cardLabels.sun}</dt>
                   <dd>{sun}</dd>
                 </>
               )}
               {sourceUrl && (
                 <>
-                  <dt className="text-secondary">{labels.source}</dt>
+                  <dt>{cardLabels.source}</dt>
                   <dd className="min-w-0">
                     {sourceLabel(sourceUrl)}{" "}
                     <a
@@ -161,7 +181,7 @@ export function PlantCard({
                       target="_blank"
                       rel="noreferrer"
                       dir="ltr"
-                      className="inline-block max-w-full break-all rounded-md font-mono text-meta text-accent hover:underline"
+                      className="inline-block max-w-full break-all rounded-md font-mono text-meta text-[var(--accent)] hover:underline"
                       style={{ unicodeBidi: "isolate" }}
                     >
                       {sourceUrl}
@@ -171,7 +191,7 @@ export function PlantCard({
               )}
             </dl>
             {quote && (
-              <blockquote className="border-s-2 border-border-strong ps-3 italic text-secondary">
+              <blockquote className="mt-3 border-s-2 border-[var(--border-strong)] ps-3 italic text-secondary">
                 <span dir="ltr" style={{ unicodeBidi: "isolate" }}>
                   {quote}
                 </span>

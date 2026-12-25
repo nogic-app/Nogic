@@ -1,13 +1,16 @@
 """Convert assistant Markdown into export-ready formatting.
 
-The model answers with ``**bold**``, ``*italic*``, lists, and escaped
-characters. PDF export needs ReportLab paragraph markup; Word export needs
-runs. Both conversions live here so ``export_engine.py`` stays small.
+The model answers with ``**bold**``, ``*italic*``, links, lists, code spans,
+tables, and horizontal rules. PDF export needs ReportLab paragraph markup,
+Word export needs runs, and PPTX needs real bold/italic/hyperlink runs. The
+block parsing and inline spans live here so every renderer behaves the same
+and no Markdown marker ever reaches a document as literal text.
 """
 
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 from xml.sax.saxutils import escape
 
 _ESCAPE_RE = re.compile(r"\\([\\`*_{}\[\]()#+\-.!>~|])")
@@ -17,8 +20,31 @@ _ORDERED_RE = re.compile(r"^\s*(\d+)[.)]\s+(.*)$")
 _CHECKBOX_RE = re.compile(r"^\s*(?:[-*+]\s*)?\[(?P<checked>[ xX]?)\]\s*(.*)$")
 _HR_RE = re.compile(r"^\s*([-*_])(?:\s*\1){2,}\s*$")
 _QUOTE_RE = re.compile(r"^\s*>\s?(.*)$")
-_LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
-_INLINE_CODE_RE = re.compile(r"`([^`\n]+)`")
+_TABLE_ROW_RE = re.compile(r"^\s*\|(.+?)\|\s*$")
+_TABLE_RULE_RE = re.compile(
+    r"^\s*\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$"
+)
+_INLINE_RE = re.compile(
+    r"(?P<link>\[(?P<label>[^\]]+)\]\((?P<url>https?://[^)\s]+)\))"
+    r"|(?P<code>`(?P<code_text>[^`\n]+)`)"
+    r"|(?P<bolditalic>\*\*\*(?P<bi>[^*\n]+)\*\*\*)"
+    r"|(?P<bold>\*\*(?P<b>[^*\n]+)\*\*)"
+    r"|(?P<bold_underscore>__(?P<bu>[^_\n]+)__)"
+    r"|(?P<italic>\*(?P<i>[^*\n]+)\*)"
+    r"|(?P<italic_underscore>(?<![\w])_(?P<iu>[^_\n]+)_(?![\w]))"
+    r"|(?P<rule>-{3,})"
+)
+
+
+@dataclass(frozen=True)
+class Span:
+    """One inline run with the formatting a renderer needs."""
+
+    text: str
+    bold: bool = False
+    italic: bool = False
+    code: bool = False
+    href: str | None = None
 
 
 def _normalize_markdown(text: str) -> str:
@@ -26,7 +52,7 @@ def _normalize_markdown(text: str) -> str:
     normalized = str(text).replace("\r\n", "\n").replace("\r", "\n")
     normalized = _ESCAPE_RE.sub(r"\1", normalized)
     normalized = re.sub(
-        r"(?<=\S)\s*(?=[-*+\u2022]\s+(?:\[[ xX]\]\s*)?\S)",
+        r"(?<=\S)[ \t]+(?=[-*+\u2022](?![-*+\u2022])\s+(?:\[[ xX]\]\s*)?\S)",
         "\n",
         normalized,
     )
@@ -34,16 +60,34 @@ def _normalize_markdown(text: str) -> str:
 
 
 def _markdown_lines(text: str) -> list[tuple[str, bool]]:
-    """Strip block syntax; return ``(line, is_heading)`` pairs."""
+    """Strip block syntax; return ``(line, is_heading)`` pairs.
+
+    Horizontal rules disappear, list markers become readable bullets, table
+    rows become ``cell · cell`` lines, and heading markers become the heading
+    flag so each renderer can style the line itself.
+    """
     lines: list[tuple[str, bool]] = []
     in_fence = False
     for raw in _normalize_markdown(text).split("\n"):
         line = raw.rstrip()
-        if line.strip().startswith("```"):
+        stripped = line.strip()
+        if stripped.startswith("```"):
             in_fence = not in_fence
             continue
         if in_fence:
             lines.append((line, False))
+            continue
+        if not stripped:
+            lines.append(("", False))
+            continue
+        if _TABLE_RULE_RE.match(line):
+            continue
+        table = _TABLE_ROW_RE.match(line)
+        if table:
+            cells = [cell.strip() for cell in table.group(1).split("|")]
+            cells = [cell for cell in cells if cell]
+            if cells:
+                lines.append((" \u00b7 ".join(cells), False))
             continue
         if _HR_RE.match(line):
             continue
@@ -72,47 +116,74 @@ def _markdown_lines(text: str) -> list[tuple[str, bool]]:
     return lines
 
 
+def _plain_spans(text: str) -> list[Span]:
+    """Plain text with unmatched markers removed so nothing leaks through."""
+    text = text.replace("`", "")
+    text = re.sub(r"\*+", "", text)
+    return [Span(text)] if text else []
+
+
+def inline_spans(text: str) -> list[Span]:
+    """Split one line of Markdown into styled, escaped-free spans."""
+    spans: list[Span] = []
+    position = 0
+    for match in _INLINE_RE.finditer(text):
+        if match.start() > position:
+            spans.extend(_plain_spans(text[position : match.start()]))
+        if match.group("label") is not None:
+            spans.append(Span(match.group("label"), href=match.group("url")))
+        elif match.group("code_text") is not None:
+            spans.append(Span(match.group("code_text"), code=True))
+        elif match.group("bi") is not None:
+            spans.append(Span(match.group("bi"), bold=True, italic=True))
+        elif match.group("b") is not None:
+            spans.append(Span(match.group("b"), bold=True))
+        elif match.group("bu") is not None:
+            spans.append(Span(match.group("bu"), bold=True))
+        elif match.group("i") is not None:
+            spans.append(Span(match.group("i"), italic=True))
+        elif match.group("iu") is not None:
+            spans.append(Span(match.group("iu"), italic=True))
+        # A bare ``---`` run is decorative; it never reaches the output.
+        position = match.end()
+    if position < len(text):
+        spans.extend(_plain_spans(text[position:]))
+    return [span for span in spans if span.text]
+
+
+def clean_blocks(text: str) -> str:
+    """Apply block-level Markdown but keep inline markup for rich renderers."""
+    return "\n".join(line for line, _ in _markdown_lines(text))
+
+
 def _pdf_inline(text: str) -> str:
-    """Convert inline Markdown in already-escaped text to ReportLab markup."""
-    codes: list[str] = []
-
-    def stash(match: re.Match[str]) -> str:
-        codes.append(match.group(1))
-        return f"\x00{len(codes) - 1}\x00"
-
-    text = _INLINE_CODE_RE.sub(stash, text)
-
-    def link(match: re.Match[str]) -> str:
-        label = match.group(1)
-        url = match.group(2).replace('"', "&quot;")
-        return f'<link href="{url}" color="#4A6B4E">{label}</link>'
-
-    text = _LINK_RE.sub(link, text)
-    text = re.sub(r"\*\*\*(.+?)\*\*\*", r"<b><i>\1</i></b>", text)
-    text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
-    text = re.sub(r"\*\*(.+)$", r"<b>\1</b>", text)
-    text = re.sub(r"\\?\*\\?\*", "", text)
-    text = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<i>\1</i>", text)
-    text = re.sub(r"(?<![\w])__(.+?)__(?![\w])", r"<b>\1</b>", text)
-    text = re.sub(r"(?<![\w])_(.+?)_(?![\w])", r"<i>\1</i>", text)
-    for index, code in enumerate(codes):
-        text = text.replace(
-            f"\x00{index}\x00", f'<font name="Amiri">{code}</font>'
-        )
-    return text
+    """Convert inline spans into ReportLab paragraph markup."""
+    parts: list[str] = []
+    for span in inline_spans(text):
+        value = escape(span.text)
+        if span.href:
+            href = escape(span.href, {'"': "&quot;"})
+            value = f'<link href="{href}" color="#4A6B4E">{value}</link>'
+        if span.code:
+            value = f'<font name="Courier">{value}</font>'
+        if span.italic:
+            value = f"<i>{value}</i>"
+        if span.bold:
+            value = f"<b>{value}</b>"
+        parts.append(value)
+    return "".join(parts)
 
 
 def clean_markdown(text: str) -> str:
     """Turn assistant Markdown into ReportLab paragraph markup.
 
-    ``**bold**`` becomes ``<b>``, ``*italic*`` becomes ``<i>``, list markers
-    become bullets, code spans retain the Unicode font, links stay clickable, and raw
-    escape characters are removed.
+    ``**bold**`` becomes ``<b>``, ``*italic*`` becomes ``<i>``, code spans use
+    a monospace font, links stay clickable, tables flatten to readable lines,
+    and horizontal rules are dropped.
     """
     blocks: list[str] = []
     for line, is_heading in _markdown_lines(text):
-        safe = _pdf_inline(escape(line))
-        safe = re.sub(r"\\?\*", "", safe)
+        safe = _pdf_inline(line)
         if line.startswith("\u2022 "):
             safe = f"&#160;&#160;{safe}"
         if is_heading and safe.strip():
@@ -121,52 +192,31 @@ def clean_markdown(text: str) -> str:
     return "<br/>".join(blocks)
 
 
-def _docx_line_runs(line: str) -> list[tuple[str, bool, bool]]:
-    """Split one Markdown line into ``(text, bold, italic)`` runs."""
-    runs: list[tuple[str, bool, bool]] = []
-    bold = False
-    italic = False
-    buffer: list[str] = []
-
-    def flush() -> None:
-        if buffer:
-            runs.append(("".join(buffer), bold, italic))
-            buffer.clear()
-
-    index = 0
-    while index < len(line):
-        if line.startswith("**", index):
-            flush()
-            bold = not bold
-            index += 2
-        elif line[index] == "*":
-            flush()
-            italic = not italic
-            index += 1
-        elif line[index] == "`":
-            flush()
-            end = line.find("`", index + 1)
-            if end == -1:
-                buffer.append(line[index])
-                index += 1
-            else:
-                runs.append((line[index + 1 : end], bold, italic))
-                index = end + 1
-        else:
-            buffer.append(line[index])
-            index += 1
-    flush()
-    return runs
+def markdown_spans(text: str) -> list[Span]:
+    """Split Markdown into styled spans; ``\\n`` marks a line break."""
+    spans: list[Span] = []
+    for position, (line, is_heading) in enumerate(_markdown_lines(text)):
+        if position > 0:
+            spans.append(Span("\n"))
+        line_spans = inline_spans(line)
+        if is_heading:
+            line_spans = [
+                Span(span.text, True, span.italic, span.code, span.href)
+                for span in line_spans
+            ]
+        spans.extend(line_spans)
+    return spans
 
 
 def markdown_runs(text: str) -> list[tuple[str, bool, bool]]:
-    """Split Markdown into runs for python-docx (``\\n`` marks a line break)."""
-    runs: list[tuple[str, bool, bool]] = []
-    for position, (line, is_heading) in enumerate(_markdown_lines(text)):
-        if position > 0:
-            runs.append(("\n", False, False))
-        line_runs = _docx_line_runs(line)
-        if is_heading:
-            line_runs = [(value, True, ital) for value, _, ital in line_runs]
-        runs.extend(line_runs)
-    return runs
+    """Split Markdown into ``(text, bold, italic)`` runs for simple callers."""
+    return [(span.text, span.bold, span.italic) for span in markdown_spans(text)]
+
+
+def clean(text: str) -> str:
+    """Return plain text for renderers without rich-text runs (PPTX fallback)."""
+    lines = clean_blocks(text).split("\n")
+    plain = "\n".join(
+        "".join(span.text for span in inline_spans(line)) for line in lines
+    )
+    return re.sub(r"[ \t]{2,}", " ", plain)

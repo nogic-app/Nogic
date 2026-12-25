@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listenSidecar as listen } from "@/sidecarEvents.ts";
+import i18n from "@/i18n.ts";
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -56,7 +57,9 @@ export function requestSidecar<T = unknown>(
             settle(() => {
               if (validate && !validate(payload.data)) {
                 reject(
-                  new Error(`The sidecar returned an invalid ${action} response.`),
+                  new Error(
+                    i18n.t("errors.invalidSidecarResponse", { action }),
+                  ),
                 );
                 return;
               }
@@ -68,7 +71,7 @@ export function requestSidecar<T = unknown>(
                 new Error(
                   typeof payload.error === "string"
                     ? payload.error
-                    : `The sidecar could not complete ${action}.`,
+                    : i18n.t("errors.sidecarAction", { action }),
                 ),
               ),
             );
@@ -81,7 +84,10 @@ export function requestSidecar<T = unknown>(
         }
         stopListening = unlisten;
         timer = window.setTimeout(
-          () => settle(() => reject(new Error(`The sidecar did not answer ${action}.`))),
+          () =>
+            settle(() =>
+              reject(new Error(i18n.t("errors.sidecarTimeout", { action }))),
+            ),
           timeoutMs,
         );
         await invoke("send_to_sidecar", {

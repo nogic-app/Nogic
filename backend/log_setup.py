@@ -14,7 +14,7 @@ def log_directory() -> Path:
 
 
 def today_log_path() -> Path:
-    return log_directory() / f"sidecar-{date.today().isoformat()}.log"
+    return log_directory() / f"nogic-{date.today().isoformat()}.log"
 
 
 class DailySidecarHandler(TimedRotatingFileHandler):

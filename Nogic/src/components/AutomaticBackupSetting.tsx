@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { requestSidecar } from "../sidecarRequest.ts";
+import { useTranslation } from "react-i18next";
 
 type AutoBackupFrequency = "off" | "daily" | "weekly" | "monthly";
 
@@ -30,6 +31,7 @@ function isSuccessfulAction(value: unknown): value is { success: true } {
 }
 
 export function AutomaticBackupSetting() {
+  const { t } = useTranslation();
   const [frequency, setFrequency] = useState<AutoBackupFrequency>("weekly");
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -90,27 +92,27 @@ export function AutomaticBackupSetting() {
   }
 
   return (
-    <div className="mt-4 max-w-sm">
+    <div className="mt-4 grid w-full grid-cols-[minmax(0,1fr)_168px] items-center gap-x-4">
       <label
         htmlFor="auto-backup-frequency"
-        className="block text-sec text-[var(--text-primary)]"
+        className="mb-0 mt-0 block text-sm font-semibold text-[var(--text-primary)]"
       >
-        Automatic Backups
+        {t("backup.title")}
       </label>
       <select
         id="auto-backup-frequency"
         value={frequency}
         onChange={(event) => void saveFrequency(event.target.value)}
         disabled={!settingsLoaded || isSaving}
-        className="mt-2 block w-full rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sec text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)] focus:ring-2 focus:ring-[var(--focus)] disabled:cursor-not-allowed disabled:opacity-60"
+        className="col-start-2 row-span-2 mt-0 block w-full rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sec text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)] focus:ring-2 focus:ring-[var(--focus)] disabled:cursor-not-allowed disabled:opacity-60"
       >
-        <option value="off">Off</option>
-        <option value="daily">Daily</option>
-        <option value="weekly">Weekly</option>
-        <option value="monthly">Monthly</option>
+        <option value="off">{t("backup.frequencyOff")}</option>
+        <option value="daily">{t("backup.frequencyDaily")}</option>
+        <option value="weekly">{t("backup.frequencyWeekly")}</option>
+        <option value="monthly">{t("backup.frequencyMonthly")}</option>
       </select>
-      <p className="mt-1 text-meta text-[var(--text-secondary)]">
-        Auto-backups are saved in your Nogic data folder.
+      <p className="col-start-1 row-start-2 mb-0 mt-0 text-sm text-[var(--text-secondary)]">
+        {t("backup.savedLocation")}
       </p>
       {error ? (
         <p role="alert" className="mt-2 text-meta text-[var(--danger)]">

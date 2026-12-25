@@ -2,15 +2,24 @@
 
 import base64
 import io
+import logging
 from pathlib import Path
 from typing import Any
 
+import pdfplumber
+import pypdf
 from PIL import Image
 
-MAX_IMAGE_PIXELS = 256
+MAX_IMAGE_PIXELS = 512
 MAX_ATTACHMENT_BYTES = 25 * 1024 * 1024
-TEXT_ATTACHMENT_TYPES = {".pdf", ".docx", ".xlsx"}
+TEXT_ATTACHMENT_TYPES = {".pdf", ".docx", ".xlsx", ".txt", ".md"}
 IMAGE_ATTACHMENT_TYPES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp"}
+PDF_PARSE_ERROR = (
+    "The document could not be parsed (it may be too complex or corrupted)."
+)
+logger = logging.getLogger(__name__)
+
+pypdf.overwrite_configuration(stream_parsing_work_maximum_count=100_000_000)
 
 
 def chunk_text(text: str, max_chars: int = 6000) -> list[str]:
@@ -35,10 +44,18 @@ def chunk_text(text: str, max_chars: int = 6000) -> list[str]:
 
 
 def _extract_pdf(path: Path) -> str:
-    import pymupdf
-
-    with pymupdf.open(path) as document:
-        return "\n".join(page.get_text() for page in document)
+    try:
+        with path.open("rb") as source:
+            document = pypdf.PdfReader(source)
+            return "\n".join(page.extract_text() or "" for page in document.pages)
+    except pypdf.errors.LimitReachedError:
+        logger.warning("pypdf reached its stream limit for %s; trying pdfplumber.", path)
+        try:
+            with pdfplumber.open(path) as document:
+                return "\n".join(page.extract_text() or "" for page in document.pages)
+        except Exception:
+            logger.exception("Could not parse PDF attachment %s with pdfplumber.", path)
+            return PDF_PARSE_ERROR
 
 
 def _extract_docx(path: Path) -> str:
@@ -84,8 +101,10 @@ def _excel_markdown(path: Path) -> list[str]:
 
 
 def extract_document_chunks(path: Path, max_chars: int = 6000) -> list[str]:
-    """Extract PDF/Word/Excel content and return bounded Q&A chunks."""
+    """Extract supported document content and return bounded Q&A chunks."""
     suffix = path.suffix.lower()
+    if suffix in {".txt", ".md"}:
+        return chunk_text(path.read_text(encoding="utf-8-sig"), max_chars)
     if suffix == ".pdf":
         return chunk_text(_extract_pdf(path), max_chars)
     if suffix == ".docx":
@@ -96,6 +115,20 @@ def extract_document_chunks(path: Path, max_chars: int = 6000) -> list[str]:
             chunks.extend(chunk_text(sheet, max_chars))
         return chunks
     return []
+
+
+def has_text_attachments(
+    attachments: list[dict[str, object]] | None,
+) -> bool:
+    """Return whether the saved attachment list includes a text document."""
+    for attachment in attachments or []:
+        file_type = attachment.get("type")
+        if (
+            isinstance(file_type, str)
+            and f".{file_type.lower()}" in TEXT_ATTACHMENT_TYPES
+        ):
+            return True
+    return False
 
 
 def prepare_image(path: Path) -> dict[str, Any]:

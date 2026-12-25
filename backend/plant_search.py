@@ -6,8 +6,8 @@ import re
 import unicodedata
 from typing import Any
 
-from runtime_paths import DATA_DIR
 from plant_scoring import MAX_RESULTS, sun_targets, water_targets
+from runtime_paths import DATA_DIR
 
 PLANTS_PATH = os.path.join(DATA_DIR, "plants.json")
 ENCODING = "utf-8"
@@ -69,8 +69,8 @@ STOP_WORDS = {
     "what", "when", "where", "which", "who", "why", "with", "you",
     "au", "aux", "avec", "ce", "ces", "dans", "de", "des", "du", "elle",
     "en", "et", "il", "je", "la", "le", "les", "leur", "lui", "ma",
-    "mais", "me", "mes", "moi", "mon", "ne", "nos", "notre", "nous",
-    "on", "ou", "par", "pas", "pour", "qu", "que", "qui", "sa", "se",
+    "mais", "mes", "moi", "mon", "ne", "nos", "notre", "nous",
+    "ou", "par", "pas", "pour", "qu", "que", "qui", "sa", "se",
     "ses", "son", "sur", "ta", "te", "tes", "toi", "ton", "tu", "un",
     "une", "vos", "votre", "vous", "sol", "quel", "quelle",
     "quels", "quelles",
@@ -187,6 +187,65 @@ def _name_phrases(plant: dict[str, Any]) -> set[str]:
     return {name for name in names if name}
 
 
+def _name_in_text(name: str, text: str) -> bool:
+    """True when a normalized plant name appears as a whole phrase in text."""
+    return re.search(
+        rf"(?<![a-z0-9]){re.escape(name)}(?![a-z0-9])", text
+    ) is not None
+
+
+def _named_plants(
+    query: str, plants: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Return plants explicitly named inside a natural-language question.
+
+    A question like "Tell me about Arbutus unedo, including water needs" names
+    a species but is not itself a name phrase, so the exact-phrase check alone
+    lets generic words such as "water" and "sun" dominate the ranking. Finding
+    the species before trait matching keeps the requested plant first.
+    """
+    normalized = _normalize(query)
+    found: list[tuple[int, dict[str, Any]]] = []
+    for plant in plants:
+        positions = [
+            normalized.find(name)
+            for name in _name_phrases(plant)
+            if _name_in_text(name, normalized)
+        ]
+        if positions:
+            found.append((min(positions), plant))
+    found.sort(key=lambda item: item[0])
+    return [plant for _, plant in found]
+
+
+def _mentions_unknown_plant_name(
+    query: str, plants: list[dict[str, Any]]
+) -> bool:
+    """Detect a scientific-looking binomial that is not in the table.
+
+    The refusal cases pair a real genus with an unknown epithet (for example
+    "Ceratonia nogicae07"). Without this guard the genus token alone would
+    fuzzy-match Ceratonia siliqua and the app would answer instead of refusing.
+    """
+    known_names: set[str] = set()
+    known_genera: set[str] = set()
+    for plant in plants:
+        known_names.update(_name_phrases(plant))
+        latin = _phrase(str(plant.get("latin_name", "")))
+        if latin:
+            known_genera.add(latin.split()[0])
+    words = re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ-]+", query)
+    for first, second in zip(words, words[1:]):
+        if not first[:1].isupper() or not second[:1].islower():
+            continue
+        candidate = _phrase(f"{first} {second}")
+        if candidate in known_names:
+            continue
+        if candidate.split()[0] in known_genera:
+            return True
+    return False
+
+
 def _haystack(plant: dict[str, Any]) -> set[str]:
     return _tokens(
         " ".join(
@@ -256,6 +315,13 @@ def search_plants(
     if exact:
         return exact[:cap]
 
+    named = _named_plants(query, plants)
+    if named:
+        return named[:cap]
+
+    if _mentions_unknown_plant_name(query, plants):
+        return []
+
     groups = _query_groups(query)
     if not groups:
         return plants[:cap]
@@ -273,6 +339,11 @@ def search_plants(
     # keeps the curated table order for equal relevance.
     scored.sort(key=lambda item: (item[0], item[1]), reverse=True)
     return [plant for _, _, plant in scored[:cap]]
+
+
+def is_unknown_plant_name(query: str) -> bool:
+    """True when a query names a binomial species absent from the table."""
+    return _mentions_unknown_plant_name(query, load_plants())
 
 
 def is_plant_query(query: str) -> bool:

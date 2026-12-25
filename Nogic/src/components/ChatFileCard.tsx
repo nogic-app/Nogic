@@ -7,7 +7,10 @@ import { openGeneratedFilePath } from "@/generatedFile.ts";
 import { requestSidecar } from "@/sidecarRequest.ts";
 import type { ChatMessage } from "@/WorkspaceContent.tsx";
 import type { SkillTag } from "@/components/Composer.tsx";
-import type { MemoTemplateType } from "@/memoTemplates.ts";
+import {
+  isMemoTemplateType,
+  type MemoTemplateType,
+} from "@/memoTemplates.ts";
 
 function generatedFileType(
   filePath: string,
@@ -17,18 +20,21 @@ function generatedFileType(
   const extension = filePath.split(".").pop()?.toLowerCase();
   if (extension === "docx") return "DOCX";
   if (extension === "xlsx") return "XLSX";
+  if (extension === "pptx") return "PPTX";
   return "PDF";
 }
 
 function fileSkill(fileType: GeneratedFileType): SkillTag | null {
   if (fileType === "DOCX") return "word";
   if (fileType === "XLSX") return "excel";
+  if (fileType === "PPTX") return "pptx";
   return "pdf";
 }
 
 function typeForSkill(skill: SkillTag): GeneratedFileType {
   if (skill === "word") return "DOCX";
   if (skill === "excel") return "XLSX";
+  if (skill === "pptx") return "PPTX";
   return "PDF";
 }
 
@@ -59,7 +65,8 @@ interface ChatFileCardProps {
     prompt: string,
     skill: SkillTag,
     templateType?: MemoTemplateType | null,
-  ) => void;
+    failedMessageId?: string,
+  ) => void | Promise<void>;
 }
 
 export function ChatFileCard({
@@ -74,7 +81,14 @@ export function ChatFileCard({
       : typeForSkill(previousUser?.skill ?? "pdf")
   );
   const retrySkill = previousUser?.skill ?? fileSkill(fileType);
-  const templateType = message.template_type ?? previousUser?.template_type;
+  const templateType = isMemoTemplateType(message.template_type)
+    ? message.template_type
+    : isMemoTemplateType(previousUser?.template_type)
+      ? previousUser.template_type
+      : undefined;
+  const retryTemplateType = isMemoTemplateType(previousUser?.template_type)
+    ? previousUser.template_type
+    : undefined;
   if (message.file_path) {
     return (
       <GeneratedFileCard
@@ -85,11 +99,11 @@ export function ChatFileCard({
         templateType={templateType}
         status="success"
         onRetry={
-          retrySkill && previousUser
+          retrySkill && previousUser && message.persistedId
             ? () => onRetry(
                 previousUser.content,
                 retrySkill,
-                previousUser.template_type,
+                retryTemplateType,
               )
             : undefined
         }
@@ -114,11 +128,12 @@ export function ChatFileCard({
       status="error"
       errorMessage={message.content}
       onRetry={
-        retrySkill
+        retrySkill && message.persistedId
           ? () => onRetry(
               previousUser.content,
               retrySkill,
-              previousUser.template_type,
+              retryTemplateType,
+              message.persistedId,
             )
           : undefined
       }

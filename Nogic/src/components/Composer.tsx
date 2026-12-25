@@ -8,22 +8,20 @@ import {
 } from "react";
 import {
   ChevronDown,
-  Globe,
-  Layers,
   Square,
 } from "lucide-react";
 import type { ChatModes } from "@/chatModes.ts";
 import { useSettings } from "@/contexts/SettingsContext.tsx";
 import { useTranslation } from "react-i18next";
-import { FilePill, type FileAttachment } from "./FilePill.tsx";
+import type { FileAttachment } from "./FilePill.tsx";
+import { AttachmentCard } from "./AttachmentCard.tsx";
+import { ComposerModeToggles } from "./ComposerModeToggles.tsx";
 import { ComposerMenu } from "./ComposerMenu.tsx";
 import { AttachedSkillPill } from "./AttachedSkillPill.tsx";
-import { PromptLibrary } from "./PromptLibrary.tsx";
-import { open } from "@tauri-apps/plugin-dialog";
+import { message, open } from "@tauri-apps/plugin-dialog";
 import { invoke } from "@tauri-apps/api/core";
-import type { MemoTemplateType } from "@/memoTemplates.ts";
 
-export type SkillTag = "pdf" | "word" | "excel";
+export type SkillTag = "pdf" | "word" | "excel" | "pptx";
 
 interface ComposerProps {
   text: string;
@@ -35,11 +33,8 @@ interface ComposerProps {
     modes: ChatModes,
     attachments: FileAttachment[],
     skill: SkillTag | null,
-    templateType?: MemoTemplateType,
   ) => void;
   onStop: () => void;
-  /** Retained for the workspace capability contract; images are not a composer skill. */
-  supportsVision: boolean;
   modelCapabilities: string[] | null;
   /** False when the active Ollama model reports no thinking capability. */
   supportsThinking: boolean;
@@ -48,17 +43,21 @@ interface ComposerProps {
 }
 
 const MAX_LINES = 6;
-
-const TOGGLE_BASE =
-  "flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-sec transition-colors";
-const TOGGLE_INACTIVE =
-  "border-[var(--border)] text-secondary hover:bg-[var(--bg-muted)] hover:text-primary";
-const TOGGLE_ACTIVE =
-  "border-[var(--accent)] bg-[var(--accent-subtle)] text-[var(--accent)]";
-
-function toggleClass(active: boolean): string {
-  return `${TOGGLE_BASE} ${active ? TOGGLE_ACTIVE : TOGGLE_INACTIVE}`;
-}
+const ATTACHMENT_EXTENSIONS = [
+  "pdf",
+  "docx",
+  "xlsx",
+  "txt",
+  "md",
+  "jpg",
+  "jpeg",
+  "png",
+  "webp",
+  "mp3",
+  "wav",
+  "m4a",
+  "ogg",
+];
 
 export function Composer({
   text,
@@ -68,7 +67,6 @@ export function Composer({
   isStreaming,
   onSend,
   onStop,
-  supportsVision,
   modelCapabilities,
   supportsThinking,
   notice,
@@ -80,8 +78,6 @@ export function Composer({
   const [isWeb, setIsWeb] = useState<boolean>(false);
   const [isThink, setIsThink] = useState<boolean>(false);
   const [attachedSkill, setAttachedSkill] = useState<SkillTag | null>(null);
-  const [attachedTemplateType, setAttachedTemplateType] =
-    useState<MemoTemplateType>();
 
   useEffect(() => {
     if (supportsThinking) return;
@@ -116,22 +112,18 @@ export function Composer({
       },
       attachments,
       attachedSkill,
-      attachedTemplateType,
     );
     onAttachmentsChange([]);
     setAttachedSkill(null);
-    setAttachedTemplateType(undefined);
   };
 
-  const attachFile = async (imagesOnly: boolean) => {
+  const attachFile = async () => {
     try {
       const selected = await open({
         multiple: false,
         filters: [{
-          name: imagesOnly ? "Images" : "Documents",
-          extensions: imagesOnly
-            ? ["png", "jpg", "jpeg", "gif", "webp"]
-            : ["pdf", "txt", "docx", "xlsx", "xls", "csv"],
+          name: "Supported files",
+          extensions: ATTACHMENT_EXTENSIONS,
         }],
       });
       if (typeof selected !== "string") return;
@@ -144,7 +136,10 @@ export function Composer({
       ]);
     } catch (error) {
       console.error("Failed to save the attached file.", error);
-      window.alert(`Nogic could not save that file: ${String(error)}`);
+      await message(t("errors.saveFile", { error: String(error) }), {
+        title: "Error",
+        kind: "error",
+      });
     }
   };
 
@@ -168,13 +163,14 @@ export function Composer({
 
   return (
     <div className="w-full">
-      <div className="rounded-lg border border-border bg-elevated shadow-quiet transition-shadow focus-within:border-border-strong focus-within:shadow-[0_0_0_2px_var(--focus)]">
+      <div className="mx-auto w-full max-w-4xl rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 shadow-sm">
         {attachments.length > 0 && (
           <div className="flex flex-wrap gap-2 px-4 pt-3">
             {attachments.map((file) => (
-              <FilePill
+              <AttachmentCard
                 key={file.path}
                 file={file}
+                compact
                 onRemove={() => onAttachmentsChange(
                   attachments.filter((item) => item.path !== file.path),
                 )}
@@ -185,11 +181,7 @@ export function Composer({
         {attachedSkill && (
           <AttachedSkillPill
             skill={attachedSkill}
-            templateType={attachedTemplateType}
-            onRemove={() => {
-              setAttachedSkill(null);
-              setAttachedTemplateType(undefined);
-            }}
+            onRemove={() => setAttachedSkill(null)}
           />
         )}
         <textarea
@@ -201,51 +193,27 @@ export function Composer({
           placeholder={t("composer.placeholder")}
           onChange={(e) => onTextChange(e.target.value)}
           onKeyDown={onKeyDown}
-          className="block w-full resize-none bg-transparent px-4 pb-1 pt-3 text-body text-primary placeholder:text-tertiary focus:outline-none"
+          className="block w-full resize-none bg-transparent px-1 pb-2 pt-1 text-body text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
         />
-        <div className="flex items-center justify-between gap-2 px-2 pb-2">
+        <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1">
             <ComposerMenu
               attachLabel={t("composer.attach")}
-              supportsVision={supportsVision}
-              onAttachFile={(imagesOnly) => void attachFile(imagesOnly)}
-              onSelectSkill={(skill, templateType) => {
-                setAttachedSkill(skill);
-                setAttachedTemplateType(templateType);
-              }}
+              onAttachFile={() => void attachFile()}
+              onSelectSkill={setAttachedSkill}
             />
-            <PromptLibrary value={text} onChange={onTextChange} />
-            <button
-              type="button"
-              aria-label="DeepThink"
-              aria-pressed={supportsThinking && isDeepThink}
-              disabled={!supportsThinking}
-              title={
-                supportsThinking
-                  ? undefined
-                  : "This model does not support reasoning."
-              }
-              onClick={() => setIsDeepThink((active) => !active)}
-              className={`${toggleClass(supportsThinking && isDeepThink)} disabled:cursor-not-allowed disabled:opacity-50`}
-            >
-              <Layers size={14} aria-hidden="true" />
-              DeepThink
-            </button>
-            <button
-              type="button"
-              aria-label="Web search"
-              aria-pressed={isWeb}
-              onClick={() => setIsWeb((active) => !active)}
-              className={toggleClass(isWeb)}
-            >
-              <Globe size={14} aria-hidden="true" />
-              Web
-            </button>
+            <ComposerModeToggles
+              supportsThinking={supportsThinking}
+              isDeepThink={isDeepThink}
+              onDeepThinkChange={setIsDeepThink}
+              isWeb={isWeb}
+              onWebChange={setIsWeb}
+            />
           </div>
           <div className="flex shrink-0 items-center gap-1">
             <div className="relative">
               <select
-                aria-label="Reasoning mode"
+                aria-label={t("composer.reasoningMode")}
                 value={supportsThinking && isThink ? "think" : "fast"}
                 onChange={(event) => setIsThink(supportsThinking && event.target.value === "think")}
                 className={`h-8 cursor-pointer appearance-none rounded-md border ps-2.5 pe-7 text-sec transition-colors focus:outline-none focus-visible:border-[var(--border-strong)] ${
@@ -255,9 +223,9 @@ export function Composer({
                 }`}
               >
                 <option value="fast" className="bg-[var(--bg-elevated)] text-[var(--text-primary)]">
-                  Fast
+                  {t("composer.fastMode")}
                 </option>
-                <option value="think" disabled={!supportsThinking} className="bg-[var(--bg-elevated)] text-[var(--text-primary)] disabled:opacity-50">Think</option>
+                <option value="think" disabled={!supportsThinking} className="bg-[var(--bg-elevated)] text-[var(--text-primary)] disabled:opacity-50">{t("composer.thinkMode")}</option>
               </select>
               <ChevronDown
                 size={12}
@@ -267,13 +235,18 @@ export function Composer({
             </div>
             <button
               type="button"
-              aria-label={isStreaming ? "Stop generating" : t("composer.send")}
+              aria-label={isStreaming ? t("sidebar.stopGenerating") : t("composer.send")}
+              title={isStreaming ? t("sidebar.stopGenerating") : undefined}
               disabled={!isStreaming && !canSend}
               onClick={isStreaming ? onStop : send}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-white transition-opacity hover:opacity-90 disabled:opacity-40"
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-opacity hover:opacity-90 disabled:opacity-40 ${
+                isStreaming
+                  ? "bg-[var(--danger)] text-[var(--on-accent)]"
+                  : "bg-[var(--fill)] text-on-accent"
+              }`}
             >
               {isStreaming ? (
-                <Square size={16} fill="currentColor" aria-hidden="true" />
+                <Square size={13} fill="currentColor" aria-hidden="true" />
               ) : (
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path
@@ -289,6 +262,9 @@ export function Composer({
           </div>
         </div>
       </div>
+      <p className="mt-2 text-center text-[11px] text-[var(--text-tertiary)]">
+        {t("composer.localWebAssurance")}
+      </p>
       {notice && <p className="mt-2 text-sec text-secondary">{notice}</p>}
       {attachedSkill && !supportsThinking && (
         <p className="mt-2 text-meta text-[var(--warning)]">

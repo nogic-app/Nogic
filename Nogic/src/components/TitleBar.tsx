@@ -2,8 +2,11 @@ import { useEffect, useState } from "react";
 import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { Copy, Minus, Square, X } from "lucide-react";
+import logoIcon from "@/assets/logo-icon.png";
+import { useTranslation } from "react-i18next";
 
 export function TitleBar() {
+  const { t } = useTranslation();
   const [appWindow, setAppWindow] = useState<ReturnType<typeof getCurrentWindow> | null>(null);
   const [isMaximized, setIsMaximized] = useState(false);
 
@@ -74,22 +77,28 @@ export function TitleBar() {
 
   return (
     <header
-      className="relative z-[60] flex h-8 shrink-0 items-center justify-between bg-bg px-2"
+      className="relative z-[60] flex h-8 shrink-0 items-center justify-between border-b border-[var(--border)] bg-[var(--bg-side)] px-2"
     >
       <div
         data-tauri-drag-region
         className="absolute inset-0 h-full w-full"
       />
-      <img
-        src="/app-icon.png"
-        alt="Nogic"
-        className="pointer-events-none h-4 w-4 object-contain"
-      />
+      <div className="relative z-10 flex h-full items-center gap-2 px-2">
+        <img
+          src={logoIcon}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none h-4 w-4 object-contain"
+        />
+        <span className="text-sm font-medium lowercase text-[var(--text-primary)]">
+          nogic
+        </span>
+      </div>
       <div className="relative z-10 flex h-full items-center">
         <button
           type="button"
-          aria-label="Minimize"
-          title="Minimize"
+          aria-label={t("titleBar.minimize")}
+          title={t("titleBar.minimize")}
           disabled={!appWindow}
           className="flex h-full w-11 items-center justify-center text-secondary transition-colors hover:bg-[var(--bg-muted)] hover:text-primary"
           onClick={() => void minimize()}
@@ -112,10 +121,10 @@ export function TitleBar() {
         </button>
         <button
           type="button"
-          aria-label="Close"
-          title="Close"
+          aria-label={t("titleBar.close")}
+          title={t("titleBar.close")}
           disabled={!appWindow}
-          className="flex h-full w-11 items-center justify-center text-secondary transition-colors hover:bg-[var(--danger)] hover:text-[var(--bg-elevated)]"
+          className="flex h-full w-11 items-center justify-center text-secondary transition-colors hover:bg-[var(--bg-muted)] hover:text-primary"
           onClick={() => void close()}
         >
           <X size={14} aria-hidden="true" />

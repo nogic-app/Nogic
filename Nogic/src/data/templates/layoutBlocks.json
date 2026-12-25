@@ -1,0 +1,238 @@
+[
+  {
+    "id": "title",
+    "name": "Title",
+    "description": "Centered title page with a large heading and optional subtitle.",
+    "applicable_to": ["pptx", "pdf", "docx"],
+    "slots": {
+      "heading": {"position": "center", "max_chars": 80},
+      "subtitle": {"position": "center_below", "max_chars": 180, "optional": true},
+      "author": {"position": "bottom_center", "max_chars": 80, "optional": true},
+      "date": {"position": "bottom_center", "optional": true}
+    }
+  },
+  {
+    "id": "section_divider",
+    "name": "Section Divider",
+    "description": "Quiet color field with a prominent section title.",
+    "applicable_to": ["pptx", "pdf", "docx"],
+    "slots": {
+      "background": {"position": "full", "style": "color_block"},
+      "heading": {"position": "center_left", "max_chars": 60},
+      "subtitle": {"position": "below_heading", "max_chars": 160, "optional": true}
+    }
+  },
+  {
+    "id": "hero_image_left",
+    "name": "Hero Image Left",
+    "description": "Large image on the left, heading and text on the right.",
+    "applicable_to": ["pptx", "pdf", "docx"],
+    "slots": {
+      "image": {"position": "left", "width_pct": 55},
+      "heading": {"position": "right_top", "max_chars": 60},
+      "body": {"position": "right_body", "max_chars": 400},
+      "caption": {"position": "right_bottom", "optional": true}
+    }
+  },
+  {
+    "id": "hero_image_right",
+    "name": "Hero Image Right",
+    "description": "Heading and text on the left, large supporting image on the right.",
+    "applicable_to": ["pptx", "pdf", "docx"],
+    "slots": {
+      "heading": {"position": "left_top", "max_chars": 60},
+      "body": {"position": "left_body", "max_chars": 400},
+      "caption": {"position": "left_bottom", "optional": true},
+      "image": {"position": "right", "width_pct": 55}
+    }
+  },
+  {
+    "id": "hero_image_full_bleed_overlay",
+    "name": "Hero Image Full Bleed + Overlay",
+    "description": "Full-page image with a readable title overlay.",
+    "applicable_to": ["pptx", "pdf"],
+    "slots": {
+      "image": {"position": "full", "required": true},
+      "overlay": {"position": "bottom", "style": "contrast_panel"},
+      "heading": {"position": "overlay", "max_chars": 70},
+      "caption": {"position": "overlay_bottom", "optional": true}
+    }
+  },
+  {
+    "id": "two_column_text",
+    "name": "Two-Column Text",
+    "description": "Paired text columns for parallel topics or concise narratives.",
+    "applicable_to": ["pptx", "pdf", "docx"],
+    "slots": {
+      "heading": {"position": "top", "max_chars": 70, "optional": true},
+      "left_heading": {"position": "left_top", "max_chars": 50},
+      "left_body": {"position": "left_body", "max_chars": 650},
+      "right_heading": {"position": "right_top", "max_chars": 50},
+      "right_body": {"position": "right_body", "max_chars": 650}
+    }
+  },
+  {
+    "id": "chart_left_bullets_right",
+    "name": "Chart Left, Bullets Right",
+    "description": "Chart on the left paired with concise findings on the right.",
+    "applicable_to": ["pptx", "pdf"],
+    "slots": {
+      "heading": {"position": "top", "max_chars": 65},
+      "chart": {"position": "left", "width_pct": 55},
+      "bullets": {"position": "right", "max_items": 5, "max_chars_each": 120},
+      "caption": {"position": "bottom", "optional": true}
+    }
+  },
+  {
+    "id": "chart_right_bullets_left",
+    "name": "Chart Right, Bullets Left",
+    "description": "Concise findings on the left paired with a chart on the right.",
+    "applicable_to": ["pptx", "pdf"],
+    "slots": {
+      "heading": {"position": "top", "max_chars": 65},
+      "bullets": {"position": "left", "max_items": 5, "max_chars_each": 120},
+      "chart": {"position": "right", "width_pct": 55},
+      "caption": {"position": "bottom", "optional": true}
+    }
+  },
+  {
+    "id": "full_width_chart",
+    "name": "Full-Width Chart",
+    "description": "Single large chart with a source-aware caption.",
+    "applicable_to": ["pptx", "pdf", "docx"],
+    "slots": {
+      "heading": {"position": "top", "max_chars": 65},
+      "chart": {"position": "center", "width_pct": 100},
+      "caption": {"position": "bottom", "max_chars": 240, "optional": true}
+    }
+  },
+  {
+    "id": "image_grid_2x2",
+    "name": "2x2 Image Grid",
+    "description": "Four evenly spaced images for a mood board or visual comparison.",
+    "applicable_to": ["pptx", "pdf", "docx"],
+    "slots": {
+      "heading": {"position": "top", "max_chars": 65, "optional": true},
+      "images": {"position": "grid_2x2", "count": 4},
+      "captions": {"position": "below_images", "max_chars_each": 90, "optional": true}
+    }
+  },
+  {
+    "id": "image_grid_3x2",
+    "name": "3x2 Image Grid",
+    "description": "Six images for a planting palette or material selection.",
+    "applicable_to": ["pptx", "pdf", "docx"],
+    "slots": {
+      "heading": {"position": "top", "max_chars": 65, "optional": true},
+      "images": {"position": "grid_3x2", "count": 6},
+      "captions": {"position": "below_images", "max_chars_each": 90, "optional": true}
+    }
+  },
+  {
+    "id": "plant_card_grid",
+    "name": "Plant Palette Cards",
+    "description": "Two to four plant cards with Latin name, common name, water need, sun exposure, and source.",
+    "applicable_to": ["pptx", "pdf"],
+    "slots": {
+      "heading": {"position": "top", "max_chars": 65},
+      "plants": {"position": "grid_2x2", "min_items": 2, "max_items": 4},
+      "latin_name_max_chars": 80,
+      "common_name_max_chars": 60,
+      "source_max_chars": 180
+    }
+  },
+  {
+    "id": "mood_board",
+    "name": "Mood Board",
+    "description": "2x2 or 3x2 image collage with white borders and quiet shadows.",
+    "applicable_to": ["pptx", "pdf"],
+    "slots": {
+      "heading": {"position": "top", "max_chars": 65, "optional": true},
+      "images": {"position": "grid_mood_board", "count": 6},
+      "captions": {"position": "below_images", "max_chars_each": 90, "optional": true}
+    }
+  },
+  {
+    "id": "pull_quote",
+    "name": "Big Pull Quote",
+    "description": "Centered, prominent quotation with optional attribution.",
+    "applicable_to": ["pptx", "pdf", "docx"],
+    "slots": {
+      "quote": {"position": "center", "max_chars": 260},
+      "attribution": {"position": "below_quote", "max_chars": 100, "optional": true},
+      "source": {"position": "bottom", "max_chars": 160, "optional": true}
+    }
+  },
+  {
+    "id": "numbered_steps",
+    "name": "Numbered Steps",
+    "description": "Vertical sequence of steps with concise labels and details.",
+    "applicable_to": ["pptx", "pdf", "docx"],
+    "slots": {
+      "heading": {"position": "top", "max_chars": 65},
+      "steps": {"position": "vertical_timeline", "min_items": 2, "max_items": 8},
+      "step_heading_max_chars": 55,
+      "step_body_max_chars": 180
+    }
+  },
+  {
+    "id": "stat_cards",
+    "name": "Stat Cards",
+    "description": "Two to four large figures with labels and short context.",
+    "applicable_to": ["pptx", "pdf", "docx"],
+    "slots": {
+      "heading": {"position": "top", "max_chars": 65},
+      "cards": {"position": "row", "min_items": 2, "max_items": 4},
+      "value_max_chars": 20,
+      "label_max_chars": 45,
+      "detail_max_chars": 120
+    }
+  },
+  {
+    "id": "comparison_table",
+    "name": "Comparison Table",
+    "description": "Structured comparison across two or three options.",
+    "applicable_to": ["pptx", "pdf", "docx"],
+    "slots": {
+      "heading": {"position": "top", "max_chars": 65},
+      "columns": {"position": "table", "min_count": 2, "max_count": 3},
+      "rows": {"position": "table_body", "max_count": 8},
+      "source": {"position": "bottom", "optional": true}
+    }
+  },
+  {
+    "id": "map_full_width",
+    "name": "Map",
+    "description": "Full-width map with location caption and visible attribution.",
+    "applicable_to": ["pptx", "pdf", "docx"],
+    "slots": {
+      "heading": {"position": "top", "max_chars": 65},
+      "map": {"position": "center", "width_pct": 100, "required": true},
+      "caption": {"position": "below_map", "max_chars": 180, "optional": true},
+      "attribution": {"position": "bottom", "max_chars": 180, "required": true}
+    }
+  },
+  {
+    "id": "legal_citation_block",
+    "name": "Legal Citation Block",
+    "description": "Verifiable legal quotation with source, article, and page reference.",
+    "applicable_to": ["pptx", "pdf", "docx"],
+    "slots": {
+      "heading": {"position": "top", "max_chars": 65, "optional": true},
+      "citation": {"position": "body", "max_chars": 220},
+      "quote": {"position": "body_below", "max_chars": 500},
+      "page_reference": {"position": "bottom", "max_chars": 80, "required": true}
+    }
+  },
+  {
+    "id": "credits_sources",
+    "name": "Credits / Sources",
+    "description": "Compact source list and attribution for text, data, and imagery.",
+    "applicable_to": ["pptx", "pdf", "docx"],
+    "slots": {
+      "heading": {"position": "top", "max_chars": 65},
+      "sources": {"position": "body", "max_items": 12, "max_chars_each": 240},
+      "attribution": {"position": "bottom", "max_chars": 240, "optional": true}
+    }
+  }
+]

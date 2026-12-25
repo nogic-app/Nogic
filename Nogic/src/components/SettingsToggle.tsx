@@ -5,6 +5,7 @@ interface SettingsToggleProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
   description?: string;
+  disabled?: boolean;
 }
 
 /**
@@ -16,13 +17,14 @@ export function SettingsToggle({
   checked,
   onChange,
   description,
+  disabled = false,
 }: SettingsToggleProps) {
   return (
     <div className="flex items-center justify-between gap-6 py-3">
       <div className="min-w-0">
         <p className="text-body text-[var(--text-primary)]">{label}</p>
         {description ? (
-          <p className="mt-0.5 text-meta text-[var(--text-secondary)]">
+          <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
             {description}
           </p>
         ) : null}
@@ -32,19 +34,21 @@ export function SettingsToggle({
         role="switch"
         aria-checked={checked}
         aria-label={label}
+        disabled={disabled}
         onClick={() => onChange(!checked)}
         className={cn(
           "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors duration-[120ms]",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]",
+          "disabled:cursor-not-allowed disabled:opacity-50",
           checked
-            ? "border-[var(--accent)] bg-[var(--accent)]"
+            ? "border-[var(--fill)] bg-[var(--fill)]"
             : "border-[var(--border-strong)] bg-[var(--bg-muted)]",
         )}
       >
         <span
           aria-hidden="true"
           className={cn(
-            "inline-block h-3.5 w-3.5 rounded-full bg-[var(--bg-elevated)] shadow-quiet transition-transform duration-[120ms]",
+            "inline-block h-3.5 w-3.5 rounded-full bg-[var(--text-primary)] shadow-quiet transition-transform duration-[120ms]",
             checked ? "translate-x-[17px]" : "translate-x-[3px]",
           )}
         />

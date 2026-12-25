@@ -5,7 +5,6 @@ from __future__ import annotations
 import os
 import unicodedata
 
-
 FORMAT_LABELS = {
     "pdf": "PDF",
     "word": "Word",

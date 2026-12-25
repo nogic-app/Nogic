@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 from pathlib import Path
 
-from PyInstaller.utils.hooks import collect_all, collect_submodules
+from PyInstaller.utils.hooks import collect_submodules
 
 backend_dir = Path(SPECPATH)
 data_dir = backend_dir / "data"
@@ -11,35 +11,52 @@ fonts_dir = data_dir / "fonts"
 bundled_data = [
     (str(item), "data")
     for item in data_dir.iterdir()
-    if item.name not in {"laws_backup", "fonts"}
+    if item.name not in {"laws_backup", "fonts", "books", "image_cache"}
 ]
+template_data = (
+    str(backend_dir.parent / "Nogic" / "src" / "data" / "templates"),
+    "data/templates",
+)
+# Tier-2 chart template PNGs live beside the backend modules.
+asset_data = (str(backend_dir / "assets"), "assets")
 font_data = [(str(item), "data/fonts") for item in fonts_dir.iterdir()]
 app_icon = backend_dir.parent / "Nogic" / "public" / "app-icon.png"
 
 hidden_imports = [
-    "pymupdf",
+    # pdfplumber loads its PDFium renderer lazily when OCR needs page images.
+    "pypdfium2",
+    "pdfplumber",
+    "pypdf",
     "reportlab",
     "docx",
     "duckduckgo_search",
     "ollama",
     "openpyxl",
+    "pptx",
+    "matplotlib",
+    "seaborn",
     "session_logger",
+    # The Scribe worker downloads and runs faster-whisper models locally.
+    "faster_whisper",
+    "ctranslate2",
+    "huggingface_hub",
+    "tokenizers",
+    "onnxruntime",
+    "av",
 ]
 hidden_imports.extend(collect_submodules("duckduckgo_search"))
-pymupdf_datas, pymupdf_binaries, pymupdf_hiddenimports = collect_all(
-    "pymupdf"
-)
+hidden_imports.extend(collect_submodules("faster_whisper"))
 a = Analysis(
     [str(backend_dir / "main.py")],
     pathex=[str(backend_dir)],
-    binaries=[*pymupdf_binaries],
     datas=[
         *bundled_data,
+        template_data,
+        asset_data,
         *font_data,
         (str(app_icon), "data"),
-        *pymupdf_datas,
     ],
-    hiddenimports=[*hidden_imports, *pymupdf_hiddenimports],
+    hiddenimports=hidden_imports,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],

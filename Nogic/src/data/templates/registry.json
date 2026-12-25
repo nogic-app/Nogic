@@ -1,0 +1,1211 @@
+{
+  "pdf": [
+    {
+      "id": "pdf_default_memo",
+      "name": "Default Memo",
+      "description": "Standard site memo with cover, conversation findings, and sources.",
+      "keywords": [
+        "memo",
+        "default"
+      ],
+      "design_token": "earthy_organic",
+      "blocks": [
+        "title",
+        "two_column_text",
+        "legal_citation_block",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_client_summary",
+      "name": "Client Summary",
+      "description": "Plain-language client recommendations with concise site and plant context.",
+      "keywords": [
+        "client",
+        "summary",
+        "brief",
+        "proposal"
+      ],
+      "design_token": "french_editorial",
+      "blocks": [
+        "title",
+        "two_column_text",
+        "stat_cards",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_legal_reference",
+      "name": "Legal Reference",
+      "description": "Focused legal articles, citations, quotations, and page references.",
+      "keywords": [
+        "legal",
+        "law",
+        "laws",
+        "article",
+        "citation",
+        "regulation",
+        "reference"
+      ],
+      "design_token": "academic_serif",
+      "blocks": [
+        "title",
+        "legal_citation_block",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_checklist",
+      "name": "Checklist",
+      "description": "Procedural checklist with clear steps and relevant legal constraints.",
+      "keywords": [
+        "checklist",
+        "permit",
+        "building permit",
+        "steps",
+        "filing",
+        "requirements"
+      ],
+      "design_token": "minimal_mono",
+      "blocks": [
+        "title",
+        "numbered_steps",
+        "legal_citation_block",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_site_analysis_report",
+      "name": "Site Analysis Report",
+      "description": "Site intelligence report with map, site metrics, and a plant palette.",
+      "keywords": [
+        "site analysis",
+        "site",
+        "map",
+        "parcel",
+        "plant palette",
+        "landscape analysis"
+      ],
+      "design_token": "technical_blueprint",
+      "blocks": [
+        "title",
+        "map_full_width",
+        "stat_cards",
+        "image_grid_3x2",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_environmental_impact",
+      "name": "Environmental Impact",
+      "description": "Environmental Impact for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "environmental impact",
+        "environmental",
+        "impact"
+      ],
+      "design_token": "earthy_organic",
+      "blocks": [
+        "title",
+        "two_column_text",
+        "legal_citation_block",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_irrigation_plan",
+      "name": "Irrigation Plan",
+      "description": "Irrigation Plan for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "irrigation plan",
+        "irrigation",
+        "plan"
+      ],
+      "design_token": "brutalist_ecology",
+      "blocks": [
+        "title",
+        "numbered_steps",
+        "comparison_table",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_plant_palette",
+      "name": "Plant Palette",
+      "description": "Plant Palette for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "plant palette",
+        "plant",
+        "palette",
+        "plantes",
+        "plante",
+        "végétaux",
+        "vegetaux",
+        "palette végétale",
+        "espèces",
+        "especes",
+        "arbustes",
+        "plantation",
+        "sécheresse",
+        "secheresse"
+      ],
+      "design_token": "academic_serif",
+      "blocks": [
+        "title",
+        "plant_card_grid",
+        "mood_board",
+        "stat_cards",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_construction_details",
+      "name": "Construction Details",
+      "description": "Construction Details for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "construction details",
+        "construction",
+        "details"
+      ],
+      "design_token": "minimal_mono",
+      "blocks": [
+        "title",
+        "legal_citation_block",
+        "numbered_steps",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_project_proposal",
+      "name": "Project Proposal",
+      "description": "Project Proposal for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "project proposal",
+        "project",
+        "proposal"
+      ],
+      "design_token": "french_editorial",
+      "blocks": [
+        "title",
+        "comparison_table",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_budget_estimate",
+      "name": "Budget Estimate",
+      "description": "Budget Estimate for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "budget estimate",
+        "budget",
+        "estimate"
+      ],
+      "design_token": "nordic_clean",
+      "blocks": [
+        "title",
+        "two_column_text",
+        "legal_citation_block",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_maintenance_plan",
+      "name": "Maintenance Plan",
+      "description": "Maintenance Plan for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "maintenance plan",
+        "maintenance",
+        "plan"
+      ],
+      "design_token": "terracotta_warm",
+      "blocks": [
+        "title",
+        "numbered_steps",
+        "comparison_table",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_client_handover",
+      "name": "Client Handover",
+      "description": "Client Handover for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "client handover",
+        "client",
+        "handover"
+      ],
+      "design_token": "technical_blueprint",
+      "blocks": [
+        "title",
+        "stat_cards",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_educational_handout",
+      "name": "Educational Handout",
+      "description": "Educational Handout for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "educational handout",
+        "educational",
+        "handout"
+      ],
+      "design_token": "high_contrast_bold",
+      "blocks": [
+        "title",
+        "legal_citation_block",
+        "numbered_steps",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_site_visit_notes",
+      "name": "Site Visit Notes",
+      "description": "Site Visit Notes for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "site visit notes",
+        "site",
+        "visit",
+        "notes"
+      ],
+      "design_token": "quiet_japanese",
+      "blocks": [
+        "title",
+        "comparison_table",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_material_specs",
+      "name": "Material Specs",
+      "description": "Material Specs for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "material specs",
+        "material",
+        "specs"
+      ],
+      "design_token": "earthy_organic",
+      "blocks": [
+        "title",
+        "two_column_text",
+        "legal_citation_block",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_lighting_plan",
+      "name": "Lighting Plan",
+      "description": "Lighting Plan for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "lighting plan",
+        "lighting",
+        "plan"
+      ],
+      "design_token": "brutalist_ecology",
+      "blocks": [
+        "title",
+        "numbered_steps",
+        "comparison_table",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_drainage_strategy",
+      "name": "Drainage Strategy",
+      "description": "Drainage Strategy for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "drainage strategy",
+        "drainage",
+        "strategy"
+      ],
+      "design_token": "academic_serif",
+      "blocks": [
+        "title",
+        "stat_cards",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_zoning_compliance",
+      "name": "Zoning Compliance",
+      "description": "Zoning Compliance for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "zoning compliance",
+        "zoning",
+        "compliance"
+      ],
+      "design_token": "minimal_mono",
+      "blocks": [
+        "title",
+        "legal_citation_block",
+        "numbered_steps",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "pdf_landscape_design_brief",
+      "name": "Landscape Design Brief",
+      "description": "Landscape Design Brief for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "landscape design brief",
+        "landscape",
+        "design",
+        "brief"
+      ],
+      "design_token": "french_editorial",
+      "blocks": [
+        "title",
+        "comparison_table",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    }
+  ],
+  "docx": [
+    {
+      "id": "docx_default_memo",
+      "name": "Default Memo",
+      "description": "Editable site memo with cover, findings, and sources.",
+      "keywords": [
+        "memo",
+        "default"
+      ],
+      "design_token": "earthy_organic",
+      "blocks": [
+        "title",
+        "two_column_text",
+        "legal_citation_block",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_client_summary",
+      "name": "Client Summary",
+      "description": "Editable plain-language recommendations for a client.",
+      "keywords": [
+        "client",
+        "summary",
+        "brief",
+        "proposal"
+      ],
+      "design_token": "french_editorial",
+      "blocks": [
+        "title",
+        "two_column_text",
+        "stat_cards",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_legal_reference",
+      "name": "Legal Reference",
+      "description": "Editable legal reference with citations and source page references.",
+      "keywords": [
+        "legal",
+        "law",
+        "laws",
+        "article",
+        "citation",
+        "regulation",
+        "reference"
+      ],
+      "design_token": "academic_serif",
+      "blocks": [
+        "title",
+        "legal_citation_block",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_checklist",
+      "name": "Checklist",
+      "description": "Editable procedural checklist with steps and legal constraints.",
+      "keywords": [
+        "checklist",
+        "permit",
+        "building permit",
+        "steps",
+        "filing",
+        "requirements"
+      ],
+      "design_token": "minimal_mono",
+      "blocks": [
+        "title",
+        "numbered_steps",
+        "legal_citation_block",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_planting_plan",
+      "name": "Planting Plan Document",
+      "description": "Planting plan with an editable species palette, comparison, and sources.",
+      "keywords": [
+        "planting plan",
+        "plant",
+        "plants",
+        "planting",
+        "species",
+        "palette"
+      ],
+      "design_token": "terracotta_warm",
+      "blocks": [
+        "title",
+        "image_grid_3x2",
+        "comparison_table",
+        "numbered_steps",
+        "credits_sources"
+      ],
+      "base_renderer": "planting_plan"
+    },
+    {
+      "id": "docx_site_analysis_report",
+      "name": "Site Analysis Report",
+      "description": "Site Analysis Report for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "site analysis report",
+        "site",
+        "analysis",
+        "report"
+      ],
+      "design_token": "minimal_mono",
+      "blocks": [
+        "title",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_environmental_impact_assessment",
+      "name": "Environmental Impact Assessment",
+      "description": "Environmental Impact Assessment for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "environmental impact assessment",
+        "environmental",
+        "impact",
+        "assessment"
+      ],
+      "design_token": "french_editorial",
+      "blocks": [
+        "title",
+        "numbered_steps",
+        "legal_citation_block",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_irrigation_plan",
+      "name": "Irrigation Plan",
+      "description": "Irrigation Plan for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "irrigation plan",
+        "irrigation",
+        "plan"
+      ],
+      "design_token": "nordic_clean",
+      "blocks": [
+        "title",
+        "comparison_table",
+        "stat_cards",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_planting_schedule",
+      "name": "Planting Schedule",
+      "description": "Planting Schedule for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "planting schedule",
+        "planting",
+        "schedule"
+      ],
+      "design_token": "terracotta_warm",
+      "blocks": [
+        "title",
+        "two_column_text",
+        "numbered_steps",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_construction_details",
+      "name": "Construction Details",
+      "description": "Construction Details for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "construction details",
+        "construction",
+        "details"
+      ],
+      "design_token": "technical_blueprint",
+      "blocks": [
+        "title",
+        "legal_citation_block",
+        "comparison_table",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_project_proposal",
+      "name": "Project Proposal",
+      "description": "Project Proposal for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "project proposal",
+        "project",
+        "proposal"
+      ],
+      "design_token": "high_contrast_bold",
+      "blocks": [
+        "title",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_budget_estimate",
+      "name": "Budget Estimate",
+      "description": "Budget Estimate for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "budget estimate",
+        "budget",
+        "estimate"
+      ],
+      "design_token": "quiet_japanese",
+      "blocks": [
+        "title",
+        "numbered_steps",
+        "legal_citation_block",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_maintenance_plan",
+      "name": "Maintenance Plan",
+      "description": "Maintenance Plan for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "maintenance plan",
+        "maintenance",
+        "plan"
+      ],
+      "design_token": "earthy_organic",
+      "blocks": [
+        "title",
+        "comparison_table",
+        "stat_cards",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_client_handover",
+      "name": "Client Handover",
+      "description": "Client Handover for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "client handover",
+        "client",
+        "handover"
+      ],
+      "design_token": "brutalist_ecology",
+      "blocks": [
+        "title",
+        "two_column_text",
+        "numbered_steps",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_educational_handout",
+      "name": "Educational Handout",
+      "description": "Educational Handout for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "educational handout",
+        "educational",
+        "handout"
+      ],
+      "design_token": "academic_serif",
+      "blocks": [
+        "title",
+        "legal_citation_block",
+        "comparison_table",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_site_visit_notes",
+      "name": "Site Visit Notes",
+      "description": "Site Visit Notes for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "site visit notes",
+        "site",
+        "visit",
+        "notes"
+      ],
+      "design_token": "minimal_mono",
+      "blocks": [
+        "title",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_material_specifications",
+      "name": "Material Specifications",
+      "description": "Material Specifications for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "material specifications",
+        "material",
+        "specifications"
+      ],
+      "design_token": "french_editorial",
+      "blocks": [
+        "title",
+        "numbered_steps",
+        "legal_citation_block",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_lighting_plan",
+      "name": "Lighting Plan",
+      "description": "Lighting Plan for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "lighting plan",
+        "lighting",
+        "plan"
+      ],
+      "design_token": "nordic_clean",
+      "blocks": [
+        "title",
+        "comparison_table",
+        "stat_cards",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_drainage_strategy",
+      "name": "Drainage Strategy",
+      "description": "Drainage Strategy for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "drainage strategy",
+        "drainage",
+        "strategy"
+      ],
+      "design_token": "terracotta_warm",
+      "blocks": [
+        "title",
+        "two_column_text",
+        "numbered_steps",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    },
+    {
+      "id": "docx_zoning_compliance",
+      "name": "Zoning Compliance",
+      "description": "Zoning Compliance for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "zoning compliance",
+        "zoning",
+        "compliance"
+      ],
+      "design_token": "technical_blueprint",
+      "blocks": [
+        "title",
+        "legal_citation_block",
+        "comparison_table",
+        "credits_sources"
+      ],
+      "base_renderer": "memo"
+    }
+  ],
+  "pptx": [
+    {
+      "id": "pptx_landscape_local",
+      "name": "Landscape and Site Story",
+      "description": "A location-led presentation for landscape, geography, climate, parks, and gardens.",
+      "keywords": [
+        "landscape",
+        "paysage",
+        "geography",
+        "climate",
+        "parks",
+        "gardens",
+        "jardins",
+        "site"
+      ],
+      "design_token": "earthy_organic",
+      "blocks": [
+        "title",
+        "hero_image_left",
+        "two_column_text",
+        "hero_image_full_bleed_overlay",
+        "plant_card_grid",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_default_deck",
+      "name": "Default Deck",
+      "description": "General-purpose presentation with a title, content slides, and credits.",
+      "keywords": [
+        "default",
+        "deck",
+        "presentation"
+      ],
+      "design_token": "earthy_organic",
+      "blocks": [
+        "title",
+        "two_column_text",
+        "hero_image_left",
+        "chart_left_bullets_right",
+        "chart_right_bullets_left",
+        "full_width_chart",
+        "stat_cards",
+        "comparison_table",
+        "numbered_steps",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_client_pitch",
+      "name": "Client Pitch",
+      "description": "Client-facing problem and solution narrative with three supporting slides and credits.",
+      "keywords": [
+        "client",
+        "pitch",
+        "proposal"
+      ],
+      "design_token": "french_editorial",
+      "blocks": [
+        "title",
+        "section_divider",
+        "two_column_text",
+        "hero_image_right",
+        "chart_right_bullets_left",
+        "stat_cards",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_site_analysis_deck",
+      "name": "Site Analysis Deck",
+      "description": "Site map, three analysis slides, a plant palette, and sources.",
+      "keywords": [
+        "site analysis",
+        "site",
+        "map",
+        "parcel",
+        "landscape analysis"
+      ],
+      "design_token": "technical_blueprint",
+      "blocks": [
+        "title",
+        "map_full_width",
+        "stat_cards",
+        "chart_left_bullets_right",
+        "two_column_text",
+        "image_grid_3x2",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_plant_palette",
+      "name": "Plant Palette Presentation",
+      "description": "Plant palette presentation with species cards, an optional mood board, one measurable-data chart, and credits.",
+      "keywords": [
+        "plant palette",
+        "plant",
+        "plants",
+        "planting",
+        "species",
+        "palette",
+        "plantes",
+        "plante",
+        "végétaux",
+        "vegetaux",
+        "palette végétale",
+        "espèces",
+        "especes",
+        "arbustes",
+        "plantation",
+        "sécheresse",
+        "secheresse"
+      ],
+      "design_token": "terracotta_warm",
+      "blocks": [
+        "title",
+        "plant_card_grid",
+        "mood_board",
+        "full_width_chart",
+        "chart_left_bullets_right",
+        "two_column_text",
+        "stat_cards",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_educational_lecture",
+      "name": "Educational Lecture",
+      "description": "Lecture deck with an outline, eight learning slides, and a recap.",
+      "keywords": [
+        "lecture",
+        "education",
+        "educational",
+        "lesson",
+        "training",
+        "teach"
+      ],
+      "design_token": "academic_serif",
+      "blocks": [
+        "title",
+        "numbered_steps",
+        "two_column_text",
+        "pull_quote",
+        "chart_left_bullets_right",
+        "chart_right_bullets_left",
+        "full_width_chart",
+        "stat_cards",
+        "comparison_table",
+        "hero_image_left",
+        "section_divider"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_design_concept",
+      "name": "Design Concept",
+      "description": "Design Concept for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "design concept",
+        "design",
+        "concept"
+      ],
+      "design_token": "terracotta_warm",
+      "blocks": [
+        "title",
+        "section_divider",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_site_history",
+      "name": "Site History",
+      "description": "Site History for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "site history",
+        "site",
+        "history"
+      ],
+      "design_token": "technical_blueprint",
+      "blocks": [
+        "title",
+        "pull_quote",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_before_and_after",
+      "name": "Before and After",
+      "description": "Before and After for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "before and after",
+        "before",
+        "and",
+        "after"
+      ],
+      "design_token": "high_contrast_bold",
+      "blocks": [
+        "title",
+        "image_grid_2x2",
+        "comparison_table",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_community_engagement",
+      "name": "Community Engagement",
+      "description": "Community Engagement for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "community engagement",
+        "community",
+        "engagement"
+      ],
+      "design_token": "quiet_japanese",
+      "blocks": [
+        "title",
+        "numbered_steps",
+        "stat_cards",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_project_timeline",
+      "name": "Project Timeline",
+      "description": "Project Timeline for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "project timeline",
+        "project",
+        "timeline"
+      ],
+      "design_token": "earthy_organic",
+      "blocks": [
+        "title",
+        "hero_image_left",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_team_introduction",
+      "name": "Team Introduction",
+      "description": "Team Introduction for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "team introduction",
+        "team",
+        "introduction"
+      ],
+      "design_token": "brutalist_ecology",
+      "blocks": [
+        "title",
+        "section_divider",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_case_study",
+      "name": "Case Study",
+      "description": "Case Study for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "case study",
+        "case",
+        "study"
+      ],
+      "design_token": "academic_serif",
+      "blocks": [
+        "title",
+        "pull_quote",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_masterplan_overview",
+      "name": "Masterplan Overview",
+      "description": "Masterplan Overview for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "masterplan overview",
+        "masterplan",
+        "overview"
+      ],
+      "design_token": "minimal_mono",
+      "blocks": [
+        "title",
+        "image_grid_2x2",
+        "comparison_table",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_construction_phasing",
+      "name": "Construction Phasing",
+      "description": "Construction Phasing for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "construction phasing",
+        "construction",
+        "phasing"
+      ],
+      "design_token": "french_editorial",
+      "blocks": [
+        "title",
+        "numbered_steps",
+        "stat_cards",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_planting_strategy",
+      "name": "Planting Strategy",
+      "description": "Planting Strategy for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "planting strategy",
+        "planting",
+        "strategy"
+      ],
+      "design_token": "nordic_clean",
+      "blocks": [
+        "title",
+        "hero_image_left",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_sustainability_goals",
+      "name": "Sustainability Goals",
+      "description": "Sustainability Goals for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "sustainability goals",
+        "sustainability",
+        "goals"
+      ],
+      "design_token": "terracotta_warm",
+      "blocks": [
+        "title",
+        "section_divider",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_budget_breakdown",
+      "name": "Budget Breakdown",
+      "description": "Budget Breakdown for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "budget breakdown",
+        "budget",
+        "breakdown"
+      ],
+      "design_token": "technical_blueprint",
+      "blocks": [
+        "title",
+        "pull_quote",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_risk_assessment",
+      "name": "Risk Assessment",
+      "description": "Risk Assessment for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "risk assessment",
+        "risk",
+        "assessment"
+      ],
+      "design_token": "high_contrast_bold",
+      "blocks": [
+        "title",
+        "image_grid_2x2",
+        "comparison_table",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_q_a_appendix",
+      "name": "Q&A Appendix",
+      "description": "Q&A Appendix for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "q&a appendix",
+        "appendix"
+      ],
+      "design_token": "quiet_japanese",
+      "blocks": [
+        "title",
+        "numbered_steps",
+        "stat_cards",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    },
+    {
+      "id": "pptx_maintenance_plan",
+      "name": "Maintenance Plan",
+      "description": "Seasonal care sequence, task comparison, and plant upkeep for a managed site.",
+      "keywords": [
+        "maintenance plan",
+        "maintenance",
+        "care schedule",
+        "upkeep",
+        "seasonal care"
+      ],
+      "design_token": "earthy_organic",
+      "blocks": [
+        "title",
+        "numbered_steps",
+        "comparison_table",
+        "plant_card_grid",
+        "credits_sources"
+      ],
+      "base_renderer": "pptx"
+    },
+    {
+      "id": "pptx_closing_slide",
+      "name": "Closing Slide",
+      "description": "Closing Slide for landscape architecture, organized with reusable registered layout blocks.",
+      "keywords": [
+        "closing slide",
+        "closing",
+        "slide"
+      ],
+      "design_token": "earthy_organic",
+      "blocks": [
+        "title",
+        "hero_image_left",
+        "two_column_text",
+        "credits_sources"
+      ],
+      "base_renderer": "slides"
+    }
+  ]
+}

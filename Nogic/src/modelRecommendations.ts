@@ -1,5 +1,6 @@
 import type { ModelOption } from "@/modelCatalog.ts";
 import type { HardwareInfo } from "@/types/hardware";
+import { isModelInstalled } from "@/modelSettingsUtils.ts";
 
 export type ModelFit = "recommended" | "tight" | "wont-fit" | "unknown";
 
@@ -54,11 +55,10 @@ export function recommendModels(
   installedModels: ReadonlyArray<string> = [],
 ): ModelRecommendation[] {
   const vram = hardware?.vram_gb ?? 0;
-  const installed = new Set(installedModels);
   const ranked = models
     .map((model, index) => {
       const fit = modelFit(model, hardware);
-      const isInstalled = installed.has(model.name);
+      const isInstalled = isModelInstalled(model.name, installedModels);
       const visible = model.requiredVramGb <= vram || isInstalled;
       return { model, fit, index, isInstalled, visible };
     })

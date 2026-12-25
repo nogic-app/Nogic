@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 export type WaterNeed = "low" | "medium" | "high";
 export type SunExposure = "full" | "partial" | "shade";
@@ -36,15 +37,15 @@ export function isPlantFormComplete(values: PlantFormValues): boolean {
 }
 
 const WATER_OPTIONS: ReadonlyArray<{ value: WaterNeed; label: string }> = [
-  { value: "low", label: "Low" },
-  { value: "medium", label: "Medium" },
-  { value: "high", label: "High" },
+  { value: "low", label: "plants.waterLow" },
+  { value: "medium", label: "plants.waterMedium" },
+  { value: "high", label: "plants.waterHigh" },
 ];
 
 const SUN_OPTIONS: ReadonlyArray<{ value: SunExposure; label: string }> = [
-  { value: "full", label: "Full" },
-  { value: "partial", label: "Part" },
-  { value: "shade", label: "Shade" },
+  { value: "full", label: "plants.sunFull" },
+  { value: "partial", label: "plants.sunPartial" },
+  { value: "shade", label: "plants.sunShade" },
 ];
 
 const INPUT_CLASSES =
@@ -71,6 +72,7 @@ export function PlantUploadForm({
   onCancel,
   onSave,
 }: PlantUploadFormProps) {
+  const { t } = useTranslation();
   const latinInputId = useId();
   const commonInputId = useId();
   const sourceInputId = useId();
@@ -80,24 +82,23 @@ export function PlantUploadForm({
   return (
     <div className="w-full max-w-[560px] rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
       <h2 className="text-[16px] font-medium leading-[1.3] text-[var(--text-primary)]">
-        Add a plant
+        {t("plantUpload.addTitle")}
       </h2>
       <p className="mt-1 text-sm leading-[1.6] text-[var(--text-secondary)]">
-        Nogic will only suggest plants that are in this table, and cite the
-        source you give.
+        {t("plantUpload.tableDescription")}
       </p>
 
       <div className="mt-4 grid grid-cols-2 gap-3">
         <div>
           <label htmlFor={latinInputId} className={LABEL_CLASSES}>
-            Latin name
+            {t("plants.latinName")}
           </label>
           <input
             id={latinInputId}
             type="text"
             value={values.latinName}
             onChange={(event) => onChange({ latinName: event.target.value })}
-            placeholder="Genus species"
+            placeholder={t("plantUpload.genusSpeciesPlaceholder")}
             disabled={isSaving}
             dir="ltr"
             className={`${INPUT_CLASSES} font-mono`}
@@ -105,22 +106,22 @@ export function PlantUploadForm({
         </div>
         <div>
           <label htmlFor={commonInputId} className={LABEL_CLASSES}>
-            Common name
+            {t("plants.commonName")}
           </label>
           <input
             id={commonInputId}
             type="text"
             value={values.commonName}
             onChange={(event) => onChange({ commonName: event.target.value })}
-            placeholder="e.g. romarin"
+            placeholder={t("plantUpload.commonNamePlaceholder")}
             disabled={isSaving}
             className={INPUT_CLASSES}
           />
         </div>
 
         <div>
-          <span className={LABEL_CLASSES}>Water</span>
-          <div className="flex gap-1" role="group" aria-label="Water">
+          <span className={LABEL_CLASSES}>{t("plants.water")}</span>
+          <div className="flex gap-1" role="group" aria-label={t("plants.water")}>
             {WATER_OPTIONS.map((option) => (
               <button
                 key={option.value}
@@ -135,14 +136,14 @@ export function PlantUploadForm({
                     : "border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]",
                 )}
               >
-                {option.label}
+                {t(option.label)}
               </button>
             ))}
           </div>
         </div>
         <div>
-          <span className={LABEL_CLASSES}>Sun</span>
-          <div className="flex gap-1" role="group" aria-label="Sun">
+          <span className={LABEL_CLASSES}>{t("plants.sun")}</span>
+          <div className="flex gap-1" role="group" aria-label={t("plants.sun")}>
             {SUN_OPTIONS.map((option) => (
               <button
                 key={option.value}
@@ -157,7 +158,7 @@ export function PlantUploadForm({
                     : "border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]",
                 )}
               >
-                {option.label}
+                {t(option.label)}
               </button>
             ))}
           </div>
@@ -165,28 +166,28 @@ export function PlantUploadForm({
 
         <div>
           <label htmlFor={sourceInputId} className={LABEL_CLASSES}>
-            Source
+            {t("plants.source")}
           </label>
           <input
             id={sourceInputId}
             type="text"
             value={values.sourceName}
             onChange={(event) => onChange({ sourceName: event.target.value })}
-            placeholder="e.g. Kew POWO"
+            placeholder={t("plantUpload.sourceNamePlaceholder")}
             disabled={isSaving}
             className={INPUT_CLASSES}
           />
         </div>
         <div>
           <label htmlFor={urlInputId} className={LABEL_CLASSES}>
-            Source URL
+            {t("plants.sourceUrl")}
           </label>
           <input
             id={urlInputId}
             type="text"
             value={values.sourceUrl}
             onChange={(event) => onChange({ sourceUrl: event.target.value })}
-            placeholder="https://"
+            placeholder={t("plantUpload.sourceUrlPlaceholder")}
             disabled={isSaving}
             dir="ltr"
             className={INPUT_CLASSES}
@@ -195,13 +196,13 @@ export function PlantUploadForm({
 
         <div className="col-span-2">
           <label htmlFor={quoteInputId} className={LABEL_CLASSES}>
-            Verbatim quote from the source
+            {t("plants.sourceQuote")}
           </label>
           <textarea
             id={quoteInputId}
             value={values.sourceQuote}
             onChange={(event) => onChange({ sourceQuote: event.target.value })}
-            placeholder="Paste the exact sentence that supports this entry."
+            placeholder={t("plantUpload.sourceQuotePlaceholder")}
             disabled={isSaving}
             rows={3}
             className={`${INPUT_CLASSES} resize-y`}
@@ -222,15 +223,15 @@ export function PlantUploadForm({
           disabled={isSaving}
           className="h-8 rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 text-[13px] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] disabled:opacity-50"
         >
-          Cancel
+          {t("common.cancel")}
         </button>
         <button
           type="button"
           onClick={onSave}
           disabled={!canSave || isSaving}
-          className="h-8 rounded-md bg-[var(--accent)] px-3 text-[13px] text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:opacity-40"
+          className="h-8 rounded-md bg-[var(--accent)] px-3 text-[13px] text-on-accent transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:opacity-40"
         >
-          {isSaving ? "Saving..." : "Save"}
+          {isSaving ? t("plantUpload.saving") : t("common.save")}
         </button>
       </div>
     </div>

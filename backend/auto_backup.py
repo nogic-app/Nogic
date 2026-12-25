@@ -4,7 +4,6 @@ import calendar
 import logging
 import sqlite3
 from datetime import date, datetime, timedelta
-from pathlib import Path
 
 from db import BACKUPS_DIR, create_database_backup, get_settings, save_setting
 

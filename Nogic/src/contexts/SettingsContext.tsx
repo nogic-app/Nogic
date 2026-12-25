@@ -4,50 +4,26 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 import i18n from "../i18n.ts";
-import { isRecord, requestSidecar } from "../sidecarRequest.ts";
+import { message } from "@tauri-apps/plugin-dialog";
+import { requestSidecar } from "../sidecarRequest.ts";
+import { applyInstallerLanguage } from "../i18n/installerLanguage.ts";
+import {
+  DEFAULT_SETTINGS,
+  LANG_MAP,
+  type Settings,
+  type SubconsciousBatchSize,
+  type Theme,
+  type WorkerModelSettingKey,
+} from "./settingsSchema.ts";
+import { settingsRecord, storedSettings } from "./settingsStorage.ts";
 
-export type Theme = "system" | "light" | "dark";
-
-export interface Settings {
-  /** "system" follows the Windows theme; light/dark pin the choice. */
-  theme: Theme;
-  /** When false, the Sources footer is hidden beneath assistant answers. */
-  showSources: boolean;
-  /** When true, Enter sends and Shift+Enter adds a line; otherwise Ctrl+Enter sends. */
-  sendWithEnter: boolean;
-  /** Name used in the welcome greeting. */
-  userName: string;
-  /** Whether global keyboard shortcuts are active. */
-  enableShortcuts: boolean;
-  /** Interface language label selected in General settings. */
-  language: string;
-  /** Ollama model used for new chats; null until the user chooses one. */
-  activeModel: string | null;
-  /** Model used when the active model is unavailable. */
-  fallbackModel: string | null;
-  /** Sampling temperature used for chat responses. */
-  temperature: number;
-  /** Maximum number of context tokens sent to the model. */
-  contextWindow: number;
-  /** How long Ollama keeps the active model loaded in memory. */
-  modelKeepAlive: string;
-  /** Optional custom system persona. */
-  persona: string;
-  /** Latest release notes version acknowledged by the user. */
-  seen_version?: string;
-  /** Automatically save prompts repeated in recent chat history. */
-  auto_save_prompts: boolean;
-  /** Use Ollama embeddings to detect semantically similar prompts. */
-  semantic_auto_save: boolean;
-  /** Whether the user dismissed the prompt auto-save notice. */
-  seen_autosave_tip: boolean;
-  /** Allow web search when a law or plant is missing from local data. */
-  web_fallback_enabled: boolean;
-}
+export type { Settings, SubconsciousBatchSize, Theme } from "./settingsSchema.ts";
+export { DEFAULT_UI_FONT, UI_FONT_OPTIONS, SUBCONSCIOUS_BATCH_SIZES } from "./settingsSchema.ts";
 
 interface SettingsContextValue extends Settings {
   setTheme: (theme: Theme) => void;
@@ -56,8 +32,12 @@ interface SettingsContextValue extends Settings {
   setUserName: (userName: string) => void;
   setEnableShortcuts: (enableShortcuts: boolean) => void;
   setLanguage: (language: string) => void;
+  setDefaultLocation: (location: string) => void;
+  setDefaultRegion: (region: string) => void;
+  setDefaultCity: (city: string) => void;
+  setUiFont: (uiFont: string) => void;
   setActiveModel: (model: string | null) => void;
-  setFallbackModel: (model: string | null) => void;
+  setWorkerModel: (key: WorkerModelSettingKey, model: string) => void;
   setTemperature: (temperature: number) => void;
   setContextWindow: (contextWindow: number) => void;
   setModelKeepAlive: (modelKeepAlive: string) => void;
@@ -66,117 +46,25 @@ interface SettingsContextValue extends Settings {
   setAutoSavePrompts: (enabled: boolean) => void;
   setSemanticAutoSave: (enabled: boolean) => void;
   setSeenAutosaveTip: (seen: boolean) => void;
+  setEnableSemanticCache: (enabled: boolean) => void;
   setWebFallbackEnabled: (enabled: boolean) => void;
+  setEnableExternalApis: (enabled: boolean) => void;
+  setWorkerRouterModel: (model: string) => void;
+  setEnableWorkerRouting: (enabled: boolean) => void;
+  setEnableSubconscious: (enabled: boolean) => void;
+  setSubconsciousBatchSize: (size: SubconsciousBatchSize) => void;
   settingsLoaded: boolean;
 }
 
-const DEFAULT_SETTINGS: Settings = {
-  theme: "system",
-  showSources: true,
-  sendWithEnter: true,
-  userName: "",
-  enableShortcuts: true,
-  language: "English",
-  activeModel: null,
-  fallbackModel: null,
-  temperature: 0.1,
-  contextWindow: 4096,
-  modelKeepAlive: "5m",
-  persona: "",
-  seen_version: undefined,
-  auto_save_prompts: true,
-  semantic_auto_save: false,
-  seen_autosave_tip: false,
-  web_fallback_enabled: false,
-};
-
-/** Map UI language labels to locale codes. */
-const LANG_MAP: Record<string, string> = {
-  English: "en",
-  Français: "fr",
-  العربية: "ar",
-  Español: "es",
-  Português: "pt",
-};
-
-const THEMES: ReadonlyArray<Theme> = ["system", "light", "dark"];
-const CONTEXT_WINDOWS = [2048, 4096, 8192, 16384] as const;
-const MODEL_KEEP_ALIVE_VALUES = ["5m", "30m", "1h", "-1", "0"] as const;
-
 const SettingsContext = createContext<SettingsContextValue | null>(null);
 
-function booleanValue(value: unknown): boolean | undefined {
-  if (value === "true") return true;
-  if (value === "false") return false;
-  return undefined;
-}
-
-/** Validate the flat key/value rows returned by the settings table. */
-function storedSettings(value: unknown): Partial<Settings> {
-  if (!isRecord(value)) return {};
-  const next: Partial<Settings> = {};
-  if (THEMES.includes(value.theme as Theme)) {
-    next.theme = value.theme as Theme;
-  }
-  if (typeof value.language === "string" && value.language in LANG_MAP) {
-    next.language = value.language;
-  }
-  if (typeof value.userName === "string") {
-    next.userName = value.userName;
-  }
-  if (typeof value.activeModel === "string") {
-    next.activeModel = value.activeModel.trim() || null;
-  }
-  if (typeof value.fallbackModel === "string") {
-    next.fallbackModel = value.fallbackModel.trim() || null;
-  }
-  if (typeof value.temperature === "string") {
-    const temperature = Number(value.temperature);
-    if (Number.isFinite(temperature) && temperature >= 0 && temperature <= 1) {
-      next.temperature = Math.round(temperature * 10) / 10;
-    }
-  }
-  if (typeof value.contextWindow === "string") {
-    const contextWindow = Number(value.contextWindow);
-    if (CONTEXT_WINDOWS.includes(contextWindow as (typeof CONTEXT_WINDOWS)[number])) {
-      next.contextWindow = contextWindow;
-    }
-    if (
-      typeof value.modelKeepAlive === "string" &&
-      MODEL_KEEP_ALIVE_VALUES.includes(
-        value.modelKeepAlive as (typeof MODEL_KEEP_ALIVE_VALUES)[number],
-      )
-    ) {
-      next.modelKeepAlive = value.modelKeepAlive;
-    }
-  }
-  if (typeof value.persona === "string") {
-    next.persona = value.persona;
-  }
-  if (typeof value.seen_version === "string") {
-    next.seen_version = value.seen_version.trim() || undefined;
-  }
-  const showSources = booleanValue(value.showSources);
-  if (showSources !== undefined) next.showSources = showSources;
-  const sendWithEnter = booleanValue(value.sendWithEnter);
-  if (sendWithEnter !== undefined) next.sendWithEnter = sendWithEnter;
-  const enableShortcuts = booleanValue(value.enableShortcuts);
-  if (enableShortcuts !== undefined) next.enableShortcuts = enableShortcuts;
-  const autoSavePrompts = booleanValue(value.auto_save_prompts);
-  if (autoSavePrompts !== undefined) next.auto_save_prompts = autoSavePrompts;
-  const semanticAutoSave = booleanValue(value.semantic_auto_save);
-  if (semanticAutoSave !== undefined) next.semantic_auto_save = semanticAutoSave;
-  const seenAutosaveTip = booleanValue(value.seen_autosave_tip);
-  if (seenAutosaveTip !== undefined) next.seen_autosave_tip = seenAutosaveTip;
-  const webFallbackEnabled = booleanValue(value.web_fallback_enabled);
-  if (webFallbackEnabled !== undefined) {
-    next.web_fallback_enabled = webFallbackEnabled;
-  }
-  return next;
-}
-
-function settingsRecord(value: unknown): value is Record<string, string> {
-  return isRecord(value) && Object.values(value).every((item) => typeof item === "string");
+function isSuccessfulAction(value: unknown): value is { success: true } {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "success" in value &&
+    value.success === true
+  );
 }
 
 /**
@@ -186,13 +74,32 @@ function settingsRecord(value: unknown): value is Record<string, string> {
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [settingsLoaded, setSettingsLoaded] = useState(false);
+  const settingSaveVersions = useRef(new Map<keyof Settings, number>());
 
   useEffect(() => {
     let cancelled = false;
     void requestSidecar("get_settings", {}, settingsRecord)
-      .then((stored) => {
+      .then(async (stored) => {
+        let installerLanguage: string | undefined;
+        try {
+          installerLanguage = await applyInstallerLanguage();
+        } catch (error: unknown) {
+          console.error("Could not apply the installer language.", error);
+        }
         if (cancelled) return;
-        setSettings((current) => ({ ...current, ...storedSettings(stored) }));
+        setSettings((current) => ({
+          ...current,
+          ...storedSettings(stored),
+          default_region:
+            typeof stored.default_region === "string"
+              ? stored.default_region
+              : current.default_region,
+          default_city:
+            typeof stored.default_city === "string"
+              ? stored.default_city
+              : current.default_city,
+          ...(installerLanguage ? { language: installerLanguage } : {}),
+        }));
         setSettingsLoaded(true);
       })
       .catch((error: unknown) => {
@@ -206,31 +113,81 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   const updateSetting = useCallback(
     <K extends keyof Settings>(key: K, value: Settings[K]) => {
+      const previousValue = settings[key];
       setSettings((current) => ({ ...current, [key]: value }));
+      const requestVersion = (settingSaveVersions.current.get(key) ?? 0) + 1;
+      settingSaveVersions.current.set(key, requestVersion);
       void requestSidecar("save_setting", {
         key,
         value: String(value),
-      }).catch((error: unknown) => {
+      }).catch(async (error: unknown) => {
         console.error(`Could not save the ${String(key)} setting.`, error);
+        if (settingSaveVersions.current.get(key) !== requestVersion) return;
+        setSettings((current) =>
+          current[key] === value
+            ? { ...current, [key]: previousValue }
+            : current,
+        );
+        await message("Failed to save setting. Please restart the app.", {
+          title: "Error",
+          kind: "error",
+        });
       });
     },
-    [],
+    [settings],
   );
 
   // Model choices are nullable. An empty value clears the stored preference so
   // the app falls back to the first installed model instead of a stale name.
   const updateModelSetting = useCallback(
-    (key: "activeModel" | "fallbackModel", value: string | null) => {
+    (key: "activeModel", value: string | null) => {
       const model = value?.trim() ? value.trim() : null;
       setSettings((current) => ({ ...current, [key]: model }));
-      void requestSidecar("save_setting", {
+      const saveModel = requestSidecar("save_setting", {
         key,
         value: model ?? "",
-      }).catch((error: unknown) => {
+      });
+      const saveSupervisor = key === "activeModel"
+        ? requestSidecar("save_setting", {
+            key: "worker_supervisor_model",
+            value: model ?? "",
+          })
+        : Promise.resolve();
+      void Promise.all([saveModel, saveSupervisor]).catch((error: unknown) => {
         console.error(`Could not save the ${key} setting.`, error);
       });
     },
     [],
+  );
+
+  const updateWorkerModel = useCallback(
+    (key: WorkerModelSettingKey, model: string) => {
+      const librarianChanged =
+        key === "worker_librarian_model" &&
+        settings.worker_librarian_model !== model;
+      setSettings((current) => ({ ...current, [key]: model }));
+      void requestSidecar("save_setting", { key, value: model })
+        .then(async () => {
+          if (librarianChanged) {
+            try {
+              await requestSidecar(
+                "clear_semantic_cache",
+                {},
+                isSuccessfulAction,
+              );
+            } catch (error: unknown) {
+              console.error(
+                "Could not clear semantic cache after changing the Librarian model.",
+                error,
+              );
+            }
+          }
+        })
+        .catch((error: unknown) => {
+          console.error(`Could not save the ${key} setting.`, error);
+        });
+    },
+    [settings.worker_librarian_model],
   );
 
   // Apply the effective theme to <html> so Tailwind's `dark:` variants and the
@@ -254,19 +211,25 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     return () => query.removeEventListener("change", apply);
   }, [settings.theme]);
 
+  // Push the selected UI face into the CSS variable used by the root rule.
+  // Keep the generic stack so an unbundled face still falls back calmly.
+  useEffect(() => {
+    document.documentElement.style.setProperty(
+      "--font-ui",
+      `${settings.ui_font}, system-ui, -apple-system, sans-serif`,
+    );
+  }, [settings.ui_font]);
+
   // Apply language and RTL direction when language changes.
   useEffect(() => {
     const locale = LANG_MAP[settings.language] ?? "en";
     i18n.changeLanguage(locale);
 
     const root = document.documentElement;
-    if (locale === "ar") {
-      root.dir = "rtl";
-      root.classList.add("rtl");
-    } else {
-      root.dir = "ltr";
-      root.classList.remove("rtl");
-    }
+    const isRtl = locale === "ar" || locale === "fa";
+    root.lang = locale;
+    root.dir = isRtl ? "rtl" : "ltr";
+    root.classList.toggle("rtl", isRtl);
   }, [settings.language]);
 
   const value = useMemo<SettingsContextValue>(
@@ -280,8 +243,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setEnableShortcuts: (enableShortcuts) =>
         updateSetting("enableShortcuts", enableShortcuts),
       setLanguage: (language) => updateSetting("language", language),
+      setDefaultLocation: (location) =>
+        updateSetting("default_location", location),
+      setDefaultRegion: (region) => updateSetting("default_region", region),
+      setDefaultCity: (city) => updateSetting("default_city", city),
+      setUiFont: (uiFont) => updateSetting("ui_font", uiFont),
       setActiveModel: (model) => updateModelSetting("activeModel", model),
-      setFallbackModel: (model) => updateModelSetting("fallbackModel", model),
+      setWorkerModel: updateWorkerModel,
       setTemperature: (temperature) => updateSetting("temperature", temperature),
       setContextWindow: (contextWindow) =>
         updateSetting("contextWindow", contextWindow),
@@ -294,11 +262,29 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setSemanticAutoSave: (enabled) =>
         updateSetting("semantic_auto_save", enabled),
       setSeenAutosaveTip: (seen) => updateSetting("seen_autosave_tip", seen),
+      setEnableSemanticCache: (enabled) =>
+        updateSetting("enable_semantic_cache", enabled),
       setWebFallbackEnabled: (enabled) =>
         updateSetting("web_fallback_enabled", enabled),
+      setEnableExternalApis: (enabled) =>
+        updateSetting("enable_external_apis", enabled),
+      setWorkerRouterModel: (model) =>
+        updateSetting("worker_router_model", model),
+      setEnableWorkerRouting: (enabled) =>
+        updateSetting("enable_worker_routing", enabled),
+      setEnableSubconscious: (enabled) =>
+        updateSetting("enable_subconscious", enabled),
+      setSubconsciousBatchSize: (size) =>
+        updateSetting("subconscious_batch_size", size),
       settingsLoaded,
     }),
-    [settings, settingsLoaded, updateSetting, updateModelSetting],
+    [
+      settings,
+      settingsLoaded,
+      updateSetting,
+      updateModelSetting,
+      updateWorkerModel,
+    ],
   );
 
   return (

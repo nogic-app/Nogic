@@ -13,9 +13,12 @@ import type { FileAttachment } from "./FilePill.tsx";
 import { Sidebar, type ChatItem } from "./Sidebar.tsx";
 import { useKeyboardShortcuts } from "@/useKeyboardShortcuts.ts";
 import { ErrorSurface } from "@/components/ErrorSurface.tsx";
+import { SlashCommandList } from "@/components/SlashCommandList.tsx";
 import type { ErrorPayload } from "@/types/errors.ts";
 import type { TokenUsage } from "@/types/tokenUsage.ts";
 import { useSettings } from "@/contexts/SettingsContext.tsx";
+import { useModelQualityStatus } from "@/hooks/useModelQualityStatus.ts";
+import { useTranslation } from "react-i18next";
 
 interface WorkspaceViewProps {
   chatTitle: string;
@@ -46,24 +49,33 @@ interface WorkspaceViewProps {
   onChatSearchChange: (value: string) => void;
   onEscapeShortcut: () => void;
   onOpenUsage: () => void;
-  supportsVision: boolean;
   modelCapabilities: string[] | null;
   supportsThinking: boolean;
   isWelcome: boolean;
   welcome: ReactNode;
   conversation: ReactNode;
+  pdfPanel?: ReactNode;
   errorPayload: ErrorPayload | null;
+  statusToast: string | null;
   onRetryError: () => void;
   lastTokenUsage: TokenUsage | null;
 }
 
 export function WorkspaceView(props: WorkspaceViewProps) {
+  const { t } = useTranslation();
   const {
+    activeModel,
     auto_save_prompts,
     seen_autosave_tip,
     settingsLoaded,
     setSeenAutosaveTip,
   } = useSettings();
+  const {
+    status: qualityStatus,
+    loading: qualityLoading,
+    ollamaStatus,
+  } =
+    useModelQualityStatus(props.isStreaming);
   const [contextToast, setContextToast] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const conversationScrollRef = useRef<HTMLDivElement>(null);
@@ -82,6 +94,16 @@ export function WorkspaceView(props: WorkspaceViewProps) {
     if (!props.activeChatId) return;
     scrollPositions.current.set(props.activeChatId, event.currentTarget.scrollTop);
   };
+  const tierLabel = qualityStatus
+    ? t(`settings.quality${qualityStatus.tierLabel}`)
+    : null;
+  const modelPillText = qualityStatus
+    ? `${tierLabel} · ${
+        qualityStatus.supervisorModel ?? t("header.noSupervisor")
+      }`
+    : qualityLoading
+      ? `${activeModel ?? t("settings.noSupervisorSelected")} · ${t("common.loading")}`
+      : `${activeModel ?? t("settings.noSupervisorSelected")} ${t("workspace.onThisMachine")}`;
 
   const handleClearContext = async () => {
     try {
@@ -133,22 +155,54 @@ export function WorkspaceView(props: WorkspaceViewProps) {
         onOpenUsage={props.onOpenUsage}
       />
 
-      <main className="flex w-full min-w-0 flex-1 flex-col" onClick={props.onCloseChatSearch}>
-        <header className="border-b border-border">
-          <div className="flex items-center justify-start pl-6 w-full py-3">
+      <div className="flex min-h-0 min-w-0 flex-1">
+      <main
+        className={`flex h-full min-w-0 flex-col bg-[var(--bg)] ${
+          props.pdfPanel
+            ? "w-[60%] shrink-0"
+            : "w-full flex-1"
+        }`}
+        onClick={props.onCloseChatSearch}
+      >
+        <header>
+          <div className="flex w-full items-center justify-between gap-4 px-6 py-3">
             <div className="flex items-center gap-3">
-              <span className="text-sec text-secondary">{props.chatTitle}</span>
+              <span className="text-sec font-medium text-[var(--text-primary)]">
+                {props.chatTitle}
+              </span>
               {props.activeChatId && (
                 <button
                   type="button"
-                  aria-label="Clear memory"
-                  title="Clear memory (keep visible history)"
+                  aria-label={t("workspace.clearMemory")}
+                  title={t("workspace.clearMemory")}
                   className="rounded-md p-1 text-secondary hover:bg-[var(--bg-muted)] hover:text-primary"
                   onClick={() => void handleClearContext()}
                 >
                   <Eraser size={16} aria-hidden="true" />
                 </button>
               )}
+            </div>
+            <div
+              title={
+                qualityStatus && tierLabel
+                  ? t("header.qualityTierTooltip", { tier: tierLabel })
+                  : undefined
+              }
+              className="flex min-w-0 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-side)] px-3 py-1.5"
+            >
+              <span
+                aria-hidden="true"
+                className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                  ollamaStatus === "active"
+                    ? "bg-green-500"
+                    : ollamaStatus === "sleeping"
+                      ? "bg-orange-500"
+                      : "bg-gray-400"
+                }`}
+              />
+              <span className="max-w-48 truncate text-xs font-medium text-[var(--text-primary)]">
+                {modelPillText}
+              </span>
             </div>
           </div>
         </header>
@@ -159,9 +213,11 @@ export function WorkspaceView(props: WorkspaceViewProps) {
           onScroll={handleConversationScroll}
         >
           <div
-            className={`mx-auto max-w-column px-6 py-8 ${
-              props.isWelcome ? "flex min-h-full flex-col justify-center" : ""
-            }`}
+            className={
+              props.isWelcome
+                ? "mx-auto flex min-h-full w-full max-w-5xl flex-col justify-center px-6 py-8"
+                : "mx-auto max-w-column px-6 py-8"
+            }
           >
             {props.isWelcome ? (
               <>
@@ -171,16 +227,15 @@ export function WorkspaceView(props: WorkspaceViewProps) {
                   !seen_autosave_tip && (
                     <div className="mx-auto mt-4 flex max-w-3xl items-start justify-between gap-4 text-meta text-[var(--text-secondary)]">
                       <p>
-                        Tip: Nogic automatically saves prompts you use frequently
-                        to your Prompt Library. You can manage this in Settings.
+                        {t("workspace.promptAutoSaveTip")}
                       </p>
                       <button
                         type="button"
-                        aria-label="Dismiss auto-save tip"
+                        aria-label={t("workspace.dismissAutoSaveTip")}
                         onClick={() => setSeenAutosaveTip(true)}
                         className="shrink-0 underline-offset-2 hover:text-[var(--text-primary)] hover:underline"
                       >
-                        Dismiss
+                        {t("common.dismiss")}
                       </button>
                     </div>
                   )}
@@ -191,11 +246,17 @@ export function WorkspaceView(props: WorkspaceViewProps) {
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-column px-6 pb-6 pt-2">
+        <div className="mx-auto w-full max-w-4xl px-6 pb-6 pt-2">
+          {!props.isStreaming && props.input.startsWith("/") && (
+            <SlashCommandList
+              input={props.input}
+              onSelect={props.onInputChange}
+            />
+          )}
           {props.lastTokenUsage && (
             <p className="mb-1 text-[11px] text-[var(--text-tertiary)]">
-              Tokens: {formatTokenCount(props.lastTokenUsage.prompt_tokens)} in /{" "}
-              {formatTokenCount(props.lastTokenUsage.completion_tokens)} out
+              {t("usage.tokens")}: {formatTokenCount(props.lastTokenUsage.prompt_tokens)} {t("usage.in")} /{" "}
+              {formatTokenCount(props.lastTokenUsage.completion_tokens)} {t("usage.out")}
             </p>
           )}
           <Composer
@@ -206,18 +267,23 @@ export function WorkspaceView(props: WorkspaceViewProps) {
             isStreaming={props.isStreaming}
             onSend={props.onSend}
             onStop={props.onStop}
-            supportsVision={props.supportsVision}
             modelCapabilities={props.modelCapabilities}
             supportsThinking={props.supportsThinking}
           />
         </div>
       </main>
-      {contextToast && (
+      {props.pdfPanel && (
+        <aside className="relative isolate z-10 flex h-full min-h-0 w-[40%] shrink-0 flex-col border-l border-[var(--border)]">
+          {props.pdfPanel}
+        </aside>
+      )}
+      </div>
+      {(contextToast || props.statusToast) && (
         <div
           role="status"
-          className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-md border border-border bg-[var(--bg-elevated)] px-4 py-2 text-sec text-primary shadow-xl"
+          className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-md border border-border bg-[var(--bg-elevated)] px-4 py-2 text-sec text-primary"
         >
-          {contextToast}
+          {props.statusToast ? t(props.statusToast) : contextToast}
         </div>
       )}
     </div>

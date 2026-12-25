@@ -1,14 +1,23 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, CircleHelp } from "lucide-react";
+import {
+  ArrowUpRight,
+  Bug,
+  CircleHelp,
+  FileText,
+  Newspaper,
+  Scale,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
 import { getVersion } from "@tauri-apps/api/app";
 import { Button } from "./ui/button.tsx";
 import { useTranslation } from "react-i18next";
-import { resolveResource } from "@tauri-apps/api/path";
-import { openPath, openUrl } from "@tauri-apps/plugin-opener";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import { writeText } from "@tauri-apps/plugin-clipboard-manager";
 import { collectDiagnostics } from "@/diagnostics.ts";
-import { HelpModal } from "./HelpModal.tsx";
+import { DocumentModal } from "./DocumentModal.tsx";
 import { SettingsAboutUpdates } from "./SettingsAboutUpdates.tsx";
+import logoIcon from "@/assets/logo-icon.png";
 
 const ISSUES_URL = "https://github.com/nogic-app/nogic/issues";
 const REPORT_URL_PREFIX = `${ISSUES_URL}/new?body=`;
@@ -16,23 +25,35 @@ const MAX_DIAGNOSTICS_CHARS = 4000;
 const MAX_REPORT_URL_LENGTH = 8000;
 interface AboutLink {
   key: string;
-  /** Bundled documentation file, resolved from the app resources. */
-  file?: string;
+  icon: LucideIcon;
+  filePath?: string;
   /** External URL opened in the system browser. */
   url?: string;
 }
 
 const LINKS: AboutLink[] = [
-  { key: "documentation", file: "docs/DOCUMENTATION.md" },
-  { key: "licences", file: "docs/LICENSES.md" },
-  { key: "releaseNotes", file: "docs/RELEASE_NOTES.md" },
-  { key: "reportProblem", url: ISSUES_URL },
+  { key: "documentation", icon: FileText, filePath: "docs/DOCUMENTATION.md" },
+  { key: "licences", icon: Scale, filePath: "docs/LICENSES.md" },
+  {
+    key: "thirdPartyLicenses",
+    icon: ShieldCheck,
+    filePath: "docs/THIRD_PARTY_LICENSES.md",
+  },
+  { key: "releaseNotes", icon: Newspaper, filePath: "docs/RELEASE_NOTES.md" },
+  { key: "reportProblem", icon: Bug, url: ISSUES_URL },
 ];
+
+const DOCUMENT_TITLE_KEYS: Record<string, string> = {
+  "docs/DOCUMENTATION.md": "settings.documentation",
+  "docs/LICENSES.md": "settings.licences",
+  "docs/THIRD_PARTY_LICENSES.md": "settings.thirdPartyLicenses",
+  "docs/RELEASE_NOTES.md": "settings.releaseNotes",
+};
 
 export function SettingsAbout({ onOpenChangelog }: { onOpenChangelog?: () => void }) {
   const { t } = useTranslation();
   const [appVersion, setAppVersion] = useState("1.2.0");
-  const [helpOpen, setHelpOpen] = useState(false);
+  const [activeDocPath, setActiveDocPath] = useState<string | null>(null);
   const [linkError, setLinkError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -59,14 +80,18 @@ export function SettingsAbout({ onOpenChangelog }: { onOpenChangelog?: () => voi
         await reportProblem();
         return;
       }
-      if (link.file) {
-        await openPath(await resolveResource(link.file));
+      if (link.filePath) {
+        setActiveDocPath(link.filePath);
         return;
       }
       if (link.url) await openUrl(link.url);
     } catch (error) {
       console.error(`Could not open ${link.key}.`, error);
-      setLinkError(t("settings.openFailed"));
+      setLinkError(
+        t("errors.openTarget", {
+          target: t(`settings.${link.key}`),
+        }),
+      );
     }
   };
 
@@ -111,35 +136,34 @@ export function SettingsAbout({ onOpenChangelog }: { onOpenChangelog?: () => voi
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <img
-            src="/logo.png"
-            alt=""
-            aria-hidden="true"
-            className="h-12 w-12 rounded-lg object-contain mix-blend-multiply"
+            src={logoIcon}
+            alt="Nogic"
+            className="w-12 h-12 rounded-xl shadow-sm"
           />
           <div>
             <p className="text-title font-medium text-[var(--text-primary)]">
               Nogic
             </p>
             <p className="text-meta text-[var(--text-secondary)]">
-              <span>Version {appVersion}</span>
+              <span>{t("settingsAbout.version", { version: appVersion })}</span>
               <span aria-hidden="true"> · </span>
               <button type="button" onClick={onOpenChangelog} className="text-[var(--accent)] underline underline-offset-2">
-                What's new?
+                {t("settingsAbout.whatsNew")}
               </button>
             </p>
           </div>
         </div>
         <Button
           variant="outline"
-          onClick={() => setHelpOpen(true)}
-          className="inline-flex items-center gap-2"
+          onClick={() => setActiveDocPath("docs/DOCUMENTATION.md")}
+          className="h-9 rounded-lg border-[var(--border-strong)] bg-transparent px-4 text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]"
         >
           <CircleHelp size={16} aria-hidden="true" />
           {t("settings.help")}
         </Button>
       </div>
 
-      <p className="max-w-[52ch] text-sec text-[var(--text-secondary)]">
+      <p className="mb-3 max-w-[52ch] text-sm text-[var(--text-secondary)]">
         {t("settings.aboutDescription")}
       </p>
 
@@ -153,7 +177,10 @@ export function SettingsAbout({ onOpenChangelog }: { onOpenChangelog?: () => voi
               onClick={() => void openAboutLink(link)}
               className="group flex w-full items-center justify-between gap-4 py-2.5 text-start text-sec text-[var(--text-primary)] transition-colors duration-[120ms] hover:text-[var(--accent)]"
             >
-              <span>{t(`settings.${link.key}`)}</span>
+              <span className="flex items-center gap-2">
+                <link.icon size={16} aria-hidden="true" />
+                {t(`settings.${link.key}`)}
+              </span>
               <span className="flex items-center gap-1 text-meta text-[var(--text-tertiary)] transition-colors duration-[120ms] group-hover:text-[var(--accent)]">
                 {t("settings.open")}
                 <ArrowUpRight size={14} aria-hidden="true" />
@@ -174,7 +201,15 @@ export function SettingsAbout({ onOpenChangelog }: { onOpenChangelog?: () => voi
         </p>
       )}
 
-      <HelpModal open={helpOpen} onClose={() => setHelpOpen(false)} />
+      <DocumentModal
+        filePath={activeDocPath}
+        titleKey={
+          activeDocPath
+            ? DOCUMENT_TITLE_KEYS[activeDocPath]
+            : "settings.documentation"
+        }
+        onClose={() => setActiveDocPath(null)}
+      />
 
       <p className="text-meta text-[var(--text-tertiary)]">
         {t("settings.copyright")}

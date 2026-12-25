@@ -1,0 +1,1985 @@
+[
+  {
+    "id": "document_001",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a professional 10-slide PowerPoint presentation analyzing the site conditions of a proposed urban park in Casablanca, Morocco. Include location, accessibility, topography, climate, hydrology, vegetation, land use, opportunities, constraints, and design recommendations. Write in French.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 10,
+      "must_contain_text": [
+        "Casablanca",
+        "Analyse du site",
+        "Topographie",
+        "Contraintes",
+        "Opportunités"
+      ],
+      "must_have_chart": true,
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "site_analysis",
+      "landscape_architecture"
+    ],
+    "pack": "universal",
+    "skip_for_models": ["qwen3:1.7b"]
+  },
+  {
+    "id": "document_002",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Prepare a PowerPoint presentation explaining the ecological and landscape analysis of a degraded former quarry in Aouli, Morocco. Cover geology, slopes, erosion, hydrology, biodiversity, soil conditions, and rehabilitation opportunities. Use French.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 12,
+      "must_contain_text": [
+        "Aouli",
+        "Carrière",
+        "Biodiversité",
+        "Érosion",
+        "Réhabilitation"
+      ],
+      "must_have_chart": true,
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "site_analysis",
+      "quarry_rehabilitation"
+    ],
+    "pack": "universal",
+    "skip_for_models": ["qwen3:1.7b"]
+  },
+  {
+    "id": "document_003",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Generate an 8-slide PowerPoint about urban landscape analysis for a new residential extension in Benguerir. Include the urban context, existing villages, green corridors, waterways, mobility, climate, and landscape connectivity. Include a bar chart. Write in French.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 8,
+      "must_contain_text": [
+        "Benguerir",
+        "Trame verte",
+        "Mobilité",
+        "Oueds",
+        "Analyse urbaine"
+      ],
+      "must_have_chart": true,
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "site_analysis",
+      "urban_planning"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_004",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a PowerPoint explaining the environmental diagnosis of a coastal landscape site in Mohammedia. Include coastal erosion, wind exposure, soil salinity, existing vegetation, public access, and ecological sensitivity. Use a professional academic presentation style in French.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 9,
+      "must_contain_text": [
+        "Mohammedia",
+        "Érosion côtière",
+        "Salinité",
+        "Vent",
+        "Diagnostic environnemental"
+      ],
+      "must_have_chart": true,
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "site_analysis",
+      "coastal_landscape"
+    ],
+    "pack": "universal",
+    "skip_for_models": ["qwen3:1.7b"]
+  },
+  {
+    "id": "document_005",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Make a 10-slide site analysis presentation for a 2,000 m² private villa garden in Morocco. Explain sun exposure, prevailing winds, access, existing trees, privacy, topography, drainage, and landscape design opportunities. Write in French.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 10,
+      "must_contain_text": [
+        "Villa",
+        "2 000 m²",
+        "Ensoleillement",
+        "Drainage",
+        "Diagnostic"
+      ],
+      "must_have_chart": false,
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "site_analysis",
+      "private_garden"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_006",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a 10-slide PowerPoint presenting a drought-tolerant plant palette for public landscapes in Casablanca. Include at least 12 plants, their botanical names, water requirements, mature dimensions, exposure, and landscape uses. Write in French and include illustrated plant cards.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 10,
+      "must_contain_text": [
+        "Casablanca",
+        "Plantes résistantes à la sécheresse",
+        "Nom botanique",
+        "Besoins hydriques"
+      ],
+      "must_have_plant_cards": true,
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "plant_palette",
+      "drought_tolerant"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_007",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Prepare a PowerPoint with a Mediterranean planting palette for a luxury resort. Present 15 tree, shrub, perennial, and groundcover species, including botanical names, flowering periods, colors, mature heights, and maintenance requirements.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 12,
+      "must_contain_text": [
+        "Mediterranean",
+        "Planting palette",
+        "Botanical name",
+        "Flowering period",
+        "Maintenance"
+      ],
+      "must_have_plant_cards": true,
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "plant_palette",
+      "resort_design"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_008",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Generate an illustrated PowerPoint plant catalogue for a biodiversity-friendly urban park in Rabat. Include 15 native or locally adapted Moroccan plant species, their ecological functions, wildlife value, water requirements, and recommended planting locations.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 12,
+      "must_contain_text": [
+        "Rabat",
+        "Flore marocaine",
+        "Biodiversité",
+        "Espèces locales",
+        "Faune"
+      ],
+      "must_have_plant_cards": true,
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "plant_palette",
+      "native_plants",
+      "biodiversity"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_009",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create an 8-slide presentation proposing a plant palette for a contemporary villa garden in Marrakech. Include palms, shade trees, shrubs, aromatic plants, succulents, and groundcovers. Specify botanical names, dimensions, irrigation needs, and maintenance levels.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 8,
+      "must_contain_text": [
+        "Marrakech",
+        "Villa",
+        "Palette végétale",
+        "Arrosage",
+        "Entretien"
+      ],
+      "must_have_plant_cards": true,
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "plant_palette",
+      "villa_garden"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_010",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Make a PowerPoint comparing 12 ornamental plant species suitable for roadside planting in Morocco. Include pollution tolerance, drought resistance, root behavior, mature size, visual qualities, and maintenance needs. Use French.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 9,
+      "must_contain_text": [
+        "Plantation routière",
+        "Résistance à la sécheresse",
+        "Système racinaire",
+        "Entretien"
+      ],
+      "must_have_plant_cards": true,
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "plant_palette",
+      "roadside_landscape"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_011",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Prepare a professional client pitch presentation for a luxury ecological resort in Morocco. Present the design concept, guest experience, landscape organization, water strategy, biodiversity, material palette, and expected project benefits. Use French and persuasive visual storytelling.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 12,
+      "must_contain_text": [
+        "Concept paysager",
+        "Expérience client",
+        "Biodiversité",
+        "Gestion de l'eau",
+        "Resort"
+      ],
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "client_pitch",
+      "hospitality"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_012",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a 10-slide client presentation proposing the redesign of a neglected urban square in Casablanca. Explain the existing problems, proposed concept, accessibility improvements, public seating, vegetation, lighting, and implementation phases. Write in French.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 10,
+      "must_contain_text": [
+        "Casablanca",
+        "Place publique",
+        "Accessibilité",
+        "Mobilier urbain",
+        "Phasage"
+      ],
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "client_pitch",
+      "public_space"
+    ],
+    "pack": "universal",
+    "skip_for_models": ["qwen3:1.7b"]
+  },
+  {
+    "id": "document_013",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Develop a professional 12-slide PowerPoint pitch for a sustainable residential landscape development. Include project vision, master plan principles, green infrastructure, recreational spaces, ecological benefits, materials, and a convincing implementation strategy.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 12,
+      "must_contain_text": [
+        "Vision",
+        "Master plan",
+        "Infrastructure verte",
+        "Espaces récréatifs",
+        "Durabilité"
+      ],
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "client_pitch",
+      "residential"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_014",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a persuasive client presentation for the rehabilitation of a former industrial site into a public ecological park. Include the transformation concept, contaminated-site considerations, restoration strategy, public uses, biodiversity, and long-term value.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 11,
+      "must_contain_text": [
+        "Réhabilitation",
+        "Parc écologique",
+        "Site industriel",
+        "Restauration",
+        "Valeur publique"
+      ],
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "client_pitch",
+      "ecological_restoration"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_015",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Prepare a client pitch for a contemporary private garden of 2,000 m². Explain the design concept, outdoor living areas, planting strategy, swimming pool surroundings, irrigation, lighting, and project phasing. Use French and a premium presentation style.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 10,
+      "must_contain_text": [
+        "2 000 m²",
+        "Concept",
+        "Piscine",
+        "Plan de plantation",
+        "Éclairage"
+      ],
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "client_pitch",
+      "private_garden"
+    ],
+    "pack": "universal",
+    "skip_for_models": ["qwen3:1.7b"]
+  },
+  {
+    "id": "document_016",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a 10-slide landscape maintenance plan presentation for a public park in Rabat. Include seasonal tasks, irrigation management, pruning, mowing, fertilization, pest monitoring, equipment, and annual maintenance scheduling.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 10,
+      "must_contain_text": [
+        "Rabat",
+        "Plan d'entretien",
+        "Arrosage",
+        "Taille",
+        "Calendrier annuel"
+      ],
+      "must_have_chart": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "maintenance_plan",
+      "public_park"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_017",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Generate a PowerPoint explaining the maintenance strategy for a Mediterranean resort landscape. Cover daily, weekly, monthly, and seasonal tasks, irrigation system inspections, plant replacement, poolside vegetation, and maintenance staffing.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 9,
+      "must_contain_text": [
+        "Resort",
+        "Maintenance",
+        "Irrigation",
+        "Seasonal tasks",
+        "Staffing"
+      ],
+      "must_have_chart": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "maintenance_plan",
+      "hospitality"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_018",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Prepare a detailed landscape maintenance presentation for a private villa garden in Marrakech. Include plant care, irrigation scheduling, lawn maintenance, tree pruning, pest prevention, and annual maintenance costs.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 8,
+      "must_contain_text": [
+        "Marrakech",
+        "Jardin privé",
+        "Entretien",
+        "Arrosage",
+        "Coûts annuels"
+      ],
+      "must_have_chart": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "maintenance_plan",
+      "villa"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_019",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a maintenance plan presentation for an urban green corridor in Morocco. Explain tree inspections, shrub maintenance, biodiversity monitoring, irrigation, pedestrian safety, waste management, and annual performance indicators.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 10,
+      "must_contain_text": [
+        "Corridor écologique",
+        "Entretien",
+        "Biodiversité",
+        "Sécurité",
+        "Indicateurs"
+      ],
+      "must_have_chart": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "maintenance_plan",
+      "green_infrastructure"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_020",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Develop a professional presentation outlining a five-year maintenance and management plan for a restored former quarry. Include vegetation establishment, erosion monitoring, water management, invasive species control, biodiversity monitoring, and restoration success indicators.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pptx",
+      "min_slides": 11,
+      "must_contain_text": [
+        "Five-year plan",
+        "Quarry restoration",
+        "Erosion",
+        "Biodiversity monitoring",
+        "Maintenance"
+      ],
+      "must_have_chart": true
+    },
+    "tags": [
+      "document",
+      "pptx",
+      "maintenance_plan",
+      "quarry_restoration"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_021",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a professional PDF technical memo summarizing the proposed landscape design modifications for a public park in Casablanca. Include project background, design objectives, technical decisions, environmental considerations, and recommendations. Use formal French.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pdf",
+      "min_pages": 3,
+      "must_contain_text": [
+        "Note technique",
+        "Casablanca",
+        "Objectifs",
+        "Recommandations"
+      ],
+      "must_have_images": false
+    },
+    "tags": [
+      "document",
+      "pdf",
+      "memo",
+      "landscape_architecture"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_022",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Write a technical memorandum in PDF format evaluating the feasibility of installing a rainwater harvesting system for a 2,000 m² villa garden in Morocco. Include assumptions, calculations, storage requirements, irrigation applications, limitations, and recommendations.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pdf",
+      "min_pages": 4,
+      "must_contain_text": [
+        "Note technique",
+        "2 000 m²",
+        "Eaux pluviales",
+        "Stockage",
+        "Irrigation"
+      ],
+      "must_have_chart": true
+    },
+    "tags": [
+      "document",
+      "pdf",
+      "memo",
+      "water_management"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_023",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Prepare a two-to-four-page professional project memo in PDF explaining the technical justification for selecting permeable paving in an urban landscape project. Discuss stormwater infiltration, surface runoff, maintenance, accessibility, and material selection.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pdf",
+      "min_pages": 3,
+      "must_contain_text": [
+        "Note technique",
+        "Revêtement perméable",
+        "Infiltration",
+        "Ruissellement",
+        "Accessibilité"
+      ],
+      "must_have_images": false
+    },
+    "tags": [
+      "document",
+      "pdf",
+      "memo",
+      "technical_specifications"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_024",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Generate a comprehensive landscape architecture site inspection checklist in PDF format for a construction project. Include site access, existing vegetation, levels, soil, drainage, utilities, materials, safety, and photographic documentation.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pdf",
+      "min_pages": 4,
+      "must_contain_text": [
+        "Checklist",
+        "Inspection du site",
+        "Végétation",
+        "Drainage",
+        "Sécurité"
+      ],
+      "must_have_images": false
+    },
+    "tags": [
+      "document",
+      "pdf",
+      "checklist",
+      "site_inspection"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_025",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a printable PDF checklist for the installation and commissioning of an automatic irrigation system in a landscape project. Include pipe installation, valves, filters, pumps, sprinklers, drip lines, pressure testing, and controller programming.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pdf",
+      "min_pages": 3,
+      "must_contain_text": [
+        "Checklist",
+        "Irrigation automatique",
+        "Pression",
+        "Électrovannes",
+        "Mise en service"
+      ],
+      "must_have_images": false
+    },
+    "tags": [
+      "document",
+      "pdf",
+      "checklist",
+      "irrigation"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_026",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Produce a detailed PDF checklist for landscape project handover. Include planting quality, tree anchoring, soil preparation, irrigation testing, lighting, paving, furniture, accessibility, defects, and client approval.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pdf",
+      "min_pages": 4,
+      "must_contain_text": [
+        "Réception des travaux",
+        "Checklist",
+        "Plantation",
+        "Éclairage",
+        "Réserves"
+      ],
+      "must_have_images": false
+    },
+    "tags": [
+      "document",
+      "pdf",
+      "checklist",
+      "project_handover"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_027",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a legal reference PDF summarizing the main Moroccan environmental impact assessment framework applicable to landscape and urban development projects. Include the relevant legislation, responsible authorities, assessment stages, public consultation, and approval process. Clearly distinguish legal requirements from recommendations.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pdf",
+      "min_pages": 6,
+      "must_contain_text": [
+        "Maroc",
+        "Évaluation environnementale",
+        "Cadre juridique",
+        "Consultation publique",
+        "Autorités compétentes"
+      ],
+      "must_have_images": false
+    },
+    "tags": [
+      "document",
+      "pdf",
+      "legal_reference",
+      "environmental_law"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_028",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Prepare a PDF legal reference guide explaining the regulatory considerations for public green spaces, accessibility, public safety, and landscape construction in Morocco. Include legal references, their scope, responsible institutions, and practical implications. Do not invent article numbers or legislation.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pdf",
+      "min_pages": 6,
+      "must_contain_text": [
+        "Références juridiques",
+        "Maroc",
+        "Accessibilité",
+        "Sécurité",
+        "Espaces publics"
+      ],
+      "must_have_images": false
+    },
+    "tags": [
+      "document",
+      "pdf",
+      "legal_reference",
+      "public_space"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_029",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Generate a legal reference PDF on Moroccan regulations and institutional responsibilities concerning water resource protection, wastewater reuse, and irrigation in landscape projects. Separate verified legislation, institutional guidance, and technical recommendations.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pdf",
+      "min_pages": 5,
+      "must_contain_text": [
+        "Ressources en eau",
+        "Eaux usées",
+        "Réutilisation",
+        "Réglementation marocaine"
+      ],
+      "must_have_images": false
+    },
+    "tags": [
+      "document",
+      "pdf",
+      "legal_reference",
+      "water_regulations"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_030",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Prepare a concise PDF client summary presenting a proposed ecological garden design. Include the client's needs, design concept, main landscape features, plant selection strategy, irrigation approach, estimated project phases, and key benefits.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pdf",
+      "min_pages": 3,
+      "must_contain_text": [
+        "Résumé du projet",
+        "Concept paysager",
+        "Palette végétale",
+        "Irrigation",
+        "Phasage"
+      ],
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pdf",
+      "client_summary",
+      "garden_design"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_031",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a PDF executive summary for a landscape rehabilitation project involving a degraded quarry in Morocco. Explain the initial condition, environmental problems, rehabilitation objectives, proposed interventions, biodiversity benefits, and implementation priorities.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pdf",
+      "min_pages": 4,
+      "must_contain_text": [
+        "Résumé exécutif",
+        "Carrière",
+        "Réhabilitation",
+        "Biodiversité",
+        "Interventions"
+      ],
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pdf",
+      "client_summary",
+      "quarry_rehabilitation"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_032",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Generate a professional PDF summary for a residential landscape master plan in Benguerir. Include project objectives, spatial organization, green infrastructure, pedestrian circulation, planting strategy, sustainability measures, and principal design recommendations.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pdf",
+      "min_pages": 4,
+      "must_contain_text": [
+        "Benguerir",
+        "Master plan",
+        "Organisation spatiale",
+        "Trame verte",
+        "Durabilité"
+      ],
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pdf",
+      "client_summary",
+      "master_planning"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_033",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Write a technical site analysis report in PDF for a proposed urban park. Include geographical context, climate, topography, hydrology, soil, vegetation, accessibility, surrounding land use, opportunities, and constraints. Use clear French technical terminology.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pdf",
+      "min_pages": 8,
+      "must_contain_text": [
+        "Analyse du site",
+        "Topographie",
+        "Hydrologie",
+        "Végétation",
+        "Contraintes"
+      ],
+      "must_have_chart": true,
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pdf",
+      "site_analysis",
+      "urban_park"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_034",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a detailed PDF environmental diagnosis of an abandoned mining site in Aouli, Morocco. Include geological conditions, slope stability considerations, soil degradation, water systems, existing vegetation, biodiversity, and restoration potential.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pdf",
+      "min_pages": 10,
+      "must_contain_text": [
+        "Aouli",
+        "Diagnostic environnemental",
+        "Géologie",
+        "Stabilité des talus",
+        "Restauration"
+      ],
+      "must_have_chart": true,
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pdf",
+      "site_analysis",
+      "mining_landscape"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_035",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Produce a PDF site analysis report for a coastal public landscape project in Morocco. Include coastal geomorphology, prevailing winds, vegetation, soil salinity, erosion risks, pedestrian accessibility, and environmental sensitivities. Add a structured opportunities and constraints assessment.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "pdf",
+      "min_pages": 8,
+      "must_contain_text": [
+        "Analyse du site",
+        "Littoral",
+        "Salinité",
+        "Érosion",
+        "Enjeux environnementaux"
+      ],
+      "must_have_chart": true,
+      "must_have_images": true
+    },
+    "tags": [
+      "document",
+      "pdf",
+      "site_analysis",
+      "coastal_landscape"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_036",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Write a structured Word technical memo evaluating the landscape design of a public park in Rabat. Include purpose, existing conditions, design assessment, technical observations, environmental implications, and recommendations. Use professional French.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "docx",
+      "min_sections": 5,
+      "must_contain_text": [
+        "Note technique",
+        "Rabat",
+        "Diagnostic",
+        "Observations",
+        "Recommandations"
+      ]
+    },
+    "tags": [
+      "document",
+      "docx",
+      "memo",
+      "landscape_architecture"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_037",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Draft a Word technical memorandum explaining the design and sizing considerations for an irrigation system in a 2,000 m² villa garden. Include assumptions, irrigation zones, estimated demand, equipment, hydraulic considerations, and recommendations.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "docx",
+      "min_sections": 6,
+      "must_contain_text": [
+        "Note technique",
+        "2 000 m²",
+        "Zones d'arrosage",
+        "Débit",
+        "Dimensionnement"
+      ]
+    },
+    "tags": [
+      "document",
+      "docx",
+      "memo",
+      "irrigation"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_038",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a Word memo documenting the technical justification for using native and locally adapted plants in an urban landscape project in Morocco. Include climate suitability, water efficiency, ecological value, maintenance requirements, and design implications.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "docx",
+      "min_sections": 5,
+      "must_contain_text": [
+        "Note technique",
+        "Flore locale",
+        "Adaptation climatique",
+        "Biodiversité",
+        "Entretien"
+      ]
+    },
+    "tags": [
+      "document",
+      "docx",
+      "memo",
+      "native_plants"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_039",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Generate a Word checklist for a landscape architect conducting a preliminary site visit. Include access, boundaries, levels, existing vegetation, soil, drainage, utilities, neighboring buildings, photographs, and client requirements. Use practical checkboxes.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "docx",
+      "min_sections": 5,
+      "must_contain_text": [
+        "Checklist",
+        "Visite de site",
+        "Topographie",
+        "Végétation existante",
+        "Réseaux"
+      ]
+    },
+    "tags": [
+      "document",
+      "docx",
+      "checklist",
+      "site_inspection"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_040",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Prepare a Word checklist for the installation of a landscape planting project. Include plant delivery inspection, species verification, root-ball quality, planting pits, soil preparation, staking, watering, mulching, and handover.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "docx",
+      "min_sections": 6,
+      "must_contain_text": [
+        "Checklist",
+        "Plantation",
+        "Mottes racinaires",
+        "Préparation du sol",
+        "Arrosage"
+      ]
+    },
+    "tags": [
+      "document",
+      "docx",
+      "checklist",
+      "planting"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_041",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a Word checklist for the final inspection of a completed public landscape project. Include paving, accessibility, lighting, irrigation, plant health, furniture installation, drainage, safety, defects, and acceptance signatures.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "docx",
+      "min_sections": 6,
+      "must_contain_text": [
+        "Réception",
+        "Checklist",
+        "Accessibilité",
+        "Éclairage",
+        "Réserves"
+      ]
+    },
+    "tags": [
+      "document",
+      "docx",
+      "checklist",
+      "project_handover"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_042",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Write a Word legal reference document summarizing the Moroccan environmental impact assessment framework for landscape and urban development projects. Explain the legal framework, institutional roles, assessment procedures, public participation, and approval requirements. Do not fabricate legal references.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "docx",
+      "min_sections": 6,
+      "must_contain_text": [
+        "Cadre juridique",
+        "Maroc",
+        "Étude d'impact environnemental",
+        "Procédure",
+        "Consultation publique"
+      ]
+    },
+    "tags": [
+      "document",
+      "docx",
+      "legal_reference",
+      "environmental_law"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_043",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Prepare a Word legal reference guide covering the regulatory considerations for public space accessibility and safety in Moroccan urban landscape projects. Identify relevant legislation, competent institutions, practical obligations, and areas requiring legal verification.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "docx",
+      "min_sections": 5,
+      "must_contain_text": [
+        "Références juridiques",
+        "Accessibilité",
+        "Sécurité",
+        "Espaces publics",
+        "Institutions compétentes"
+      ]
+    },
+    "tags": [
+      "document",
+      "docx",
+      "legal_reference",
+      "accessibility"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_044",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a Word legal reference document explaining Moroccan water resource regulations relevant to landscape irrigation and wastewater reuse. Include institutional responsibilities, regulatory principles, practical implications, and references requiring verification.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "docx",
+      "min_sections": 5,
+      "must_contain_text": [
+        "Ressources en eau",
+        "Réutilisation",
+        "Irrigation",
+        "Réglementation marocaine",
+        "Organismes compétents"
+      ]
+    },
+    "tags": [
+      "document",
+      "docx",
+      "legal_reference",
+      "water_regulations"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_045",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a Word client summary for a proposed private garden project in Marrakech. Include the client's objectives, concept, outdoor spaces, plant palette, irrigation strategy, materials, project stages, and expected maintenance needs.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "docx",
+      "min_sections": 6,
+      "must_contain_text": [
+        "Résumé du projet",
+        "Marrakech",
+        "Concept paysager",
+        "Palette végétale",
+        "Phasage"
+      ],
+      "must_have_plant_cards": true
+    },
+    "tags": [
+      "document",
+      "docx",
+      "client_summary",
+      "garden_design"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_046",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Prepare a Word executive summary for the rehabilitation of a degraded mining landscape in Aouli. Include the existing situation, project vision, ecological restoration strategy, biodiversity objectives, technical interventions, and expected results.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "docx",
+      "min_sections": 6,
+      "must_contain_text": [
+        "Aouli",
+        "Résumé exécutif",
+        "Réhabilitation",
+        "Restauration écologique",
+        "Biodiversité"
+      ]
+    },
+    "tags": [
+      "document",
+      "docx",
+      "client_summary",
+      "quarry_rehabilitation"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_047",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Write a Word client summary for a sustainable urban park proposal in Casablanca. Explain the design vision, spatial organization, public facilities, planting strategy, water management, accessibility, and expected community benefits.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "docx",
+      "min_sections": 6,
+      "must_contain_text": [
+        "Casablanca",
+        "Résumé du projet",
+        "Parc urbain",
+        "Gestion de l'eau",
+        "Bénéfices sociaux"
+      ]
+    },
+    "tags": [
+      "document",
+      "docx",
+      "client_summary",
+      "urban_park"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_048",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Develop a Word site analysis report for a proposed landscape project in Benguerir. Include geographical context, topography, climate, hydrology, vegetation, accessibility, surrounding land uses, ecological networks, constraints, and opportunities.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "docx",
+      "min_sections": 8,
+      "must_contain_text": [
+        "Benguerir",
+        "Analyse du site",
+        "Topographie",
+        "Hydrologie",
+        "Trame écologique"
+      ]
+    },
+    "tags": [
+      "document",
+      "docx",
+      "site_analysis",
+      "urban_planning"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_049",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create a detailed Word site diagnosis for an abandoned quarry. Discuss geology, slope gradients, soil degradation, erosion, hydrological systems, vegetation succession, biodiversity, safety, and restoration potential. Include a structured constraints and opportunities table.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "docx",
+      "min_sections": 8,
+      "must_contain_text": [
+        "Diagnostic du site",
+        "Carrière",
+        "Géologie",
+        "Érosion",
+        "Opportunités"
+      ],
+      "must_have_chart": false
+    },
+    "tags": [
+      "document",
+      "docx",
+      "site_analysis",
+      "quarry_rehabilitation"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_050",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Write a Word site analysis report for a coastal landscape development in Morocco. Include coastal morphology, topography, prevailing winds, salt exposure, hydrology, vegetation, accessibility, environmental constraints, and design opportunities.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "docx",
+      "min_sections": 8,
+      "must_contain_text": [
+        "Analyse du site",
+        "Littoral",
+        "Vents dominants",
+        "Salinité",
+        "Contraintes environnementales"
+      ]
+    },
+    "tags": [
+      "document",
+      "docx",
+      "site_analysis",
+      "coastal_landscape"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_051",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create an Excel workbook for estimating the planting budget of a 5,000 m² public park. Include plant species, botanical names, quantities, unit prices, planting costs, transport, labor, subtotal, contingency, and total project cost. Include formulas and a budget chart.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "xlsx",
+      "min_sheets": 4,
+      "must_contain_text": [
+        "Plant Budget",
+        "Species",
+        "Quantity",
+        "Unit Price",
+        "Total Cost"
+      ],
+      "must_have_chart": true,
+      "must_have_plant_cards": false
+    },
+    "tags": [
+      "document",
+      "xlsx",
+      "plant_budget",
+      "cost_estimation"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_052",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Build an Excel water-use calculator for a 2,000 m² villa garden in Morocco. Include irrigation zones, planted areas, plant water requirements, reference evapotranspiration, crop coefficients, irrigation efficiency, estimated daily demand, monthly consumption, and formulas that update automatically.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "xlsx",
+      "min_sheets": 4,
+      "must_contain_text": [
+        "Water Use Calculator",
+        "Irrigation Zones",
+        "Evapotranspiration",
+        "Monthly Consumption",
+        "Water Demand"
+      ],
+      "must_have_chart": true
+    },
+    "tags": [
+      "document",
+      "xlsx",
+      "water_calculator",
+      "irrigation"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_053",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Generate an Excel workbook for comparing the purchase and installation costs of 20 landscape plant species. Include botanical name, plant category, dimensions, nursery price, quantity, installation cost, maintenance cost, and calculated totals. Use formulas and a summary dashboard.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "xlsx",
+      "min_sheets": 3,
+      "must_contain_text": [
+        "Plant Cost Comparison",
+        "Botanical Name",
+        "Nursery Price",
+        "Installation Cost",
+        "Summary"
+      ],
+      "must_have_chart": true
+    },
+    "tags": [
+      "document",
+      "xlsx",
+      "plant_budget",
+      "plant_costs"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_054",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create an Excel workbook calculating the irrigation water requirements of a drought-tolerant urban park in Casablanca. Include plant groups, irrigation areas, seasonal water requirements, irrigation frequency, system efficiency, monthly demand, and annual consumption. Use editable input cells and formulas.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "xlsx",
+      "min_sheets": 4,
+      "must_contain_text": [
+        "Casablanca",
+        "Water Requirements",
+        "Irrigation Frequency",
+        "Monthly Demand",
+        "Annual Consumption"
+      ],
+      "must_have_chart": true
+    },
+    "tags": [
+      "document",
+      "xlsx",
+      "water_calculator",
+      "drought_tolerant"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_055",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Prepare an Excel workbook for the complete landscape construction budget of a private garden. Include earthworks, paving, planting, irrigation, lighting, furniture, labor, equipment, contingency, taxes, and overall project totals. Add formulas and category-based charts.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "xlsx",
+      "min_sheets": 5,
+      "must_contain_text": [
+        "Landscape Budget",
+        "Earthworks",
+        "Planting",
+        "Irrigation",
+        "Project Total"
+      ],
+      "must_have_chart": true
+    },
+    "tags": [
+      "document",
+      "xlsx",
+      "project_budget",
+      "cost_estimation"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_056",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Build an Excel plant inventory and maintenance workbook for a public park. Include botanical names, common names, plant categories, quantities, planting locations, maintenance frequencies, replacement rates, and annual maintenance costs. Add filters and summary charts.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "xlsx",
+      "min_sheets": 4,
+      "must_contain_text": [
+        "Plant Inventory",
+        "Botanical Name",
+        "Maintenance Frequency",
+        "Replacement Rate",
+        "Annual Cost"
+      ],
+      "must_have_chart": true
+    },
+    "tags": [
+      "document",
+      "xlsx",
+      "plant_inventory",
+      "maintenance"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_057",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create an Excel calculator for estimating monthly irrigation costs for a 10,000 m² resort landscape. Include water consumption, irrigation zones, water tariffs, pumping energy, seasonal variation, maintenance costs, and annual expenditure. All calculations must use formulas.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "xlsx",
+      "min_sheets": 4,
+      "must_contain_text": [
+        "Resort",
+        "Irrigation Costs",
+        "Water Consumption",
+        "Energy Costs",
+        "Annual Expenditure"
+      ],
+      "must_have_chart": true
+    },
+    "tags": [
+      "document",
+      "xlsx",
+      "water_calculator",
+      "operational_costs"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_058",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Generate an Excel workbook for preparing a detailed tree and shrub planting schedule for an urban landscape project. Include species, botanical names, planting density, quantities, spacing, mature height, root-ball dimensions, nursery prices, and installation totals.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "xlsx",
+      "min_sheets": 3,
+      "must_contain_text": [
+        "Planting Schedule",
+        "Tree Species",
+        "Shrub Species",
+        "Planting Density",
+        "Root Ball"
+      ],
+      "must_have_chart": false
+    },
+    "tags": [
+      "document",
+      "xlsx",
+      "plant_budget",
+      "planting_schedule"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_059",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Create an Excel workbook comparing three irrigation scenarios for a 3,000 m² landscape project: conventional irrigation, drip irrigation, and drought-adapted planting with reduced irrigation. Calculate monthly water consumption, annual costs, water savings, and percentage reductions. Include formulas and comparison charts.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "xlsx",
+      "min_sheets": 4,
+      "must_contain_text": [
+        "Irrigation Scenarios",
+        "Drip Irrigation",
+        "Water Savings",
+        "Annual Costs",
+        "Percentage Reduction"
+      ],
+      "must_have_chart": true
+    },
+    "tags": [
+      "document",
+      "xlsx",
+      "water_calculator",
+      "scenario_comparison"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "document_060",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "documents",
+    "prompt": "Develop an Excel workbook for estimating the five-year maintenance budget of a restored ecological quarry landscape. Include annual planting replacement, irrigation, erosion control, invasive species management, staff costs, equipment, biodiversity monitoring, and cumulative expenditure. Include formulas and a five-year cost evolution chart.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "file_generated",
+      "format": "xlsx",
+      "min_sheets": 5,
+      "must_contain_text": [
+        "Quarry Restoration",
+        "Five-Year Budget",
+        "Plant Replacement",
+        "Erosion Control",
+        "Biodiversity Monitoring"
+      ],
+      "must_have_chart": true
+    },
+    "tags": [
+      "document",
+      "xlsx",
+      "maintenance_budget",
+      "quarry_restoration"
+    ],
+    "pack": "universal"
+  }
+]

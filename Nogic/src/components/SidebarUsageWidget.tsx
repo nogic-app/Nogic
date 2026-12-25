@@ -85,7 +85,7 @@ export function SidebarUsageWidget({ onOpenUsage }: SidebarUsageWidgetProps) {
     value === null ? "—" : `${value.toFixed(1)}`;
 
   return (
-    <div className="group relative min-w-0 flex-1">
+    <div className="group relative min-w-0 w-full">
       <div
         tabIndex={0}
         role="group"
@@ -93,7 +93,7 @@ export function SidebarUsageWidget({ onOpenUsage }: SidebarUsageWidgetProps) {
         className="min-w-0 cursor-default rounded-md px-1 py-1 outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
       >
         <MiniBar
-          label={t("usage.modelVram", "Ollama Model VRAM")}
+          label={t("usage.modelVram", "Model VRAM")}
           detail={appUsage?.model_vram ?? "—"}
           percent={vramPercent}
           warning={vramWarning}
@@ -138,7 +138,7 @@ export function SidebarUsageWidget({ onOpenUsage }: SidebarUsageWidgetProps) {
             </dd>
           </div>
           <div className="flex justify-between gap-2">
-            <dt>{t("usage.modelVram", "Ollama Model VRAM")}</dt>
+            <dt>{t("usage.modelVram", "Model VRAM")}</dt>
             <dd className="font-mono">
               {appUsage?.model_vram ?? "—"} / {gb(vramTotal)} GB
             </dd>

@@ -6,67 +6,32 @@ from datetime import date
 from typing import Any
 
 from docx import Document
-from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
+from docx.enum.text import WD_TAB_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Inches, Mm, Pt, RGBColor
+from docx.shared import Mm, RGBColor
+
 from memo_content import chat_message_items
 from memo_docx_components import (
-    add_bottom_border,
     add_conversation,
     add_files,
-    align_for_text,
     docx_run,
     set_default_font,
 )
 from memo_docx_sections import add_memo_sections, add_sources
+from memo_docx_theme import add_cover
 from memo_export_assets import app_icon_path
-from memo_templates import MEMO_TEMPLATES, get_template_type, messages_for_template
+from memo_templates import (
+    MEMO_TEMPLATES,
+    get_template_type,
+    messages_for_template,
+    trailing_sections,
+)
 
-INK = RGBColor(0x1F, 0x1F, 0x1D)
 BODY = RGBColor(0x2B, 0x2B, 0x28)
 SECONDARY = RGBColor(0x6B, 0x6B, 0x66)
 ACCENT = RGBColor(0x4A, 0x6B, 0x4E)
-RULE = "E5E3DD"
 REPORT_TITLE = "Nogic Report"
-
-
-def _add_header(
-    document: Any,
-    title: str,
-    model_name: str,
-    message_count: int,
-    current_date: str,
-    template_type: str,
-) -> None:
-    template = MEMO_TEMPLATES[template_type]
-    header = document.add_table(rows=1, cols=2)
-    header.alignment = WD_TABLE_ALIGNMENT.CENTER
-    header.autofit = False
-    header.columns[0].width = Inches(3.2)
-    header.columns[1].width = Inches(3.2)
-    left, right = header.rows[0].cells
-    left.width = Inches(3.2)
-    right.width = Inches(3.2)
-    docx_run(left.paragraphs[0], "Nogic", 16, ACCENT, True)
-    docx_run(right.paragraphs[0], "Chat export", 9.5, SECONDARY)
-    right.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.RIGHT
-
-    heading = document.add_paragraph()
-    heading.paragraph_format.space_before = Pt(8)
-    heading.paragraph_format.space_after = Pt(4)
-    align_for_text(heading, REPORT_TITLE)
-    docx_run(heading, REPORT_TITLE, template.title_size, INK, True)
-
-    metadata = document.add_paragraph()
-    metadata.paragraph_format.space_after = Pt(12)
-    text = (
-        f"Exported {current_date} · {message_count} messages · Model {model_name}"
-    )
-    align_for_text(metadata, text)
-    docx_run(metadata, text, 9.5, SECONDARY)
-    add_bottom_border(metadata, RULE)
 
 
 def _append_field(paragraph: Any, field: str) -> None:
@@ -136,25 +101,69 @@ def render_docx(
         section.right_margin = Mm(22)
         section.top_margin = Mm(17)
         section.bottom_margin = Mm(20)
-    _add_header(
+    _add_cover_and_blocks(
         document,
         title,
+        render_messages,
+        messages,
         model_name,
-        len(chat_message_items(render_messages)),
         current_date,
         template_type,
-    )
-    add_conversation(
-        document,
-        render_messages,
-        BODY,
         user_name,
-        app_icon_path(),
-        template.body_size,
+        map_image_path,
     )
-    add_files(document, render_messages, ACCENT, BODY, template.body_size)
-    add_memo_sections(document, render_messages, map_image_path, template_type)
-    add_sources(document, render_messages, template_type)
     for section in document.sections:
         _add_footer(section, current_date)
     document.save(path)
+
+
+def _add_cover_and_blocks(
+    document: Any,
+    title: str,
+    render_messages: list[dict[str, Any]],
+    messages: list[dict[str, Any]],
+    model_name: str,
+    current_date: str,
+    template_type: str,
+    user_name: str,
+    map_image_path: str | None,
+) -> None:
+    """Assemble each template's own cover and block sequence."""
+    template = MEMO_TEMPLATES[template_type]
+    add_cover(
+        document,
+        template_type,
+        REPORT_TITLE,
+        ACCENT,
+        SECONDARY,
+        user_name=user_name,
+        current_date=current_date,
+        message_count=len(chat_message_items(render_messages)),
+        model_name=model_name,
+        title_size=template.title_size,
+    )
+    add_memo_sections(
+        document,
+        messages,
+        map_image_path,
+        template_type,
+        headings=template.front_sections,
+    )
+    if template.show_conversation:
+        add_conversation(
+            document,
+            render_messages,
+            BODY,
+            user_name,
+            app_icon_path(),
+            template.body_size,
+        )
+        add_files(document, render_messages, ACCENT, BODY, template.body_size)
+    add_memo_sections(
+        document,
+        messages,
+        map_image_path,
+        template_type,
+        headings=trailing_sections(template_type),
+    )
+    add_sources(document, render_messages, template_type)

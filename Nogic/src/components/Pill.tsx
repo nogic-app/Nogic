@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export type PillVariant = "accent" | "warning" | "danger" | "muted";
+export type PillVariant = "accent" | "gbif" | "warning" | "danger" | "muted";
 
 const styles: Record<PillVariant, string> = {
   accent: "bg-accent-subtle text-accent",
+  gbif: "bg-blue-500/15 text-blue-500",
   warning: "bg-[color-mix(in_srgb,var(--warning)_15%,transparent)] text-warning",
   danger: "bg-muted text-danger",
   muted: "bg-muted text-secondary",

@@ -6,6 +6,7 @@ export default {
     extend: {
       colors: {
         bg: "var(--bg)",
+        side: "var(--bg-side)",
         elevated: "var(--bg-elevated)",
         muted: "var(--bg-muted)",
         primary: "var(--text-primary)",
@@ -14,15 +15,18 @@ export default {
         border: "var(--border)",
         "border-strong": "var(--border-strong)",
         accent: "var(--accent)",
+        fill: "var(--fill)",
         "accent-subtle": "var(--accent-subtle)",
+        "on-accent": "var(--on-accent)",
         warning: "var(--warning)",
+        "warning-bg": "var(--warning-bg)",
         danger: "var(--danger)",
+        overlay: "var(--overlay)",
         focus: "var(--focus)",
       },
       fontFamily: {
         sans: [
-          '"Inter Variable"',
-          "Inter",
+          'var(--font-ui, "Instrument Sans")',
           '"Noto Sans Arabic Variable"',
           "system-ui",
           "sans-serif",

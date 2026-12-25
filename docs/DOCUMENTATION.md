@@ -1,6 +1,66 @@
-# Nogic — User Guide (v1.2)
+# Nogic — User Guide (V1.3.0)
 
-## What's New in V1.2
+## What's New in V1.3
+
+### Region Defaults
+
+V1.3.0 is region-neutral. On first launch, Nogic detects a candidate region from your OS locale and timezone (no network call), then asks you to confirm: "We detected Morocco — is Rabat your working region?" Your confirmed region sets plant, law, and weather defaults, and can be changed any time in Settings → General. Law libraries ship empty in every region — add your own via `/add-law`. The app ships with 219 universally-cited landscape species; add region-specific plants via `/add-plant`.
+
+### Brand & Identity
+
+V1.3 introduces a refreshed Nogic identity across the app, including the logo,
+palette, typography, Sidebar, Workspace, Composer, Settings, Onboarding,
+Welcome screen, and PDF viewer.
+
+### Supervisor / Seven-Worker Architecture
+
+Nogic uses a seven-worker architecture: Supervisor, Router, Librarian,
+Architect, Judge, Scout, and Scribe. The unified worker manager and Model
+Advisor combos help users choose a local worker setup, while the Nogic
+Pipeline Trace shows each worker's steps while the answer streams.
+
+### Documents & Templates (PPTX, PDF, Word, Excel)
+
+V1.3 supports PPTX, PDF, Word, and Excel output with 20 template variants per
+format. Generated documents can include charts, plant cards, and Wikimedia
+photos with attribution.
+
+### Invisible Intelligence
+
+Open-Meteo provides live weather forecasts; Open-Meteo — data CC BY 4.0.
+GBIF supplies plant biodiversity fallback data; GBIF — data CC BY 4.0.
+OSMnx provides site analysis, including a walkability score; OpenStreetMap /
+OSMnx — data © OpenStreetMap contributors, ODbL.
+
+### 18 Languages with RTL
+
+V1.3 includes 18 languages and applies right-to-left layout and styling for
+Arabic and Persian.
+
+### Reliability
+
+Nogic uses calm, structured operational errors, rotating daily logs, a GitHub
+release check, and diagnostics that run only after explicit user action.
+
+### Known Limitations
+
+The following items are deferred to V1.3.1: Nogic Brain (Subconscious) remains
+off by default; 14 files still exceed the 300-line target; and the Sandboxie
+worker matrix remains pending.
+For an honest account of what V1.3.0 does and does not do, see [Limitations](LIMITATIONS.md).
+
+## What's New
+
+### V1.3
+
+- **New Brand Identity:** A visual refresh for the Official Release — cooler,
+  deeper neutrals, a single forest-green accent, Instrument Sans as the
+  interface typeface, and a new wordmark with a rounded-square contour glyph.
+  The name stays "Nogic".
+- **Invisible Intelligence:** Open-Meteo weather forecasts, GBIF plant
+  lookups, and OSMnx site analysis activate automatically when relevant.
+
+### V1.2
 
 - **Message Editing & Regeneration (Branching):** Edit prompts, regenerate
   answers, and keep alternate conversation branches.
@@ -16,9 +76,24 @@
 - **Automatic Database Backups:** Create backups manually or schedule daily,
   weekly, or monthly backups.
 
-Nogic is a local-first colleague for landscape architecture. It answers from documents you index yourself and from a verified plant table, and it cites its sources. Nothing leaves your machine unless you turn on Web mode or Web Fallback.
+Nogic is a local-first colleague for landscape architecture. It answers from documents you index yourself and from a verified plant table, and it cites its sources. Web mode and Web Fallback are user-controlled; relevant weather, plant, and site requests may use public data APIs.
 
 Nogic runs on your computer through [Ollama](https://ollama.com/download). If Ollama is not running, the Models settings page shows `Ollama offline` and chat answers wait until it is available.
+
+## Invisible Intelligence
+
+Nogic silently uses Open-Meteo for clear requests for current weather or
+forecasts, GBIF as a fallback when a plant is missing from the verified table,
+and OSMnx to enrich `/site` results with walkability and nearby amenities.
+These capabilities do not require slash commands or an External APIs setting.
+Weather questions without a city use the confirmed region and city in Settings →
+General. `/site` without a location uses the same setting. Weather answers include current conditions, a daily summary, an
+hourly forecast, and a recommendation, with Open-Meteo CC BY 4.0 attribution.
+GBIF answers include CC BY 4.0 attribution and site analysis includes
+OpenStreetMap ODbL attribution.
+
+All external APIs respect your privacy. No data leaves your machine except the
+query itself, which goes to the public API.
 
 ## 1. First launch
 
@@ -40,7 +115,10 @@ Type in the composer and press Send (or Enter, depending on your General setting
 - **DeepThink** runs four passes — plan, draft, critique, revise and shows the current pass in the streaming ticker.
 - **Web** performs a DuckDuckGo search and answers from the top three results. Web results do not carry local law citations or plant cards. If the search finds nothing usable, Nogic says so and answers from local data.
 
-Answers about law cite the exact article and PDF page. Click a citation in the source footer to open that law PDF. Answers about plants only use rows from the verified table; if the table has no match, Nogic replies `Not in the table.`
+Answers about law cite the exact article and PDF page. Click a citation in the source footer to open that law PDF. Plant lookups use the verified table first, then GBIF records when there is no
+table match. If neither source has a result, Nogic can use Web Fallback when it
+is enabled; web results are marked unverified. If all sources are empty, Nogic
+says `Not in the table, and no GBIF records found.`
 
 ### Message Editing and Branching
 
@@ -90,7 +168,8 @@ Type `/site "city, park, garden, known site and etc..."` (quotes are optional) t
 
 1. Nogic geocodes the place through OpenStreetMap Nominatim.
 2. It collects short web notes about plants, water, and site history.
-3. It returns a map card with the location, coordinates, and notes.
+3. It enriches the map card with 500 m of walkability, street density,
+   intersections, nearby amenities, and OpenStreetMap attribution.
 
 If there is no internet connection or no match, Nogic says so in plain text instead of guessing. The site card is saved with the chat, so it returns when you reopen the conversation.
 
@@ -136,7 +215,17 @@ Document generation uses the model selected in Settings → Models. If the model
 | `/add-law` | Opens the law upload card described above. |
 | `/site "location"` | Looks up a site and renders a map card. |
 
+Weather forecasts are detected from natural-language questions, GBIF is a
+silent plant-table fallback, and site intelligence is part of `/site`. These
+lookups degrade gracefully offline.
+
 ## 8. Settings & System Updates
+
+### Settings → General
+
+Set **Default region** and **Default city** to the place Nogic should use for
+locationless weather questions and `/site` requests. Until both are confirmed,
+Nogic asks you to confirm the region and city rather than silently choosing one.
 
 ### Settings → Models
 
@@ -146,6 +235,16 @@ Nogic detects your actual hardware (RAM and VRAM) and recommends models that fit
 - **Context Window** dropdown for choosing how much conversation the model can consider.
 - **Model Deletion** for removing an installed model from Ollama.
 - **Unload Model** for releasing the currently loaded model from VRAM without deleting it.
+
+#### Worker models
+
+The worker model defaults are **Supervisor** `qwen3.5:4b`, **Router**
+`qwen3:1.7b`, **Architect** `qwen2.5-coder:7b`, and **Judge** `qwen3:4b`.
+Scout remains `lfm3-vl:2b`, Librarian remains `nomic-embed-text`, and Scribe
+remains `base`. Existing custom selections are kept. Nogic does not download
+these models automatically; use Settings → Models → Worker Models to choose
+and pull models. If a preferred Supervisor, Architect, or Judge model is not
+installed, generation uses an available fallback without downloading anything.
 
 ### Settings → General
 
@@ -173,10 +272,17 @@ In **Settings → About**, you will find:
 | Indexed law PDFs | `%APPDATA%\com.nogic.app\data\laws` |
 | Generated documents | `%USERPROFILE%\Documents\Nogic Exports` |
 
-Settings → Memory and Settings → Advanced can open these folders. Settings → Advanced also contains **Enable Web Fallback**. When enabled, a law or plant question with no local results is searched on the web; those answers are marked unverified. It also contains **Factory Reset**, which removes the database and memory folder and restores the bundled seed data.
+Settings → Memory and Settings → Advanced can open these folders. Settings →
+Advanced also contains **Enable Web Fallback**. When enabled, a law or plant
+question with no local results is searched on the web; those answers are
+marked unverified. Settings → Advanced also contains **Factory Reset**, which
+removes the database and memory folder and restores the bundled seed data.
 
 ## 10. Privacy
 
 - Chat, retrieval, and document extraction run locally.
 - No telemetry is collected.
-- The only network calls are: Ollama on your machine, `/site` geocoding via OpenStreetMap, DuckDuckGo searches initiated by Web mode or opted-in Web Fallback, link clicks you make yourself, and checking GitHub for app updates.
+- Public network calls are limited to OpenStreetMap geocoding and map/site
+  analysis, weather queries sent to Open-Meteo, GBIF plant fallback queries,
+  DuckDuckGo searches initiated by Web mode or Web Fallback, link clicks you
+  make yourself, and checking GitHub for app updates.

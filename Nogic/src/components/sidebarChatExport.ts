@@ -1,9 +1,11 @@
 import { invoke } from "@tauri-apps/api/core";
 import html2canvas from "html2canvas";
+import { message } from "@tauri-apps/plugin-dialog";
 import { listenSidecar as listen } from "@/sidecarEvents.ts";
 import { openGeneratedFilePath } from "../generatedFile.ts";
 import { requestSidecar } from "@/sidecarRequest.ts";
 import { isChatMessageArray, type ChatMessage } from "@/WorkspaceContent.tsx";
+import i18n from "@/i18n.ts";
 
 export type ChatExportFormat = "pdf" | "word" | "markdown";
 
@@ -19,8 +21,21 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
-function alertExportFailure(format: ChatExportFormat, detail: string): void {
-  window.alert(`Could not export this chat as ${format.toUpperCase()}.\n\n${detail}`);
+async function alertExportFailure(
+  format: ChatExportFormat,
+  detail: string,
+): Promise<void> {
+  try {
+    await message(
+      i18n.t("errors.exportChat", {
+        format: format.toUpperCase(),
+        error: detail,
+      }),
+      { title: "Error", kind: "error" },
+    );
+  } catch (error: unknown) {
+    console.error("[export] Could not display the export error.", error);
+  }
 }
 
 function formatMarkdown(title: string, messages: ChatMessage[]): string {
@@ -39,10 +54,13 @@ async function exportMarkdown(chatId: string, title: string): Promise<void> {
       isChatMessageArray,
     );
     await navigator.clipboard.writeText(formatMarkdown(title, messages));
-    window.alert("Chat Markdown copied to the clipboard.");
+    await message(i18n.t("export.markdownCopied"), {
+      title: "Nogic",
+      kind: "info",
+    });
   } catch (error) {
     console.error("[export] Failed to export the chat as Markdown.", error);
-    alertExportFailure("markdown", String(error));
+    await alertExportFailure("markdown", String(error));
   }
 }
 
@@ -52,9 +70,13 @@ async function openExportedFile(filePath: string, format: ChatExportFormat) {
     await openGeneratedFilePath(filePath);
   } catch (error) {
     console.error(`[export] Failed to open the exported ${label} file.`, error);
-    window.alert(
-      `The ${label} export was written to:\n${filePath}\n\n` +
-        `but Nogic could not open it automatically.\n\n${String(error)}`,
+    await message(
+      i18n.t("errors.openExportedChat", {
+        format: label,
+        path: filePath,
+        error: String(error),
+      }),
+      { title: "Error", kind: "error" },
     );
   }
 }
@@ -103,14 +125,16 @@ export async function exportChat(
 
       if (payload.type === "error") {
         const detail =
-          typeof payload.error === "string" ? payload.error : "Unknown sidecar error.";
+          typeof payload.error === "string"
+            ? payload.error
+            : i18n.t("errors.unknownSidecar");
         console.error(
           `[export] The Python sidecar failed to export the chat as ${format.toUpperCase()}.`,
           detail,
           payload,
         );
         finish();
-        alertExportFailure(format, detail);
+        void alertExportFailure(format, detail);
         return;
       }
       if (payload.type !== "response") return;
@@ -123,7 +147,7 @@ export async function exportChat(
       ) {
         console.error("[export] Received an invalid export response from the Python sidecar.", payload);
         finish();
-        alertExportFailure(format, "The sidecar returned no file path.");
+        void alertExportFailure(format, i18n.t("errors.exportPathMissing"));
         return;
       }
 
@@ -166,13 +190,13 @@ export async function exportChat(
       if (settled) return;
       console.error(`[export] Timed out waiting for the ${format.toUpperCase()} export.`);
       finish();
-      alertExportFailure(format, "The sidecar did not answer within 30 seconds.");
+      void alertExportFailure(format, i18n.t("errors.exportTimeout"));
     }, EXPORT_TIMEOUT_MS);
 
     await invoke("send_to_sidecar", { message: JSON.stringify(message) });
   } catch (error) {
     console.error(`[export] Failed to request a ${format.toUpperCase()} export.`, error);
     finish();
-    alertExportFailure(format, String(error));
+    await alertExportFailure(format, String(error));
   }
 }

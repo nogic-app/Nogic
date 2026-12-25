@@ -1,0 +1,2047 @@
+[
+  {
+    "id": "la_prog_001",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Accessible Nature Trail, what design guidance is given by the corpus? Consider this rule: Provide a firm and stable accessible trail surface with gradients, cross slopes, and clear widths appropriate to the applicable outdoor accessibility standard.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "accessibility",
+        "appropriate",
+        "accessible"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_002",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For wall signs, what design guidance is given by the corpus? Consider this rule: Use a wall sign at least 0.30 m high × 0.60 m wide.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.30 m",
+        "0.60 m",
+        "least"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_003",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For unit paving, what design guidance is given by the corpus? Consider this rule: Precast concrete slabs are 0.40 m by 0.40 m or 0.50 m by 0.50 m, with a thickness of 0.04 m to 0.05 m (pedestrian) or 0.07 m to 0.08 m (vehicular).",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.40 m",
+        "0.40 m",
+        "0.50 m"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_004",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For retaining walls, what design guidance is given by the corpus? Consider this rule: Minimum embedment of the base of a retaining wall below finished ground level at the toe is 0.300 m or to a frost-free depth, whichever is greater.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.300 m",
+        "embedment",
+        "retaining"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_005",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For trash cans, what design guidance is given by the corpus? Consider this rule: Bin diameter is 0.35 m to 0.50 m for round bins, and 0.40 m by 0.40 m to 0.50 m by 0.50 m for square bins.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.35 m",
+        "0.50 m",
+        "0.40 m"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_006",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Planting - Utility Separation, what design guidance is given by the corpus? Consider this rule: Coordinate tree locations with underground utilities and provide access corridors for inspection and repair.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "underground",
+        "Coordinate",
+        "inspection"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_007",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Road Maintenance Access, what design guidance is given by the corpus? Consider this rule: Maintain sufficient clear width and turning geometry for maintenance vehicles along designated road service routes.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "maintenance",
+        "designated",
+        "sufficient"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_008",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Outdoor Stairs - Accessibility, what design guidance is given by the corpus? Consider this rule: Stairs must not be considered a substitute for an accessible ramp or lift where an accessible route is required.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "accessible",
+        "considered",
+        "substitute"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_009",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Hardscape - Concrete Service Path, what design guidance is given by the corpus? Consider this rule: A concrete service path exposed to occasional light maintenance vehicles may require a 0.15 m to 0.18 m slab.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.15 m",
+        "0.18 m",
+        "maintenance"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_010",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Construction & Materials, what design guidance is given by the corpus? Consider this rule: Minimum thickness of pool tile waterline band is 0.006 m.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.006 m",
+        "thickness",
+        "waterline"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_011",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Water Treatment, what design guidance is given by the corpus? Consider this rule: Chemical injection points should be located downstream of the relevant filtration and heating equipment as specified by the treatment-system manufacturer.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "manufacturer",
+        "downstream",
+        "filtration"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_012",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For pergola_posts, what design guidance is given by the corpus? Consider this rule: Pergola knee braces are commonly set at 30 to 45 degrees and connect near the top 150 mm to 250 mm of post and beam junction.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "45 degrees",
+        "150 mm",
+        "250 mm"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_013",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For parking, what design guidance is given by the corpus? Consider this rule: Stacked electric vehicle charging bays are 2.50 m to 3.30 m wide and 5.00 m long, with accessible bays at 3.30 m width.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "2.50 m",
+        "3.30 m",
+        "5.00 m"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_014",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Non-slip Surfaces, what design guidance is given by the corpus? Consider this rule: Maximum water depth in a zero-depth splash pad is 0.00 m.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.00 m",
+        "Maximum",
+        "splash"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_015",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For tactile paving, what design guidance is given by the corpus? Consider this rule: A safe path of travel must be clear of obstacles for a width of 1.20 m and a height of 2.20 m along the guidance line.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "1.20 m",
+        "2.20 m",
+        "obstacles"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_016",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Bicycle Integration, what design guidance is given by the corpus? Consider this rule: Minimum vertical clearance over a bicycle path is 2.50 m.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "2.50 m",
+        "clearance",
+        "vertical"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_017",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Pedestrian Accessibility, what design guidance is given by the corpus? Consider this rule: Provide a level landing at least 1.50 m x 1.50 m at the base of an accessible ramp where a wheelchair must turn.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "1.50 m",
+        "1.50 m",
+        "accessible"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_018",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Pedestrian Accessibility, what design guidance is given by the corpus? Consider this rule: Provide a minimum 3.00 m clear width for shared-use paths where pedestrian and cyclist volumes are significant.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "3.00 m",
+        "significant",
+        "pedestrian"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_019",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For planting, what design guidance is given by the corpus? Consider this rule: Tree stakes and ties must be inspected regularly and removed as soon as the tree is self-supporting, typically within 18 to 36 months.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "supporting",
+        "inspected",
+        "regularly"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_020",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For planting, what design guidance is given by the corpus? Consider this rule: Minimum topsoil depth for intensive shrub or herbaceous planting is 0.450 m.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.450 m",
+        "herbaceous",
+        "intensive"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_021",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For lighting, what design guidance is given by the corpus? Consider this rule: Handrail-integrated lighting must deliver a minimum of 10 lux on the walking surface and must be rated IP65 or higher.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "integrated",
+        "Handrail",
+        "lighting"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_022",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For decking, what design guidance is given by the corpus? Consider this rule: Deck beams carrying joists should have supports at spacing determined by beam depth, commonly no more than 2.00 m to 3.00 m for domestic sections.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "2.00 m",
+        "3.00 m",
+        "determined"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_023",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Sports & Recreation, what design guidance is given by the corpus? Consider this rule: Adult fitness equipment zones should be separated from children's play areas by minimum 5.00 m or a physical barrier.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "5.00 m",
+        "equipment",
+        "separated"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_024",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For fence_heights, what design guidance is given by the corpus? Consider this rule: A shared fence should be agreed for maintenance access and post ownership before setting exact height and line.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "maintenance",
+        "ownership",
+        "setting"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_025",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Recreation - Running Tracks, what design guidance is given by the corpus? Consider this rule: A recreational running loop should avoid abrupt changes in level, sharp blind turns, and conflicts with cycling or service routes.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "recreational",
+        "conflicts",
+        "changes"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_026",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For concrete paving, what design guidance is given by the corpus? Consider this rule: Use a minimum 101.6 mm stabilized granular sub-base for the cited Class I road pavement category.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "101.6 mm",
+        "stabilized",
+        "category"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_027",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Cut and Fill Slopes, what design guidance is given by the corpus? Consider this rule: Minimum topsoil stripping depth before earthworks is 0.15 m to 0.30 m.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.15 m",
+        "0.30 m",
+        "earthworks"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_028",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For filter-strip berms, what design guidance is given by the corpus? Consider this rule: Limit the cited filter-strip berm height to 304.8 mm.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "304.8 mm",
+        "filter",
+        "height"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_029",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For infiltration soils, what design guidance is given by the corpus? Consider this rule: Prefer native soils with an infiltration rate of at least 5.08 mm/h.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "5.08 mm",
+        "infiltration",
+        "native"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_030",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For accessibility, what design guidance is given by the corpus? Consider this rule: Emergency assistance alarms in accessible WCs must be reachable from the WC and from floor level, with a reset button.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "accessible",
+        "assistance",
+        "Emergency"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_031",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Installation, what design guidance is given by the corpus? Consider this rule: Provide concealed or protected fixings where exposed fasteners could be removed, damaged or create a safety hazard.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "concealed",
+        "fasteners",
+        "protected"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_032",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For flow rates, what design guidance is given by the corpus? Consider this rule: Maximum length of 16 mm drip line is 100 m to 150 m (0.30 m emitter spacing at 1.6 L/h to 2.3 L/h) when pressure compensating; non-compensating lines are limited to 50 m to 70 m.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "16 mm",
+        "100 m",
+        "150 m"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_033",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Irrigation - Pipe Sizing, what design guidance is given by the corpus? Consider this rule: Pipe diameter must be calculated using the internal diameter rather than the external nominal diameter.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "calculated",
+        "diameter",
+        "external"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_034",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Sub-base Layers, what design guidance is given by the corpus? Consider this rule: Minimum thickness of granular sub-base for commercial parking and roads is 0.20 m to 0.30 m.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.20 m",
+        "0.30 m",
+        "commercial"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_035",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For sub-base layers, what design guidance is given by the corpus? Consider this rule: Frost-protection thickness of the pavement structure is 0.40 m to 0.80 m in mild climates and 0.80 m to 1.20 m in cold climates.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.40 m",
+        "0.80 m",
+        "0.80 m"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_036",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Ramp Slopes, what design guidance is given by the corpus? Consider this rule: Minimum length of a level landing where a ramp changes direction is 1.50 m.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "1.50 m",
+        "direction",
+        "changes"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_037",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For gradient, what design guidance is given by the corpus? Consider this rule: Maximum slope of an entry to a car park from the public road should be 4% to 5% over the first 5.00 m from the road edge.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "5.00 m",
+        "Maximum",
+        "public"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_038",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Pavers & Unit Masonry, what design guidance is given by the corpus? Consider this rule: Minimum width of a concrete edge restraint for pavers is 0.15 m.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.15 m",
+        "restraint",
+        "concrete"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_039",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Irrigation & Hydraulics, what design guidance is given by the corpus? Consider this rule: Irrigation mainline burial depth is minimum 0.30 m below grade in non-traffic areas, 0.45 m minimum in frost zones, and 0.60 m to 0.90 m in severe frost climates.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.30 m",
+        "0.45 m",
+        "0.60 m"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_040",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For retention basins, what design guidance is given by the corpus? Consider this rule: Void ratio of gravel storage is 30% to 40%; plastic cellular crates 90% to 95%.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "cellular",
+        "plastic",
+        "storage"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_041",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Planting - Root Ball Handling, what design guidance is given by the corpus? Consider this rule: Lift trees by the root ball or approved handling points, never by the trunk.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "approved",
+        "handling",
+        "points"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_042",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Beach Volleyball - Sand, what design guidance is given by the corpus? Consider this rule: Beach volleyball sand must be deep enough to provide safe movement and must be free of stones, shells, and other hazardous objects.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "volleyball",
+        "hazardous",
+        "movement"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_043",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For French Drains, what design guidance is given by the corpus? Consider this rule: Minimum overlap of filter fabric wrap over the gravel envelope is 0.15 m.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.15 m",
+        "envelope",
+        "Minimum"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_044",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Pedestrian Accessibility, what design guidance is given by the corpus? Consider this rule: Provide a tactile warning surface extending the full width of the stair approach and at least 0.60 m deep before the first nosing.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.60 m",
+        "extending",
+        "approach"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_045",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Irrigation - Slope Sprinklers, what design guidance is given by the corpus? Consider this rule: Sprinkler irrigation on slopes should use precipitation rates compatible with the soil infiltration capacity and should be programmed to reduce runoff.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "precipitation",
+        "infiltration",
+        "compatible"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_046",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For planting, what design guidance is given by the corpus? Consider this rule: Slow-release fertiliser may be applied at planting at the manufacturer’s recommended rate, avoiding direct contact with roots.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "manufacturer",
+        "recommended",
+        "fertiliser"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_047",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For pool access, what design guidance is given by the corpus? Consider this rule: Locate pool lifts where water level does not exceed 1.22 m.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "1.22 m",
+        "exceed",
+        "Locate"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_048",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Swales, what design guidance is given by the corpus? Consider this rule: Standard width of a bioswale planting zone is 1.00 m to 2.00 m.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "1.00 m",
+        "2.00 m",
+        "bioswale"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_049",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For french drains, what design guidance is given by the corpus? Consider this rule: Capillary break layer of 0.10 m to 0.20 m of coarse gravel under paved or built areas prevents moisture rise.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.10 m",
+        "0.20 m",
+        "Capillary"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_050",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Surface & Drainage, what design guidance is given by the corpus? Consider this rule: Maximum gap between paving units on an accessible route is 0.015 m.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.015 m",
+        "accessible",
+        "between"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_051",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Fountain Jets, what design guidance is given by the corpus? Consider this rule: The design jet height must account for wind drift and the possibility of water being carried beyond the basin edge.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "possibility",
+        "account",
+        "carried"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_052",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Bus Stop Drainage, what design guidance is given by the corpus? Consider this rule: Design the bus boarding platform with approximately 1% to 2% crossfall where compatible with accessibility requirements.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "accessibility",
+        "approximately",
+        "requirements"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_053",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Fixture Specifications, what design guidance is given by the corpus? Consider this rule: Minimum IP rating for in-ground lighting fixtures is IP67.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "fixtures",
+        "lighting",
+        "Minimum"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_054",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For General Clearances & Maintenance, what design guidance is given by the corpus? Consider this rule: Minimum visibility distance for a wayfinding sign at an intersection is 15.00 m.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "15.00 m",
+        "intersection",
+        "visibility"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_055",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Planting - Medium Hedge Spacing, what design guidance is given by the corpus? Consider this rule: Plant medium-sized hedge shrubs approximately 0.40 m to 0.60 m apart in a single row, depending on mature spread.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.40 m",
+        "0.60 m",
+        "approximately"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_056",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For lighting, what design guidance is given by the corpus? Consider this rule: Underpasses and subways must be lit to a minimum average of 40 lux to 50 lux with high uniformity (0.40 or better) and high CRI to reduce the perception of threat.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Underpasses",
+        "perception",
+        "uniformity"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_057",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For ramps, what design guidance is given by the corpus? Consider this rule: Ramp surface must have a contrasting visual strip on the leading edge, 0.05 m to 0.10 m wide.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "0.05 m",
+        "0.10 m",
+        "contrasting"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_058",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For outdoor_stairs, what design guidance is given by the corpus? Consider this rule: Flights steeper than about 1:1.5 require robust tread material and detailed drainage review.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "detailed",
+        "drainage",
+        "material"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_059",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For infiltration monitoring, what design guidance is given by the corpus? Consider this rule: Provide an anchored perforated observation well with a nominal pipe diameter of 4–6 in, approximately DN 100–DN 150.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "approximately",
+        "observation",
+        "perforated"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_prog_060",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "For Installation, what design guidance is given by the corpus? Consider this rule: Furniture setting-out dimensions should be measured from finished paving levels and coordinated with the final landscape grading.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "coordinated",
+        "dimensions",
+        "Furniture"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "corpus"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_001",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "Roughly how wide should a garden path be so two adults can comfortably walk side by side?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "1.5"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "dimensions"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_002",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "What seat height is typically considered comfortable for a park bench?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "45"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "dimensions"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_003",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "Outdoor garden steps usually feel better with lower risers than indoor stairs. What riser height range is commonly recommended?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "15"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "dimensions"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_004",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "When sketching a small car park in a landscape layout, what width is commonly used for a standard perpendicular parking bay?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "2.5"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "dimensions"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_005",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "At what point on a tree trunk is diameter conventionally measured by arborists and foresters?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "breast height",
+        "DBH"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "standards"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_006",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "In irrigation scheduling, what does the abbreviation ETo stand for?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "reference",
+        "evapotranspiration"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "standards"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_007",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "What does a plant hardiness zone map actually tell a designer about a location?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "minimum",
+        "temperature"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "standards"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_008",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "When planting a container-grown tree, where should the top of the root ball sit relative to finished grade?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "root flare"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "planting"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_009",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "How should mulch be spread around a newly planted tree to avoid harming it?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "trunk",
+        "away"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "planting"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_010",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "What is the design practice of grouping plants with similar water needs into the same irrigation area called?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "hydrozon"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "planting"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_011",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "To cool a west-facing facade in summer but still let in winter sun, what kind of tree is generally a good choice there?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "deciduous"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "planting"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_012",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "As a general design rule of thumb, what minimum surface slope is often used so a patio or paved area sheds water away from a building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "2%"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "drainage"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_013",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "What is a bioswale and what is it used for in site design?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "vegetated",
+        "runoff"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "drainage"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_014",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "Which simple field test helps estimate how quickly water drains into a soil before designing a drainage solution?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "percolation"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "drainage"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_015",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "Which kind of paving lets rain soak through to the ground instead of shedding it as surface runoff?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "permeable"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "drainage"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_016",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "In widely cited universal-design guidance (for example ADA-style recommendations, not a statement of local law), what is the usual maximum comfortable ramp gradient?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "1:12"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "accessibility"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_017",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "What turning circle diameter is commonly suggested in design guidance so a wheelchair user can turn around in an outdoor space?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "1.5"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "accessibility"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_018",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "Which type of surface treatment helps people with visual impairments detect crossings or hazards in a public landscape?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "tactile"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "accessibility"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_018b_placeholder",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "Design guidance often suggests a minimum clear passage width for wheelchair users through a gate or between planters. About how many centimeters is that?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "90"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "accessibility"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "la_cloud_020",
+    "requires": [
+      "la_corpus"
+    ],
+    "category": "la_knowledge",
+    "prompt": "On a long accessible slope, what feature is generally recommended at intervals so people can pause and rest?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "landing"
+      ]
+    },
+    "tags": [
+      "la_knowledge",
+      "accessibility"
+    ],
+    "pack": "universal"
+  }
+]

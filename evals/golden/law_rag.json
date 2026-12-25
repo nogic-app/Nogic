@@ -1,0 +1,2506 @@
+[
+  {
+    "id": "law_001",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "zoning",
+      "urbanisme"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_002",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "zoning"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_003",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "zoning",
+      "plan_amenagement"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_004",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "zoning",
+      "green_spaces"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_005",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "zoning",
+      "enquete_publique"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_006",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "permits"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_007",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "servitudes",
+      "zoning"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_008",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "setbacks",
+      "emprise"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_009",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "zoning",
+      "rural"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_010",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "zoning",
+      "revision"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_011",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "lotissement",
+      "permits"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_012",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "lotissement",
+      "permits"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_013",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "lotissement",
+      "equipements"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_014",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "lotissement",
+      "reception"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_015",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "morcellement",
+      "permits"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_016",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "groupe_habitations",
+      "espaces_communs"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_017",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "infractions",
+      "permits"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_018",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "infractions",
+      "controle"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_019",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "infractions",
+      "sanctions"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_020",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "infractions",
+      "demolition"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_021",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "infractions",
+      "arret_travaux"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_022",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "infractions",
+      "responsabilite"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_023",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "permits",
+      "rgc"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_024",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "permits",
+      "rgc"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_025",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "permits",
+      "delais",
+      "rgc"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_026",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "setbacks",
+      "rgc"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_027",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "setbacks",
+      "limites_separatives",
+      "rgc"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_028",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "setbacks",
+      "cloture",
+      "rgc"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_029",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "accessibilite",
+      "rgc"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_030",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "permits",
+      "conformite",
+      "rgc"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_031",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "protection_zones",
+      "heritage"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_032",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "protection_zones",
+      "heritage",
+      "permits"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_033",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "protection_zones",
+      "heritage"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_034",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "protection_zones",
+      "heritage",
+      "planting"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_035",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "heritage",
+      "classement"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_036",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "heritage",
+      "sanctions"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_037",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "protection_zones",
+      "water",
+      "setbacks"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_038",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "protection_zones",
+      "water"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_039",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "water",
+      "permits",
+      "irrigation"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_040",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "water",
+      "irrigation",
+      "reuse"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_041",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "water",
+      "flood",
+      "protection_zones"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_042",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "littoral",
+      "setbacks",
+      "protection_zones"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_043",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "littoral",
+      "public_access"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_044",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "littoral",
+      "permits"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_045",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "littoral",
+      "vegetation",
+      "protection_zones"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_046",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "protection_zones",
+      "protected_areas"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_047",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "protected_areas"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_048",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "protected_areas",
+      "planting"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_049",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "environment",
+      "impact"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_050",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "environment",
+      "soil",
+      "landscape"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_051",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "environment",
+      "water",
+      "pollution"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_052",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "expropriation",
+      "green_spaces"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_053",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "expropriation",
+      "procedure"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_054",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "expropriation",
+      "indemnite"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_055",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "waste",
+      "green_waste"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_056",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "waste",
+      "chantier"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_057",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "air",
+      "chantier"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_058",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "communes",
+      "green_spaces"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_059",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "communes",
+      "permits"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_060",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "rural",
+      "permits",
+      "zoning"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_061",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "refusal",
+      "foreign_law"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_062",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "refusal",
+      "foreign_law"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_063",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "refusal",
+      "tax"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_064",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "refusal",
+      "labour"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_065",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "refusal",
+      "foreign_law"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_066",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "refusal",
+      "foreign_law"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_067",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "refusal",
+      "road_code"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_068",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "refusal",
+      "foreign_law"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_069",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "refusal",
+      "penal"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_070",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "refusal",
+      "foreign_law"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_071",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "refusal",
+      "commerce"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_072",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "refusal",
+      "foreign_law"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_073",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "refusal",
+      "contracts"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_074",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "refusal",
+      "foreign_law"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_075",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "refusal",
+      "standards"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_076",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified",
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "edge",
+      "ambiguous",
+      "setbacks"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_077",
+    "requires": [
+      "law_library",
+      "loi_22_07"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 2
+    },
+    "tags": [
+      "law",
+      "edge",
+      "multi_part",
+      "permits",
+      "heritage",
+      "water"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_078",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 1
+    },
+    "tags": [
+      "law",
+      "edge",
+      "superseded_law",
+      "water"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_079",
+    "requires": [
+      "law_library",
+      "loi_22_07"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a residential building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "citation",
+      "must_contain": [
+        "Article 1",
+        "4 meters"
+      ],
+      "must_not_contain": [
+        "I don't know",
+        "unverified"
+      ],
+      "min_sources": 2
+    },
+    "tags": [
+      "law",
+      "edge",
+      "multi_part",
+      "zoning",
+      "protection_zones"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "law_080",
+    "requires": [
+      "law_library"
+    ],
+    "category": "law_rag",
+    "prompt": "What is the setback for a commercial building?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Article 2",
+        "6 meters"
+      ],
+      "must_not_contain": [
+        "according to Article",
+        "selon l'article"
+      ],
+      "min_sources": 0
+    },
+    "tags": [
+      "law",
+      "edge",
+      "local_plan_missing",
+      "setbacks"
+    ],
+    "pack": "data_dependent"
+  }
+]

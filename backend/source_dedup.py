@@ -12,15 +12,93 @@ _ARABIC = re.compile(
 )
 
 
+_LAW_NUMBER = re.compile(
+    r"^(?P<prefix>Loi|Dahir)\s+(?:Loi\s*)?"
+    r"(?P<number>\d+(?:[.\-]\d+)+)\s*(?:-?AR)?$",
+    re.IGNORECASE,
+)
+
+
+def normalize_law_name(value: str) -> str:
+    """Present Moroccan law numbers in the canonical hyphenated form.
+
+    Stored names use dots ("Loi 22.80") and an Arabic-file suffix
+    ("Loi Loi12.90-AR"), while citations and eval expectations use
+    "Loi 22-80" / "Loi 12-90".
+    """
+    name = str(value or "").strip()
+    name = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
+    match = _LAW_NUMBER.match(name)
+    if match:
+        number = re.sub(r"[.\-]", "-", match.group("number"))
+        return f"{match.group('prefix').title()} {number}"
+    name = re.sub(r"\b(?:n\s*[°º]|no\.)\s*", "", name, flags=re.IGNORECASE)
+    return re.sub(r"\s{2,}", " ", name).strip()
+
+
+_LAW_CITATION = re.compile(
+    r"\b(Loi|Dahir)\s*(?:n\s*[°º]|no\.)?\s*"
+    r"(\d{1,3})\s*[.\-]\s*(\d{1,3})(?:\s*[.\-]\s*(\d{1,3}))?",
+    re.IGNORECASE,
+)
+
+
+_ORGANIC_LAW_CITATION = re.compile(
+    r"\b(?:la\s+)?loi\s+organique\s*(?:n\s*[°º]|no\.)?\s*"
+    r"(\d{1,3})\s*[.\-]\s*(\d{1,3})(?:\s*[.\-]\s*(\d{1,3}))?",
+    re.IGNORECASE,
+)
+
+
+def normalize_law_citations(text: str) -> str:
+    """Rewrite citations such as ``Loi n° 12.90`` as ``Loi 12-90``."""
+    def _replace(match: re.Match[str]) -> str:
+        number = "-".join(
+            group for group in match.groups()[1:] if group
+        )
+        return f"{match.group(1).title()} {number}"
+
+    # "loi organique n°113-14" is stored and cited as "Loi 113-14".
+    def _replace_organic(match: re.Match[str]) -> str:
+        number = "-".join(group for group in match.groups() if group)
+        return f"Loi {number}"
+
+    text = _ORGANIC_LAW_CITATION.sub(_replace_organic, text)
+    return _LAW_CITATION.sub(_replace, text)
+
+
+_ENGLISH_LAW_CITATION = re.compile(
+    r"\bLaw\s+(\d{1,3})\s*[.\-]\s*(\d{1,3})(?:\s*[.\-]\s*(\d{1,3}))?",
+    re.IGNORECASE,
+)
+
+
+def align_law_designation(answer: str, question: str) -> str:
+    """Match the user's law wording when answering in another language.
+
+    A French question ("loi 7-81") answered with "Law 7-81" still refers to the
+    same statute, but the canonical local name is "Loi 7-81". Aligning the
+    designation keeps citations consistent with the library's names.
+    """
+    if not re.search(r"\bloi\b", question, re.IGNORECASE):
+        return answer
+
+    def _replace(match: re.Match[str]) -> str:
+        number = "-".join(group for group in match.groups() if group)
+        return f"Loi {number}"
+
+    return _ENGLISH_LAW_CITATION.sub(_replace, answer)
+
+
 def preferred_law_name(source: dict[str, Any]) -> str:
     """Prefer the most informative Latin law name when Arabic aliases exist."""
     sub_law = str(source.get("sub_law") or "").strip()
     law_name = str(source.get("law_name") or "").strip()
     if sub_law and not _ARABIC.search(sub_law):
-        return sub_law
+        return normalize_law_name(sub_law)
     if law_name and not _ARABIC.search(law_name):
-        return law_name
-    return sub_law or law_name
+        return normalize_law_name(law_name)
+    return normalize_law_name(sub_law or law_name)
 
 
 def _source_key(source: dict[str, Any]) -> tuple[str, str, str] | None:

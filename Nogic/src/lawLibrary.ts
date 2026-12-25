@@ -127,7 +127,7 @@ const LAW_WORDS = new Set([
 ]);
 
 const LAW_PHRASES = [
-  "moroccan law",
+  "local law",
   "bulletin officiel",
   "public inquiry",
   "right of way",

@@ -19,7 +19,10 @@ def build_law_system_prompt(law_sources: list[dict[str, Any]]) -> str:
         "You are Nogic. Answer the user's question using the provided legal articles. "
         "If the exact number isn't in the text, look for synonyms (e.g., 'recul' for "
         "setback). You MUST cite the exact article number, page, and document title "
-        "shown before the article text.\n"
+        "shown before the article text. Reproduce the law title exactly as shown, "
+        "including its hyphenated number (for example 'Loi 12-90', never "
+        "'Loi 12.90'). Keep the law's official designation in the language the "
+        "user wrote it: for 'loi 22-07', write 'Loi 22-07', never 'Law 22-07'.\n"
         "Reasoning step (do this silently; do not include it in your answer): before "
         "answering, identify which of the provided articles is the most relevant to "
         "the question, and base your answer ONLY on that article's text. If more than "
@@ -50,7 +53,11 @@ def build_law_system_prompt(law_sources: list[dict[str, Any]]) -> str:
     )
     if law_sources:
         return (
-            f"{prompt}\nHere are the relevant articles:\n"
+            f"{prompt}\n"
+            "If these provided articles do not answer the question, say that "
+            "clearly. Do not say that the law library is empty when articles "
+            "have been provided, and do not claim whether other laws exist.\n"
+            "Here are the relevant articles:\n"
             f"{format_law_results(law_sources)}"
         )
     return f"{prompt}\nNo legal articles were found for this question."

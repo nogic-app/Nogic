@@ -1,11 +1,41 @@
 import { useEffect, useState } from "react";
-import { requestSidecar } from "@/sidecarRequest.ts";
+import { isRecord, requestSidecar } from "@/sidecarRequest.ts";
+
+interface ModelNotInstalledResponse {
+  model: string;
+  available: false;
+  error: "not_installed";
+  capabilities: string[];
+  context_length: null;
+}
+
+interface OllamaOfflineResponse {
+  error: "ollama_offline";
+  message: string;
+}
 
 export function isCapabilityArray(value: unknown): value is string[] {
   return (
     Array.isArray(value) &&
     value.every((capability) => typeof capability === "string")
   );
+}
+
+export function isModelCapabilityResponse(
+  value: unknown,
+): value is string[] | ModelNotInstalledResponse | OllamaOfflineResponse {
+  if (isCapabilityArray(value)) return true;
+  if (!isRecord(value)) return false;
+  if (value.error === "not_installed") {
+    return (
+      typeof value.model === "string" &&
+      value.available === false &&
+      Array.isArray(value.capabilities) &&
+      value.capabilities.length === 0 &&
+      value.context_length === null
+    );
+  }
+  return value.error === "ollama_offline" && typeof value.message === "string";
 }
 
 /** Normalize Ollama's capability list for display and comparisons. */
@@ -44,25 +74,25 @@ export function useModelCapabilities(model: string): string[] | null {
   useEffect(() => {
     let cancelled = false;
     setCapabilities(null);
-    if (!model.trim()) return;
+    if (typeof model !== "string" || !model.trim()) return;
 
     void requestSidecar(
       "get_model_capabilities",
       { model_name: model },
-      isCapabilityArray,
+      isModelCapabilityResponse,
       6000,
     )
       .then((value) => {
         if (!cancelled) {
-          setCapabilities(
-            capabilitiesWithVisionFallback(model, parseCapabilities(value)),
-          );
+          setCapabilities(isCapabilityArray(value)
+            ? capabilitiesWithVisionFallback(model, parseCapabilities(value))
+            : null);
         }
       })
       .catch((error: unknown) => {
         if (cancelled) return;
         console.error("Could not read the model capabilities.", error);
-        setCapabilities(capabilitiesWithVisionFallback(model, []));
+        setCapabilities(null);
       });
 
     return () => {

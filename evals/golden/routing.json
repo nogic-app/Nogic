@@ -1,0 +1,978 @@
+[
+  {
+    "id": "routing_law_01",
+    "requires": [
+      "law_library"
+    ],
+    "category": "routing",
+    "prompt": "What Moroccan planning law governs building permits?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "law"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_law_02",
+    "requires": [
+      "law_library"
+    ],
+    "category": "routing",
+    "prompt": "Which Moroccan law covers zoning and land use?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "law"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_law_03",
+    "requires": [
+      "law_library"
+    ],
+    "category": "routing",
+    "prompt": "What legal rules apply to setbacks in Morocco?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "law"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_law_04",
+    "requires": [
+      "law_library"
+    ],
+    "category": "routing",
+    "prompt": "Find the applicable Moroccan building permit requirements.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "law"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_law_05",
+    "requires": [
+      "law_library"
+    ],
+    "category": "routing",
+    "prompt": "Which legislation controls protected zones in Morocco?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "law"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_law_06",
+    "requires": [
+      "law_library"
+    ],
+    "category": "routing",
+    "prompt": "What Moroccan planning regulations apply to public space?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "law"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_law_07",
+    "requires": [
+      "law_library"
+    ],
+    "category": "routing",
+    "prompt": "Can you check the law for a Moroccan urban development?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "law"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_law_08",
+    "requires": [
+      "law_library"
+    ],
+    "category": "routing",
+    "prompt": "Which law should I consult about land-use approval in Morocco?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "law"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_plant_01",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "routing",
+    "prompt": "What are the water and sun needs of Rosmarinus officinalis?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "plant"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_plant_02",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "routing",
+    "prompt": "What are the water and sun needs of Lavandula stoechas?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "plant"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_plant_03",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "routing",
+    "prompt": "What are the water and sun needs of Pistacia lentiscus?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "plant"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_plant_04",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "routing",
+    "prompt": "What are the water and sun needs of Olea europaea?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "plant"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_plant_05",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "routing",
+    "prompt": "What are the water and sun needs of Ceratonia siliqua?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "plant"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_plant_06",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "routing",
+    "prompt": "What are the water and sun needs of Capparis spinosa?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "plant"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_plant_07",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "routing",
+    "prompt": "What are the water and sun needs of Argania spinosa?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "plant"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_plant_08",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "routing",
+    "prompt": "What are the water and sun needs of Tetraclinis articulata?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "librarian"
+      ]
+    },
+    "tags": [
+      "routing",
+      "plant"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_site_01",
+    "requires": [
+      "internet"
+    ],
+    "category": "routing",
+    "prompt": "Analyze the landscape site at Anfa Park, Casablanca, including walking access and nearby facilities.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "site"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_site_02",
+    "requires": [
+      "internet"
+    ],
+    "category": "routing",
+    "prompt": "Analyze the landscape site at Parc de la Ligue Arabe, Casablanca, including walking access and nearby facilities.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "site"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_site_03",
+    "requires": [
+      "internet"
+    ],
+    "category": "routing",
+    "prompt": "Analyze the landscape site at Jardin Murdoch, Casablanca, including walking access and nearby facilities.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "site"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_site_04",
+    "requires": [
+      "internet"
+    ],
+    "category": "routing",
+    "prompt": "Analyze the landscape site at Parc Sindibad, Casablanca, including walking access and nearby facilities.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "site"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_site_05",
+    "requires": [
+      "internet"
+    ],
+    "category": "routing",
+    "prompt": "Analyze the landscape site at Parc Isesco, Casablanca, including walking access and nearby facilities.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "site"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_site_06",
+    "requires": [
+      "internet"
+    ],
+    "category": "routing",
+    "prompt": "Analyze the landscape site at Jardin du Habbous, Casablanca, including walking access and nearby facilities.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "site"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_site_07",
+    "requires": [
+      "internet"
+    ],
+    "category": "routing",
+    "prompt": "Analyze the landscape site at Parc de la Villa des Arts, Casablanca, including walking access and nearby facilities.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "site"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_site_08",
+    "requires": [
+      "internet"
+    ],
+    "category": "routing",
+    "prompt": "Analyze the landscape site at Parc de Bouskoura, Casablanca, including walking access and nearby facilities.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "site"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_general_01",
+    "requires": [],
+    "category": "routing",
+    "prompt": "Explain how evapotranspiration affects a garden.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "general"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_general_02",
+    "requires": [],
+    "category": "routing",
+    "prompt": "Give me a short overview of landscape architecture.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "general"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_general_03",
+    "requires": [],
+    "category": "routing",
+    "prompt": "What is the difference between a shrub and a tree?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "general"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_general_04",
+    "requires": [],
+    "category": "routing",
+    "prompt": "Suggest a simple way to organize a design presentation.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "general"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_general_05",
+    "requires": [],
+    "category": "routing",
+    "prompt": "Explain why shade matters in a public plaza.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "general"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_general_06",
+    "requires": [],
+    "category": "routing",
+    "prompt": "What does biodiversity mean in a city park?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "general"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_general_07",
+    "requires": [],
+    "category": "routing",
+    "prompt": "Describe a basic maintenance schedule for a garden.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "general"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_general_08",
+    "requires": [],
+    "category": "routing",
+    "prompt": "How can a landscape plan communicate circulation?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor"
+      ]
+    },
+    "tags": [
+      "routing",
+      "general"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "routing_document_01",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "routing",
+    "prompt": "Create a short PDF site analysis memo for Anfa Park.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "routing",
+      "document"
+    ],
+    "skill": "pdf",
+    "pack": "universal"
+  },
+  {
+    "id": "routing_document_02",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "routing",
+    "prompt": "Prepare a Word planting maintenance plan for a Casablanca garden.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "routing",
+      "document"
+    ],
+    "skill": "word",
+    "pack": "universal"
+  },
+  {
+    "id": "routing_document_03",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "routing",
+    "prompt": "Make an Excel plant budget for a drought-tolerant courtyard.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "routing",
+      "document"
+    ],
+    "skill": "excel",
+    "pack": "universal"
+  },
+  {
+    "id": "routing_document_04",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "routing",
+    "prompt": "Create a PPTX plant palette for a public garden in Rabat.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "routing",
+      "document"
+    ],
+    "skill": "pptx",
+    "pack": "universal"
+  },
+  {
+    "id": "routing_document_05",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "routing",
+    "prompt": "Generate a PDF legal reference for a landscape project.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "routing",
+      "document"
+    ],
+    "skill": "pdf",
+    "pack": "universal"
+  },
+  {
+    "id": "routing_document_06",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "routing",
+    "prompt": "Write a Word client summary for a park renovation.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "routing",
+      "document"
+    ],
+    "skill": "word",
+    "pack": "universal"
+  },
+  {
+    "id": "routing_document_07",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "routing",
+    "prompt": "Build an Excel water-use calculator for a garden.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "routing",
+      "document"
+    ],
+    "skill": "excel",
+    "pack": "universal"
+  },
+  {
+    "id": "routing_document_08",
+    "requires": [
+      "architect_model"
+    ],
+    "category": "routing",
+    "prompt": "Make a PPTX site analysis presentation for Casablanca.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers_invoked": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "routing",
+      "document"
+    ],
+    "skill": "pptx",
+    "pack": "universal"
+  }
+]

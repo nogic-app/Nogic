@@ -82,9 +82,9 @@ export function SettingsUsage() {
   };
 
   return (
-    <div className="max-w-3xl w-full flex flex-col gap-6">
-      <section className="w-full rounded-lg bg-[var(--bg-muted)] p-4">
-        <div className="flex items-start justify-between gap-4">
+    <div className="max-w-3xl w-full flex flex-col">
+      <section className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
+        <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="text-meta text-[var(--text-secondary)]">
               {t("usage.activeModel", "Active model")}
@@ -121,7 +121,7 @@ export function SettingsUsage() {
       </section>
 
       <section className="w-full space-y-4">
-        <h3 className="text-title font-medium text-[var(--text-primary)]">
+        <h3 className="mt-6 mb-2 text-base font-semibold text-[var(--text-primary)]">
           {t("usage.appUsage", "Nogic + Ollama")}
         </h3>
         <UsageBar
@@ -152,7 +152,7 @@ export function SettingsUsage() {
 
       <section className="w-full">
         <div className="flex items-center justify-between gap-4">
-          <h3 className="text-title font-medium text-[var(--text-primary)]">
+          <h3 className="mt-6 mb-2 text-base font-semibold text-[var(--text-primary)]">
             {t("usage.speed", "Speed")}
           </h3>
           <button
@@ -169,7 +169,7 @@ export function SettingsUsage() {
               : t("usage.runSpeedTest", "Run speed test")}
           </button>
         </div>
-        <div className="mt-3 rounded-lg border border-[var(--border)] px-4 py-3">
+        <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3">
           <p className="text-meta text-[var(--text-secondary)]">
             {t("usage.lastAnswer", "Last answer")}
           </p>

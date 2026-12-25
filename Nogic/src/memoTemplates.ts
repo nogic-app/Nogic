@@ -2,6 +2,7 @@ export const MEMO_TEMPLATE_OPTIONS = [
   { type: "default", label: "Default Memo" },
   { type: "client_summary", label: "Client Summary" },
   { type: "legal_reference", label: "Legal Reference" },
+  { type: "site_analysis", label: "Site Analysis" },
   { type: "checklist", label: "Checklist" },
 ] as const;
 

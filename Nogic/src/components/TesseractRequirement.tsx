@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { isRecord, requestSidecar } from "@/sidecarRequest.ts";
-import { EmbeddingRequirement } from "./EmbeddingRequirement.tsx";
 
 const TESSERACT_CHECK_TIMEOUT_MS = 15_000;
 const TESSERACT_DOWNLOAD_TIMEOUT_MS = 15 * 60 * 1_000;
@@ -123,13 +122,13 @@ export function TesseractRequirement() {
 
   return (
     <section>
-      <h3 className="text-title font-medium text-[var(--text-primary)]">
+      <h3 className="mt-6 mb-2 text-base font-semibold text-[var(--text-primary)]">
         {t("settings.requirements")}
       </h3>
       <div className="mt-3 flex items-center justify-between gap-4 border-y border-[var(--border)] py-3">
         <div>
-          <p className="text-sec text-[var(--text-primary)]">Tesseract OCR</p>
-          <p className="mt-0.5 text-meta text-[var(--text-secondary)]">
+          <p className="text-sec text-[var(--text-primary)]">{t("tesseract.title")}</p>
+          <p className="mb-3 mt-0.5 text-sm text-[var(--text-secondary)]">
             {t("settings.tesseractDescription")}
           </p>
         </div>
@@ -172,7 +171,7 @@ export function TesseractRequirement() {
           <button
             type="button"
             onClick={() => void downloadTesseract()}
-            className="h-8 shrink-0 rounded-md bg-[var(--accent)] px-3 text-meta text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            className="h-8 shrink-0 rounded-md bg-[var(--accent)] px-3 text-meta text-on-accent transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             {t("settings.downloadOcr")}
           </button>
@@ -186,7 +185,6 @@ export function TesseractRequirement() {
           </button>
         )}
       </div>
-      <EmbeddingRequirement />
       {error && (
         <p role="alert" className="mt-2 text-meta text-[var(--danger)]">
           {error}

@@ -12,13 +12,14 @@ import logging
 import tempfile
 from typing import Any
 
+from openpyxl import Workbook
+from openpyxl.styles import Font
+
 from db import build_active_branch, get_connection, get_settings
 from export_paths import export_path
 from memo_content import memo_title
 from memo_layout import render_docx, render_pdf
 from memo_templates import get_template_type
-from openpyxl import Workbook
-from openpyxl.styles import Font
 
 logger = logging.getLogger(__name__)
 Messages = list[dict[str, Any]]
@@ -67,7 +68,7 @@ def _memo_model_name() -> str:
 
 
 def _memo_user_name() -> str:
-    """Return the saved user name for chat-export avatars."""
+    """Return the saved user name (blank kept so avatars fall back to ME)."""
     settings = get_settings()
     return str(settings.get("userName") or "").strip()
 

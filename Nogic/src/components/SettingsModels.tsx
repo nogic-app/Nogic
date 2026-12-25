@@ -1,41 +1,68 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { SettingsModelList } from "./SettingsModelList.tsx";
-import type { ModelOption } from "@/modelCatalog.ts";
-import { SettingsModelOverview } from "./SettingsModelOverview.tsx";
+import { useCallback, useEffect, useState } from "react";
+import { ask } from "@tauri-apps/plugin-dialog";
 import { useSettings } from "@/contexts/SettingsContext.tsx";
 import { useHardwareInfo } from "@/hooks/useHardwareInfo";
 import { useModelRequests } from "@/hooks/useModelRequests";
 import { useTranslation } from "react-i18next";
 import { normalizeErrorPayload } from "@/types/errors.ts";
 import { ModelBehaviorSettings } from "./ModelBehaviorSettings.tsx";
-import { ModelAdvisorHero } from "./ModelAdvisorHero.tsx";
-import { MODEL_CATALOG } from "@/modelCatalog.ts";
-import { recommendModelForHardware } from "@/modelRecommendations.ts";
+import { SettingsHardwareCard } from "./SettingsHardwareCard.tsx";
+import { SettingsSupervisor } from "./SettingsSupervisor.tsx";
+import { SettingsWorkerModels } from "./SettingsWorkerModels.tsx";
+import { SettingsModelsCatalogs } from "./SettingsModelsCatalogs.tsx";
+import { useModelOperations } from "@/hooks/useModelOperations.ts";
+import { refreshModelSettings } from "@/hooks/settingsModelRefresh.ts";
+import { type WorkerType } from "@/data/modelSuggestions.ts";
+import type { WorkerModelSettingKey } from "@/contexts/settingsSchema.ts";
+import type { ModelCatalogDefaultFilter } from "@/components/ModelSelectionModal.tsx";
+import { QualityModeCard, type ModelCapabilities } from "@/components/QualityModeCard.tsx";
+import { CombosModal } from "@/components/CombosModal.tsx";
+import { ComboDownloadDialog } from "@/components/ComboDownloadDialog.tsx";
+import { useComboActions } from "@/hooks/useComboActions.ts";
+import { detectHardwareTier } from "@/utils/combos.ts";
+import type { ComboPreset } from "@/data/combos.ts";
+import { isRecord } from "@/sidecarRequest.ts";
+import { parseInstalledModelNames } from "@/modelSettingsUtils.ts";
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
-}
+const WORKER_MODEL_KEYS: Record<WorkerType, WorkerModelSettingKey> = {
+  router: "worker_router_model",
+  librarian: "worker_librarian_model",
+  architect: "worker_architect_model",
+  judge: "worker_judge_model",
+  scout: "worker_scout_model",
+  scribe: "worker_scribe_model",
+};
 
 export function SettingsModels() {
   const { t } = useTranslation();
-  const { activeModel, fallbackModel, setActiveModel, setFallbackModel } =
-    useSettings();
-  const selectedModel = activeModel?.trim() ?? "";
-  const pullRequestId = useRef<string | null>(null);
+  const {
+    activeModel,
+    setActiveModel,
+    setWorkerModel,
+    worker_architect_model,
+    worker_judge_model,
+    worker_router_model,
+    worker_scout_model,
+  } = useSettings();
+  const safeActiveModel = typeof activeModel === "string" ? activeModel : "";
+  const selectedModel = safeActiveModel.trim();
   const [status, setStatus] = useState<"checking" | "running" | "offline">("checking");
   const [installedModels, setInstalledModels] = useState<string[]>([]);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [pullingModel, setPullingModel] = useState<string | null>(null);
-  const [deletingModel, setDeletingModel] = useState<string | null>(null);
-  const [pullStatus, setPullStatus] = useState("");
-  const [isCancelling, setIsCancelling] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [unloadToast, setUnloadToast] = useState<string | null>(null);
-  const { info: hardwareInfo, loading: hardwareLoading, error: hardwareError, refresh: refreshHardware } = useHardwareInfo();
-  const recommendedModel = recommendModelForHardware(
-    MODEL_CATALOG,
-    hardwareInfo,
+  const safeInstalledModels = parseInstalledModelNames(installedModels) ?? [];
+  const installedNames = new Set(
+    (safeInstalledModels || []).map((model) => model.toLowerCase().trim()),
   );
+  const catalogInstalledModels = Array.from(installedNames);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSupervisorModalOpen, setIsSupervisorModalOpen] = useState(false);
+  const [capabilities, setCapabilities] = useState<ModelCapabilities | null>(null);
+  const [isCombosModalOpen, setIsCombosModalOpen] = useState(false);
+  const [supervisorDefaultFilter, setSupervisorDefaultFilter] =
+    useState<ModelCatalogDefaultFilter>("all");
+  const [activeWorkerType, setActiveWorkerType] = useState<WorkerType | null>(null);
+  const { info: hardwareInfo, loading: hardwareLoading, error: hardwareError, refresh: refreshHardware } = useHardwareInfo();
   const modelError = error ? normalizeErrorPayload(error) : null;
   const onConnectionError = useCallback((message: string) => {
     setStatus("offline");
@@ -45,231 +72,242 @@ export function SettingsModels() {
   const { listenerReady, request } = useModelRequests(onConnectionError);
 
   const refresh = useCallback(async () => {
-    setIsRefreshing(true);
-    // The pill starts neutral until the sidecar explicitly reports a state.
-    // It must never inherit a stale "running" value from a previous check.
-    setStatus("checking");
-    setError(null);
-    let statusResult = await Promise.allSettled([
-      request("get_ollama_status"),
-    ]).then(([result]) => result);
-    for (let retry = 0; retry < 3; retry += 1) {
-      if (
-        statusResult.status !== "fulfilled" ||
-        !isRecord(statusResult.value) ||
-        statusResult.value.status !== "offline"
-      ) {
-        break;
-      }
-      await new Promise((resolve) => window.setTimeout(resolve, 2000));
-      statusResult = await Promise.allSettled([
-        request("get_ollama_status"),
-      ]).then(([result]) => result);
-    }
-
-    const errors: string[] = [];
-    let isOffline = false;
-
-    if (statusResult.status === "fulfilled" && isRecord(statusResult.value)) {
-      const receivedStatus = statusResult.value.status;
-      if (receivedStatus === "running" || receivedStatus === "offline") {
-        setStatus(receivedStatus);
-        isOffline = receivedStatus === "offline";
-      } else {
-        isOffline = true;
-        setStatus("offline");
-        errors.push("The sidecar returned an invalid Ollama status.");
-      }
-    } else {
-      isOffline = true;
-      setStatus("offline");
-      errors.push(
-        statusResult.status === "rejected"
-          ? statusResult.reason.message
-          : "The sidecar returned an invalid Ollama status.",
-      );
-    }
-
-    if (isOffline) {
-      setInstalledModels([]);
-    } else {
-      const modelsResult = await Promise.allSettled([
-        request("get_installed_models"),
-      ]).then(([result]) => result);
-      if (
-        modelsResult.status === "fulfilled" &&
-        Array.isArray(modelsResult.value) &&
-        modelsResult.value.every((model: unknown) => typeof model === "string")
-      ) {
-        setInstalledModels(modelsResult.value);
-      } else {
-        isOffline = true;
-        setStatus("offline");
-        setInstalledModels([]);
-        errors.push(
-          modelsResult.status === "rejected"
-            ? modelsResult.reason.message
-            : "The sidecar returned an invalid installed-model list.",
-        );
-      }
-    }
-
-    if (isOffline) setInstalledModels([]);
-    if (errors.length > 0) {
-      console.error("Failed to refresh model settings.", errors);
-      setError(errors.join(" "));
-    }
-    setIsRefreshing(false);
+    await refreshModelSettings(request, {
+      setIsRefreshing,
+      setStatus,
+      setError,
+      setInstalledModels,
+    });
   }, [request]);
+
+  const refreshCapabilities = useCallback(async () => {
+    if (!selectedModel) {
+      setCapabilities(null);
+      return;
+    }
+
+    try {
+      const value = await request("get_model_capabilities");
+      if (!isRecord(value) || typeof value.tier !== "number") {
+        throw new Error("The sidecar returned invalid model capabilities.");
+      }
+      setCapabilities(value as unknown as ModelCapabilities);
+    } catch (error) {
+      console.error("Could not refresh model capabilities.", error);
+    }
+  }, [request, selectedModel]);
 
   useEffect(() => {
     if (listenerReady) void refresh();
   }, [listenerReady, refresh]);
 
-  const handlePull = async (model: ModelOption) => {
-    const id = `pull:${crypto.randomUUID()}`;
-    pullRequestId.current = id;
-    setPullingModel(model.name);
-    setPullStatus("Waiting for Ollama…");
-    setError(null);
-    try {
-      const result = await request(
-        "pull_model",
-        { model_name: model.name },
-        setPullStatus,
-        id,
-      );
-      if (!isRecord(result) || typeof result.success !== "boolean") {
-        throw new Error("The sidecar returned an invalid model-pull response.");
-      }
-      if (result.success) {
-        await refresh();
-      } else if (result.cancelled !== true) {
-        throw new Error(`Ollama could not pull ${model.name}.`);
-      }
-    } catch (reason) {
-      const detail = reason instanceof Error ? reason.message : String(reason);
-      console.error(`Failed to pull model ${model.name}.`, reason);
-      setError(detail);
-    } finally {
-      pullRequestId.current = null;
-      setPullingModel(null);
-      setPullStatus("");
-      setIsCancelling(false);
-    }
+  useEffect(() => {
+    if (!listenerReady) return;
+    void refreshCapabilities();
+  }, [
+    listenerReady,
+    refreshCapabilities,
+    selectedModel,
+    worker_architect_model,
+    worker_judge_model,
+    worker_router_model,
+    worker_scout_model,
+  ]);
+
+  const {
+    pullingModel,
+    pullStatus,
+    isCancelling,
+    actionToast,
+    removingModel,
+    handlePull,
+    handleUseSuggestion,
+    handleCancelPull,
+    handleUnloadModel,
+    handleRemoveModel,
+    downloadCatalogModel,
+  } = useModelOperations({
+    request,
+    refresh,
+    installedModels: safeInstalledModels,
+    status,
+    selectedModel,
+    setActiveModel,
+    setError,
+  });
+
+  const {
+    currentWorkers,
+    selectedCombo,
+    modalMissing,
+    unavailableModels,
+    progress,
+    isDownloading,
+    isApplying,
+    dialogError,
+    toast,
+    warning,
+    chooseCombo,
+    downloadModels,
+    applyAvailableModels,
+    closeDialog,
+    continueAnyway,
+  } = useComboActions({
+    installedModels: safeInstalledModels,
+    tier: detectHardwareTier(hardwareInfo?.vram_gb ?? null),
+    vramGb: hardwareInfo?.vram_gb ?? null,
+    request,
+    refresh,
+    refreshCapabilities,
+  });
+
+  const handleApplyCombo = (combo: ComboPreset) => {
+    setIsCombosModalOpen(false);
+    chooseCombo(combo);
   };
 
-  const handleCancelPull = async () => {
-    const activeRequestId = pullRequestId.current;
-    if (!activeRequestId) return;
-    setIsCancelling(true);
-    try {
-      const result = await request("cancel_pull", {
-        pull_request_id: activeRequestId,
-      });
-      if (!isRecord(result) || result.success !== true) {
-        throw new Error("The model pull is no longer active.");
-      }
-      setPullStatus("Cancelling…");
-    } catch (reason) {
-      const detail = reason instanceof Error ? reason.message : String(reason);
-      console.error("Failed to cancel the model pull.", reason);
-      setError(detail);
-      setIsCancelling(false);
-    }
+  const openModelCatalog = (workerType: WorkerType) => {
+    setActiveWorkerType(workerType);
+    setIsModalOpen(true);
   };
 
-  const handleDelete = async (model: string) => {
-    setDeletingModel(model);
-    setError(null);
-    try {
-      const result = await request("delete_model", { model_name: model });
-      if (!isRecord(result) || result.success !== true) {
-        throw new Error(`Ollama could not delete ${model}.`);
-      }
-      await refresh();
-    } catch (reason) {
-      const detail = reason instanceof Error ? reason.message : String(reason);
-      console.error(`Failed to delete model ${model}.`, reason);
-      setError(detail);
-    } finally {
-      setDeletingModel(null);
-    }
+  const closeModelCatalog = () => {
+    setIsModalOpen(false);
+    setActiveWorkerType(null);
   };
 
-  const handleUnloadModel = async () => {
-    if (!selectedModel) return;
-    setError(null);
-    try {
-      const result = await request("unload_model", { model_name: selectedModel });
-      if (!isRecord(result) || result.success !== true) {
-        throw new Error("Ollama could not unload the active model.");
-      }
-      setUnloadToast("Model unloaded from VRAM.");
-      window.setTimeout(() => setUnloadToast(null), 4000);
-    } catch (reason) {
-      const detail = reason instanceof Error ? reason.message : String(reason);
-      console.error("Failed to unload the active model.", reason);
-      setError(detail);
+  const openSupervisorCatalog = (defaultFilter: ModelCatalogDefaultFilter) => {
+    setSupervisorDefaultFilter(defaultFilter);
+    setIsSupervisorModalOpen(true);
+  };
+
+  const selectCatalogModel = (model: string) => {
+    if (activeWorkerType) {
+      setWorkerModel(WORKER_MODEL_KEYS[activeWorkerType], model);
     }
+    closeModelCatalog();
   };
 
   return (
-    <div className="min-w-0 space-y-6">
-      <ModelAdvisorHero
-        hardwareInfo={hardwareInfo} hardwareLoading={hardwareLoading}
-        hardwareError={hardwareError} onRefreshHardware={refreshHardware}
-        recommendedModel={recommendedModel} activeModel={selectedModel}
-        installedModels={installedModels} isRefreshing={isRefreshing}
-        onUse={setActiveModel} onPull={(model) => void handlePull(model)}
-        onCancel={() => void handleCancelPull()} pullingModel={pullingModel}
-        isCancelling={isCancelling} status={status} pullStatus={pullStatus}
+    <div className="min-w-0 space-y-4 overflow-x-hidden">
+      <SettingsHardwareCard
+        hardwareInfo={hardwareInfo}
+        hardwareLoading={hardwareLoading}
+        hardwareError={hardwareError}
+        onRefreshHardware={refreshHardware}
       />
 
-      <SettingsModelOverview
-        activeModel={selectedModel}
-        fallbackModel={fallbackModel ?? ""}
-        installedModels={installedModels}
-        isRefreshing={isRefreshing}
-        onFallbackModelChange={setFallbackModel}
-        onModelChange={setActiveModel}
-        onUnloadModel={() => void handleUnloadModel()}
-        status={status}
-        modelError={modelError}
-        onRetryModels={() => void refresh()}
+      <QualityModeCard
+        capabilities={capabilities}
+        hardwareLabel={
+          hardwareInfo?.vram_gb
+            ? `${hardwareInfo.vram_gb}GB VRAM detected`
+            : "VRAM detection unavailable"
+        }
+        onOpenCombosModal={() => setIsCombosModalOpen(true)}
       />
+
+      <details className="mt-8">
+        <summary className="cursor-pointer text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+          {t("settings.combos.manualConfig")}
+        </summary>
+        <div className="mt-4 space-y-4">
+          <SettingsSupervisor
+            activeModel={selectedModel || null}
+            installedModels={catalogInstalledModels}
+            isRefreshing={isRefreshing}
+            status={status}
+            vramGb={hardwareInfo?.vram_gb ?? null}
+            modelError={modelError}
+            pullingModel={pullingModel}
+            pullStatus={pullStatus}
+            isCancelling={isCancelling}
+            onUnloadModel={(model) => void handleUnloadModel(model)}
+            onUseSuggestion={(model) => void handleUseSuggestion(model)}
+            onOpenModelCatalog={() => openSupervisorCatalog("all")}
+            onOpenSupervisorModal={() => openSupervisorCatalog("supervisor")}
+            onCancelPull={() => void handleCancelPull()}
+            onRetryModels={() => void refresh()}
+          />
+
+          <SettingsWorkerModels
+            installedModels={safeInstalledModels}
+            isRefreshing={isRefreshing}
+            status={status}
+            pullingModel={pullingModel}
+            pullStatus={pullStatus}
+            isCancelling={isCancelling}
+            removingModel={removingModel}
+            onOpenModal={openModelCatalog}
+            onPull={(model) => void handlePull(model)}
+            onCancel={() => void handleCancelPull()}
+            onRemove={async (model) => {
+              const confirmed = await ask(
+                t("settings.confirmRemoveModel", { model }),
+                { title: t("settings.models"), kind: "warning" },
+              );
+              if (confirmed) await handleRemoveModel(model);
+            }}
+          />
+        </div>
+      </details>
 
       <ModelBehaviorSettings />
 
-      {unloadToast ? (
+      <SettingsModelsCatalogs
+        isWorkerOpen={isModalOpen}
+        workerType={activeWorkerType}
+        isSupervisorOpen={isSupervisorModalOpen}
+        supervisorDefaultFilter={supervisorDefaultFilter}
+        installedModels={safeInstalledModels}
+        isCancelling={isCancelling}
+        onDownload={downloadCatalogModel}
+        onCancel={() => void handleCancelPull()}
+        onCloseWorker={closeModelCatalog}
+        onCloseSupervisor={() => setIsSupervisorModalOpen(false)}
+        onSelectWorker={selectCatalogModel}
+        onSelectSupervisor={(model) => {
+          setActiveModel(model);
+          setIsSupervisorModalOpen(false);
+        }}
+      />
+
+      <CombosModal
+        isOpen={isCombosModalOpen}
+        onClose={() => setIsCombosModalOpen(false)}
+        onApplyCombo={handleApplyCombo}
+        currentWorkers={currentWorkers}
+        installedModels={safeInstalledModels}
+        unavailableModels={unavailableModels}
+        isApplying={isApplying || isDownloading}
+      />
+
+      {selectedCombo ? (
+        <ComboDownloadDialog
+          combo={selectedCombo}
+          missing={modalMissing}
+          unavailableModels={unavailableModels}
+          progress={progress}
+          warning={warning}
+          vramGb={hardwareInfo?.vram_gb ?? null}
+          error={dialogError}
+          isDownloading={isDownloading}
+          isApplying={isApplying}
+          onCancel={closeDialog}
+          onDownload={() => void downloadModels()}
+          onApplyAvailable={applyAvailableModels}
+          onContinue={continueAnyway}
+        />
+      ) : null}
+
+      {actionToast || toast ? (
         <div
           role="status"
           className="rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 text-sec text-[var(--text-primary)]"
         >
-          {unloadToast}
+          {actionToast ?? toast}
         </div>
       ) : null}
-
-      <SettingsModelList
-        activeModel={selectedModel}
-        recommendedModelName={recommendedModel?.name ?? null}
-        error={error}
-        hardwareInfo={hardwareInfo}
-        installedModels={installedModels}
-        isCancelling={isCancelling}
-        isRefreshing={isRefreshing || hardwareLoading}
-        onCancel={() => void handleCancelPull()}
-        onDelete={(model) => void handleDelete(model)}
-        onPull={(model) => void handlePull(model)}
-        onRefresh={() => {
-          void Promise.all([refresh(), refreshHardware()]);
-        }}
-        onUse={setActiveModel}
-        pullingModel={pullingModel}
-        deletingModel={deletingModel}
-        pullStatus={pullStatus}
-        status={status}
-      />
     </div>
   );
 }

@@ -1,28 +1,32 @@
-import { useMemo, useState } from "react";
+import { Info } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { message as showMessage } from "@tauri-apps/plugin-dialog";
+import { useState } from "react";
 import { useSettings } from "@/contexts/SettingsContext.tsx";
-import type { ChatModes } from "@/chatModes.ts";
 import { lawSourceLabel } from "@/lawSources.ts";
-import { toPlantCard } from "@/plants.ts";
 import { ChatFileCard } from "@/components/ChatFileCard.tsx";
 import { AssistantMessage, UserMessage } from "@/components/Message.tsx";
 import { Markdown } from "@/components/Markdown.tsx";
 import { SourceFooter } from "@/components/SourceFooter.tsx";
 import { LawUploadCard } from "@/components/LawUploadCard.tsx";
 import { PlantUploadCard } from "@/components/PlantUploadCard.tsx";
-import { PlantCard } from "@/components/PlantCard.tsx";
+import { PlantResults } from "@/components/PlantResults.tsx";
+import { PlantComparison } from "@/components/PlantComparison.tsx";
 import { SiteCard } from "@/components/SiteCard.tsx";
+import { WeatherCard } from "@/components/WeatherCard.tsx";
 import { WebSources } from "@/components/WebSources.tsx";
-import { FilePill } from "@/components/FilePill.tsx";
+import { AttachmentCard } from "@/components/AttachmentCard.tsx";
+import { ImageRequiredCard } from "@/components/ImageRequiredCard.tsx";
 import {
   latestDescendantLeafId,
   messageNodeId,
   messageSiblings,
   type ChatMessage,
 } from "@/WorkspaceContent.tsx";
-import type { PlantData } from "@/plants.ts";
 import type { SkillTag } from "@/components/Composer.tsx";
 import type { MemoTemplateType } from "@/memoTemplates.ts";
 import { requestSidecar } from "@/sidecarRequest.ts";
+import type { PlantData } from "@/plants.ts";
 
 function isLawPdfPath(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
@@ -32,31 +36,34 @@ interface ChatConversationProps {
   messages: ChatMessage[];
   branchMessages: ChatMessage[];
   isStreaming: boolean;
-  elapsedSeconds: number;
   editingMessageId: string | null;
   isThinkMode: boolean;
-  modes: ChatModes;
   isExtractive: boolean;
   onRetry: (
     prompt: string,
     skill: SkillTag,
     templateType?: MemoTemplateType | null,
-  ) => void;
+    failedMessageId?: string,
+  ) => void | Promise<void>;
   onEditMessage: (messageId: string, content: string) => Promise<void>;
   onEditingMessageChange: (messageId: string | null) => void;
   onRegenerateMessage: (messageId: string) => Promise<void>;
   onSelectBranch: (leafId: string) => void;
-  onOpenPdf: (filePath: string, page: number) => void;
+  onOpenPdf: (
+    filePath: string,
+    page: number,
+    country: string,
+    citationIndex: number,
+    citationCount: number,
+  ) => void;
 }
 
 export function ChatConversation({
   messages,
   branchMessages,
   isStreaming,
-  elapsedSeconds,
   editingMessageId,
   isThinkMode,
-  modes,
   isExtractive,
   onRetry,
   onEditMessage,
@@ -66,40 +73,11 @@ export function ChatConversation({
   onOpenPdf,
 }: ChatConversationProps) {
   const { showSources } = useSettings();
+  const { t } = useTranslation();
   const [selectedPlants, setSelectedPlants] = useState<PlantData[]>([]);
   const [comparisonOpen, setComparisonOpen] = useState(false);
 
-  const comparisonMarkdown = useMemo(() => {
-    const cell = (value: string, sourceUrl: string) =>
-      `[${value || "Not recorded"}](${sourceUrl})`;
-    const headers = selectedPlants.map(
-      (plant) => plant.common_name?.trim() || plant.latin_name,
-    );
-    const rows: Array<[string, string[]]> = [
-      ["Water", selectedPlants.map((plant) => plant.water_need?.trim() || "")],
-      ["Sun", selectedPlants.map((plant) => plant.sun_exposure?.trim() || "")],
-      [
-        "Native Region",
-        selectedPlants.map((plant) =>
-          plant.native_to_morocco
-            ? "Native to Morocco"
-            : "Not marked native to Morocco",
-        ),
-      ],
-    ];
-    return [
-      `| Feature | ${headers.join(" | ")} |`,
-      `| --- | ${headers.map(() => "---").join(" | ")} |`,
-      ...rows.map(
-        ([feature, values]) =>
-          `| ${feature} | ${(values as string[])
-            .map((value, index) => cell(value, selectedPlants[index].source_url))
-            .join(" | ")} |`,
-      ),
-    ].join("\n");
-  }, [selectedPlants]);
-
-  const togglePlant = (plant: PlantData, selected: boolean) => {
+  function togglePlant(plant: PlantData, selected: boolean) {
     setSelectedPlants((current) =>
       selected
         ? current.some((item) => item.id === plant.id)
@@ -107,13 +85,13 @@ export function ChatConversation({
           : [...current, plant]
         : current.filter((item) => item.id !== plant.id),
     );
-  };
-
+  }
   return (
     <>
-      {messages.map((message, index) => {
+      {(messages || []).map((message, index) => {
     const key = message.id ?? `${message.role}-${index}`;
     const isUnverifiedWeb = message.unverified_web === true;
+    const hasLawSources = (message.sources?.length ?? 0) > 0;
     const siblings = messageSiblings(branchMessages, message);
     const messageId = messageNodeId(message);
     const siblingIndex = siblings.findIndex(
@@ -166,13 +144,15 @@ export function ChatConversation({
                 ? "📄 PDF Report"
                 : message.skill === "word"
                   ? "📝 Word Document"
-                  : "📊 Excel Document"}
+                  : message.skill === "pptx"
+                    ? "Presentation Deck"
+                    : "📊 Excel Document"}
             </span>
           )}
           {message.attachments && message.attachments.length > 0 && (
             <div className="mt-2 grid gap-2">
               {message.attachments.map((file) => (
-                <FilePill key={`${file.path}-${file.name}`} file={file} />
+                <AttachmentCard key={`${file.path}-${file.name}`} file={file} />
               ))}
             </div>
           )}
@@ -189,17 +169,11 @@ export function ChatConversation({
             message.isStreaming ??
             (isStreaming && index === messages.length - 1)
           }
-          elapsedSeconds={elapsedSeconds}
           thinkingText={message.thinking}
-          isReasoningStreaming={
-            message.isReasoningStreaming === true &&
-            typeof message.thinking === "string" &&
-            message.thinking.trim().length > 0
-          }
           stepText={message.step}
           showThinking={isThinkMode}
-          modes={modes}
           isExtractive={isExtractive}
+          pipelineStatus={message.pipelineStatus}
           rawContent={message.content}
           persistedMessageId={message.persistedId}
           isCached={message.cached === true}
@@ -211,13 +185,28 @@ export function ChatConversation({
               : undefined
           }
         >
-          {message.content ? <Markdown>{message.content}</Markdown> : null}
+          {message.weather_data ? (
+            <WeatherCard
+              data={message.weather_data}
+              location={message.weather_location ?? ""}
+            />
+          ) : message.content ? (
+            <Markdown>{message.content}</Markdown>
+          ) : null}
           {!isUnverifiedWeb && (
             <ChatFileCard
               message={message}
               previousUser={previousUser}
               showErrorCard={!(isStreaming && index === messages.length - 1)}
               onRetry={onRetry}
+            />
+          )}
+          {message.imageRequired && (
+            <ImageRequiredCard
+              generationId={message.imageRequired.generationId}
+              slideIndex={message.imageRequired.slideIndex}
+              heading={message.imageRequired.slideHeading}
+              description={message.imageRequired.imageDescription}
             />
           )}
         </AssistantMessage>
@@ -227,16 +216,12 @@ export function ChatConversation({
         {!isUnverifiedWeb &&
           message.plant_data &&
           message.plant_data.length > 0 && (
-          <ul className="mt-2 space-y-1" aria-label="Plant results">
-            {message.plant_data.map((plant) => (
-              <PlantCard
-                key={plant.id}
-                plant={toPlantCard(plant)}
-                selected={selectedPlants.some((item) => item.id === plant.id)}
-                onSelectionChange={(selected) => togglePlant(plant, selected)}
-              />
-            ))}
-          </ul>
+          <PlantResults
+            plants={message.plant_data}
+            selectedPlants={selectedPlants}
+            onSelectionChange={togglePlant}
+            onCompare={() => setComparisonOpen(true)}
+          />
         )}
         {!isUnverifiedWeb &&
           message.web_sources &&
@@ -249,57 +234,50 @@ export function ChatConversation({
           message.sources.length > 0 && (
           <SourceFooter
             label="Sources"
-            items={message.sources.map((source) => ({
+            items={message.sources.map((source, sourceIndex) => ({
               label: lawSourceLabel(source),
               onClick: async () => {
-                const filePath = await requestSidecar(
-                  "get_law_pdf_path",
-                  {
-                    law_name: source.law_name,
-                    country: source.country ?? "MA",
-                  },
-                  isLawPdfPath,
-                );
-                onOpenPdf(filePath, source.page_num);
+                try {
+                  const filePath = await requestSidecar(
+                    "get_law_pdf_path",
+                    {
+                      law_name: source.law_name,
+                      country: source.country ?? "MA",
+                    },
+                    isLawPdfPath,
+                  );
+                  onOpenPdf(
+                    filePath,
+                    source.page_num,
+                    source.country ?? "MA",
+                    sourceIndex + 1,
+                    message.sources?.length ?? 1,
+                  );
+                } catch (error) {
+                  console.error("Could not open the PDF file.", error);
+                  await showMessage("Could not open the PDF file.", {
+                    title: "Error",
+                    kind: "error",
+                  });
+                }
               },
             }))}
           />
         )}
+        {hasLawSources && (
+          <div className="flex items-center gap-1.5 mt-2 text-[11px] text-[var(--text-tertiary)] italic">
+            <Info className="w-3 h-3" aria-hidden="true" />
+            <span>{t("disclaimer.lawAccuracy")}</span>
+          </div>
+        )}
       </div>
     );
       })}
-      {selectedPlants.length >= 2 && (
-        <button
-          type="button"
-          className="fixed bottom-24 left-1/2 z-30 -translate-x-1/2 rounded-md border border-border bg-[var(--bg-elevated)] px-4 py-2 text-sec text-primary shadow-xl hover:bg-[var(--bg-muted)]"
-          onClick={() => setComparisonOpen(true)}
-        >
-          Compare {selectedPlants.length} Plants
-        </button>
-      )}
-      {comparisonOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-6">
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="plant-comparison-title"
-            className="max-h-[80vh] w-full max-w-3xl overflow-auto rounded-lg border border-border bg-[var(--bg-elevated)] p-5 shadow-xl"
-          >
-            <div className="mb-4 flex items-center justify-between gap-4">
-              <h2 id="plant-comparison-title" className="text-body font-medium">
-                Plant comparison
-              </h2>
-              <button
-                type="button"
-                className="rounded-md px-2 py-1 text-sec text-secondary hover:bg-[var(--bg-muted)]"
-                onClick={() => setComparisonOpen(false)}
-              >
-                Close
-              </button>
-            </div>
-            <Markdown>{comparisonMarkdown}</Markdown>
-          </div>
-        </div>
+      {comparisonOpen && selectedPlants.length >= 2 && (
+        <PlantComparison
+          plants={selectedPlants}
+          onClose={() => setComparisonOpen(false)}
+        />
       )}
     </>
   );

@@ -12,7 +12,7 @@ appdata = os.getenv("APPDATA")
 if IS_FROZEN:
     if not appdata:
         raise RuntimeError("APPDATA is required for the packaged Nogic backend.")
-    BUNDLED_DATA_DIR = Path(getattr(sys, "_MEIPASS")) / "data"
+    BUNDLED_DATA_DIR = Path(sys._MEIPASS) / "data"
 else:
     BUNDLED_DATA_DIR = BACKEND_DIR / "data"
 

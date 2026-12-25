@@ -1,0 +1,292 @@
+[
+  {
+    "id": "earthy_organic",
+    "name": "Earthy Organic",
+    "colors": {
+      "primary": "#3E6650",
+      "secondary": "#8B7355",
+      "accent": "#D4A373",
+      "background": "#F7F5EF",
+      "text": "#1A1C1A",
+      "muted": "#6B6B66"
+    },
+    "typography": {
+      "heading_font": "Instrument Sans",
+      "body_font": "Instrument Sans",
+      "heading_weight": "600",
+      "body_size_pt": 11,
+      "heading_size_pt": 24
+    },
+    "layout_rules": {
+      "corner_radius": 8,
+      "spacing_unit_pt": 12,
+      "border_width_pt": 1,
+      "use_gradients": false,
+      "image_treatment": "rounded"
+    },
+    "image_style": {
+      "search_suffix": "botanical garden natural light"
+    }
+  },
+  {
+    "id": "brutalist_ecology",
+    "name": "Brutalist Ecology",
+    "colors": {
+      "primary": "#253C2B",
+      "secondary": "#5B6048",
+      "accent": "#D8E64A",
+      "background": "#F2F1E8",
+      "text": "#171A16",
+      "muted": "#66695F"
+    },
+    "typography": {
+      "heading_font": "Instrument Sans",
+      "body_font": "Instrument Sans",
+      "heading_weight": "700",
+      "body_size_pt": 10,
+      "heading_size_pt": 28
+    },
+    "layout_rules": {
+      "corner_radius": 0,
+      "spacing_unit_pt": 16,
+      "border_width_pt": 2,
+      "use_gradients": false,
+      "image_treatment": "high_contrast"
+    },
+    "image_style": {
+      "search_suffix": "concrete planter landscape architecture"
+    }
+  },
+  {
+    "id": "academic_serif",
+    "name": "Academic Serif",
+    "colors": {
+      "primary": "#344B3B",
+      "secondary": "#66594C",
+      "accent": "#A16A43",
+      "background": "#FBF9F4",
+      "text": "#242321",
+      "muted": "#77736C"
+    },
+    "typography": {
+      "heading_font": "Source Serif 4",
+      "body_font": "Source Serif 4",
+      "heading_weight": "600",
+      "body_size_pt": 11,
+      "heading_size_pt": 25
+    },
+    "layout_rules": {
+      "corner_radius": 2,
+      "spacing_unit_pt": 12,
+      "border_width_pt": 1,
+      "use_gradients": false,
+      "image_treatment": "none"
+    },
+    "image_style": {
+      "search_suffix": "botanical garden plant study"
+    }
+  },
+  {
+    "id": "minimal_mono",
+    "name": "Minimal Mono",
+    "colors": {
+      "primary": "#39443E",
+      "secondary": "#59645D",
+      "accent": "#8A9B79",
+      "background": "#F6F7F4",
+      "text": "#202421",
+      "muted": "#747B76"
+    },
+    "typography": {
+      "heading_font": "JetBrains Mono",
+      "body_font": "Instrument Sans",
+      "heading_weight": "500",
+      "body_size_pt": 10,
+      "heading_size_pt": 22
+    },
+    "layout_rules": {
+      "corner_radius": 0,
+      "spacing_unit_pt": 10,
+      "border_width_pt": 1,
+      "use_gradients": false,
+      "image_treatment": "none"
+    },
+    "image_style": {
+      "search_suffix": "minimal garden landscape"
+    }
+  },
+  {
+    "id": "french_editorial",
+    "name": "French Editorial",
+    "colors": {
+      "primary": "#3F5146",
+      "secondary": "#826D5A",
+      "accent": "#B96F54",
+      "background": "#F8F5EF",
+      "text": "#252522",
+      "muted": "#77736D"
+    },
+    "typography": {
+      "heading_font": "Source Serif 4",
+      "body_font": "Instrument Sans",
+      "heading_weight": "500",
+      "body_size_pt": 10.5,
+      "heading_size_pt": 27
+    },
+    "layout_rules": {
+      "corner_radius": 4,
+      "spacing_unit_pt": 14,
+      "border_width_pt": 0.75,
+      "use_gradients": false,
+      "image_treatment": "editorial_crop"
+    },
+    "image_style": {
+      "search_suffix": "french formal garden"
+    }
+  },
+  {
+    "id": "nordic_clean",
+    "name": "Nordic Clean",
+    "colors": {
+      "primary": "#4D6658",
+      "secondary": "#8A938B",
+      "accent": "#C49A72",
+      "background": "#F4F6F3",
+      "text": "#252A27",
+      "muted": "#737B75"
+    },
+    "typography": {
+      "heading_font": "Instrument Sans",
+      "body_font": "Instrument Sans",
+      "heading_weight": "500",
+      "body_size_pt": 10.5,
+      "heading_size_pt": 23
+    },
+    "layout_rules": {
+      "corner_radius": 8,
+      "spacing_unit_pt": 14,
+      "border_width_pt": 0.75,
+      "use_gradients": false,
+      "image_treatment": "soft"
+    },
+    "image_style": {
+      "search_suffix": "nordic garden landscape"
+    }
+  },
+  {
+    "id": "terracotta_warm",
+    "name": "Terracotta Warm",
+    "colors": {
+      "primary": "#5E5940",
+      "secondary": "#93634F",
+      "accent": "#C56F4A",
+      "background": "#FAF2E9",
+      "text": "#2C2520",
+      "muted": "#796E63"
+    },
+    "typography": {
+      "heading_font": "Instrument Sans",
+      "body_font": "Source Serif 4",
+      "heading_weight": "600",
+      "body_size_pt": 11,
+      "heading_size_pt": 24
+    },
+    "layout_rules": {
+      "corner_radius": 10,
+      "spacing_unit_pt": 12,
+      "border_width_pt": 1,
+      "use_gradients": false,
+      "image_treatment": "warm"
+    },
+    "image_style": {
+      "search_suffix": "mediterranean garden"
+    }
+  },
+  {
+    "id": "technical_blueprint",
+    "name": "Technical Blueprint",
+    "colors": {
+      "primary": "#234F59",
+      "secondary": "#52727A",
+      "accent": "#D7A84E",
+      "background": "#F1F5F4",
+      "text": "#17272A",
+      "muted": "#65777A"
+    },
+    "typography": {
+      "heading_font": "Instrument Sans",
+      "body_font": "Instrument Sans",
+      "heading_weight": "600",
+      "body_size_pt": 10,
+      "heading_size_pt": 23
+    },
+    "layout_rules": {
+      "corner_radius": 2,
+      "spacing_unit_pt": 10,
+      "border_width_pt": 1,
+      "use_gradients": false,
+      "image_treatment": "technical"
+    },
+    "image_style": {
+      "search_suffix": "landscape architecture garden plan"
+    }
+  },
+  {
+    "id": "high_contrast_bold",
+    "name": "High-Contrast Bold",
+    "colors": {
+      "primary": "#203A2D",
+      "secondary": "#454A43",
+      "accent": "#D6EC55",
+      "background": "#FFFFFF",
+      "text": "#111512",
+      "muted": "#5D635E"
+    },
+    "typography": {
+      "heading_font": "Instrument Sans",
+      "body_font": "Instrument Sans",
+      "heading_weight": "700",
+      "body_size_pt": 11,
+      "heading_size_pt": 30
+    },
+    "layout_rules": {
+      "corner_radius": 0,
+      "spacing_unit_pt": 16,
+      "border_width_pt": 2,
+      "use_gradients": false,
+      "image_treatment": "high_contrast"
+    },
+    "image_style": {
+      "search_suffix": "dramatic garden landscape"
+    }
+  },
+  {
+    "id": "quiet_japanese",
+    "name": "Quiet Japanese",
+    "colors": {
+      "primary": "#4B5B4E",
+      "secondary": "#857D70",
+      "accent": "#A97B65",
+      "background": "#F7F6F1",
+      "text": "#292A26",
+      "muted": "#817F77"
+    },
+    "typography": {
+      "heading_font": "Noto Serif",
+      "body_font": "Instrument Sans",
+      "heading_weight": "400",
+      "body_size_pt": 10,
+      "heading_size_pt": 22
+    },
+    "layout_rules": {
+      "corner_radius": 2,
+      "spacing_unit_pt": 16,
+      "border_width_pt": 0.5,
+      "use_gradients": false,
+      "image_treatment": "natural"
+    },
+    "image_style": {
+      "search_suffix": "japanese garden"
+    }
+  }
+]

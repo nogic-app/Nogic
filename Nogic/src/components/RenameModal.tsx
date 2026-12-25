@@ -39,7 +39,7 @@ export function RenameModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -79,7 +79,7 @@ export function RenameModal({
           <button
             type="submit"
             disabled={!name.trim()}
-            className="rounded-md bg-[var(--accent)] px-3 py-1.5 text-sec text-white disabled:opacity-40"
+            className="rounded-md bg-[var(--accent)] px-3 py-1.5 text-sec text-on-accent disabled:opacity-40"
           >
             {t("common.save")}
           </button>

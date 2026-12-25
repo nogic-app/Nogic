@@ -1,19 +1,26 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { message } from "@tauri-apps/plugin-dialog";
 import { Button } from "@/components/ui/button.tsx";
-import { OnboardingModelList, StepHeading } from "./OnboardingParts.tsx";
+import logoDark from "@/assets/logo-dark.png";
+import { OnboardingLayout, OnboardingModelList } from "./OnboardingParts.tsx";
 import { MODEL_CATALOG, type ModelOption } from "@/modelCatalog.ts";
 import { useSettings } from "@/contexts/SettingsContext.tsx";
 import { useHardwareInfo } from "@/hooks/useHardwareInfo";
 import { recommendModels } from "@/modelRecommendations.ts";
 import { cn } from "@/lib/utils";
-import { isCapabilityArray, parseCapabilities } from "@/modelCapabilities.ts";
+import {
+  isCapabilityArray,
+  isModelCapabilityResponse,
+  parseCapabilities,
+} from "@/modelCapabilities.ts";
 import { isRecord, requestSidecar } from "@/sidecarRequest.ts";
 import { useInstalledModels } from "@/hooks/useInstalledModels";
+import { OnboardingRegionStep } from "./OnboardingRegionStep";
 
 const OLLAMA_DOWNLOAD_URL = "https://ollama.com/download";
-const STEP_COUNT = 4;
+const STEP_COUNT = 7;
 
 /** get_settings answers with a flat key/value map of strings. */
 function isSettingsRecord(value: unknown): value is Record<string, string> {
@@ -47,8 +54,8 @@ interface OnboardingWizardProps {
 }
 
 /**
- * Four calm steps on first launch: name, Ollama health, model choice, and the
- * empty law library disclaimer. No close button — the wizard ends on Finish.
+ * Seven calm steps on first launch, ending with a guide to smart features.
+ * No close button — the wizard ends on Finish.
  */
 export function OnboardingWizard({ onFinish }: OnboardingWizardProps) {
   const { t } = useTranslation();
@@ -59,6 +66,7 @@ export function OnboardingWizard({ onFinish }: OnboardingWizardProps) {
   const [ollama, setOllama] = useState<OllamaState>("checking");
   const [selectedModel, setSelectedModel] = useState(activeModel ?? "");
   const [capabilities, setCapabilities] = useState<string[] | null>(null);
+  const [qualityTier, setQualityTier] = useState<1 | 2 | 3>(1);
   const capabilityRequest = useRef(0);
   const installedModels = useInstalledModels(step === 3);
   const recommendations = recommendModels(
@@ -88,7 +96,7 @@ export function OnboardingWizard({ onFinish }: OnboardingWizardProps) {
         isOllamaStatus,
         12000,
       );
-      setOllama(value.status === "running" ? "running" : "offline");
+      setOllama(value.status !== "offline" ? "running" : "offline");
     } catch (error) {
       console.error("Could not read the Ollama status.", error);
       setOllama("offline");
@@ -98,6 +106,25 @@ export function OnboardingWizard({ onFinish }: OnboardingWizardProps) {
   useEffect(() => {
     if (step === 2) void checkOllama();
   }, [step, checkOllama]);
+
+  useEffect(() => {
+    if (step !== 7) return;
+    void requestSidecar(
+      "get_model_capabilities",
+      {},
+      isRecord,
+      12000,
+    )
+      .then((value) => {
+        if (isRecord(value) && typeof value.tier === "number") {
+          const tier = value.tier === 3 ? 3 : value.tier === 2 ? 2 : 1;
+          setQualityTier(tier);
+        }
+      })
+      .catch((error: unknown) => {
+        console.error("Could not read quality mode.", error);
+      });
+  }, [step]);
 
   const handleSelectModel = useCallback(
     (model: ModelOption) => {
@@ -110,12 +137,14 @@ export function OnboardingWizard({ onFinish }: OnboardingWizardProps) {
       void requestSidecar(
         "get_model_capabilities",
         { model_name: model.name },
-        isCapabilityArray,
+        isModelCapabilityResponse,
         12000,
       )
         .then((value) => {
           if (capabilityRequest.current === requestId) {
-            setCapabilities(parseCapabilities(value));
+            setCapabilities(
+              isCapabilityArray(value) ? parseCapabilities(value) : null,
+            );
           }
         })
         .catch((error: unknown) => {
@@ -148,14 +177,12 @@ export function OnboardingWizard({ onFinish }: OnboardingWizardProps) {
     capabilities !== null && !capabilities.includes("vision");
 
   let content: ReactNode = null;
+  let title = t("onboarding.welcomeTitle");
+  let description = t("onboarding.welcomeBody");
 
   if (step === 1) {
     content = (
       <div>
-        <StepHeading
-          title={t("onboarding.welcomeTitle")}
-          body={t("onboarding.welcomeBody")}
-        />
         <label
           htmlFor="onboarding-name"
           className="mt-8 block text-sec text-[var(--text-secondary)]"
@@ -173,12 +200,10 @@ export function OnboardingWizard({ onFinish }: OnboardingWizardProps) {
       </div>
     );
   } else if (step === 2) {
+    title = t("onboarding.ollamaTitle");
+    description = t("onboarding.ollamaBody");
     content = (
       <div>
-        <StepHeading
-          title={t("onboarding.ollamaTitle")}
-          body={t("onboarding.ollamaBody")}
-        />
         <div className="mt-6 flex items-center gap-2 text-sec">
           <span
             aria-hidden="true"
@@ -213,7 +238,7 @@ export function OnboardingWizard({ onFinish }: OnboardingWizardProps) {
                   window.open(OLLAMA_DOWNLOAD_URL, "_blank", "noopener,noreferrer");
                 });
               }}
-              className="mt-4 inline-flex h-11 items-center justify-center rounded-md bg-[var(--accent)] px-6 text-body font-medium text-white transition-opacity hover:opacity-90"
+              className="mt-4 inline-flex h-11 items-center justify-center rounded-md bg-[var(--accent)] px-6 text-body font-medium text-on-accent transition-opacity hover:opacity-90"
             >
               {t("onboarding.downloadOllama")}
             </a>
@@ -227,14 +252,13 @@ export function OnboardingWizard({ onFinish }: OnboardingWizardProps) {
       </div>
     );
   } else if (step === 3) {
+    title = t("onboarding.modelTitle");
+    description = t("onboarding.modelBody");
     content = (
       <div>
-        <StepHeading
-          title={t("onboarding.modelTitle")}
-          body={t("onboarding.modelBody")}
-        />
         <OnboardingModelList
           hardware={hardwareInfo}
+          installedModels={installedModels}
           onSelect={handleSelectModel}
           recommendations={recommendations}
           selectedModel={selectedModel}
@@ -249,47 +273,89 @@ export function OnboardingWizard({ onFinish }: OnboardingWizardProps) {
         ) : null}
       </div>
     );
-  } else {
+  } else if (step === 4) {
+    title = t("onboarding.lawsTitle");
+    description = t("onboarding.lawsBody");
     content = (
       <div>
-        <StepHeading
-          title={t("onboarding.lawsTitle")}
-          body={t("onboarding.lawsBody")}
-        />
         <p className="mt-6 rounded-lg border border-[var(--border)] bg-[var(--bg-muted)] px-3 py-2 font-mono text-meta text-[var(--text-secondary)]">
           /add-law
         </p>
       </div>
     );
+  } else if (step === 5) {
+    title = t("onboarding.regionTitle");
+    description = t("onboarding.regionBody");
+    content = (
+      <OnboardingRegionStep
+        onConfirm={(region, city) => {
+          void requestSidecar("save_setting", {
+            key: "default_region",
+            value: region,
+          }).catch(async (error: unknown) => {
+            console.error("Could not save the default region.", error);
+            await message("Failed to save region settings. Please try again.", {
+              title: "Error",
+              kind: "error",
+            });
+          });
+          void requestSidecar("save_setting", {
+            key: "default_city",
+            value: city,
+          }).catch(async (error: unknown) => {
+            console.error("Could not save the default city.", error);
+            await message("Failed to save region settings. Please try again.", {
+              title: "Error",
+              kind: "error",
+            });
+          });
+          setStep(6);
+        }}
+        onSkip={() => setStep(6)}
+      />
+    );
+  } else if (step === 6) {
+    title = t("onboarding.step5Title");
+    description = t("onboarding.step5Body");
+    content = (
+      <p className="mt-4 text-meta text-[var(--text-secondary)]">
+        {t("onboarding.step5Hint")}
+      </p>
+    );
+  } else {
+    const tierLabel =
+      qualityTier === 1
+        ? t("settings.qualityBasic")
+        : qualityTier === 2
+          ? t("settings.qualityStandard")
+          : t("settings.qualityEnhanced");
+    title = t("onboarding.qualityTitle", { tier: tierLabel });
+    description =
+      qualityTier === 1
+        ? t("onboarding.qualityBasic")
+        : qualityTier === 2
+          ? t("onboarding.qualityStandard")
+          : t("onboarding.qualityEnhanced");
+    content = null;
   }
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={t("onboarding.welcomeTitle")}
-      className="fixed inset-x-0 bottom-0 top-8 z-[70] flex items-center justify-center bg-[var(--bg)] p-6"
+    <OnboardingLayout
+      step={step}
+      stepCount={STEP_COUNT}
+      title={title}
+      description={description}
+      logo={logoDark}
+      continueLabel={
+        step === STEP_COUNT
+          ? t("onboarding.finish")
+          : t("onboarding.continue")
+      }
+      continueDisabled={step === 1 && !trimmedName}
+      onBack={() => setStep(step - 1)}
+      onContinue={handleContinue}
     >
-      <div className="flex w-full max-w-[560px] flex-col">
-        <p className="text-meta text-[var(--text-tertiary)]">
-          {t("onboarding.step", { current: step, total: STEP_COUNT })}
-        </p>
-        <div className="mt-6 min-h-[268px]">{content}</div>
-        <div className="mt-8 flex items-center justify-between">
-          <Button variant="ghost" onClick={() => setStep(step - 1)} disabled={step === 1}>
-            {t("onboarding.back")}
-          </Button>
-          <Button
-            variant="accent"
-            onClick={handleContinue}
-            disabled={step === 1 && !trimmedName}
-          >
-            {step === STEP_COUNT
-              ? t("onboarding.finish")
-              : t("onboarding.continue")}
-          </Button>
-        </div>
-      </div>
-    </div>
+      {content}
+    </OnboardingLayout>
   );
 }

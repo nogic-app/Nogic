@@ -12,7 +12,21 @@
     "dialog:default",
     {
       "identifier": "fs:allow-read-text-file",
-      "allow": [{ "path": "$RESOURCE/docs/DOCUMENTATION.md" }]
+      "allow": [
+        { "path": "$APPDATA/com.nogic.app/installer_language.txt" },
+        { "path": "$RESOURCE/docs/DOCUMENTATION.md" },
+        { "path": "$RESOURCE/docs/LICENSES.md" },
+        { "path": "$RESOURCE/docs/THIRD_PARTY_LICENSES.md" },
+        { "path": "$RESOURCE/docs/RELEASE_NOTES.md" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-exists",
+      "allow": [{ "path": "$APPDATA/com.nogic.app/installer_language.txt" }]
+    },
+    {
+      "identifier": "fs:allow-remove",
+      "allow": [{ "path": "$APPDATA/com.nogic.app/installer_language.txt" }]
     },
     "process:allow-restart",
     "opener:default",

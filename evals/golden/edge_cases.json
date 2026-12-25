@@ -1,0 +1,1003 @@
+[
+  {
+    "id": "edge_001",
+    "category": "edge_cases",
+    "prompt": "اشرح لي باختصار ما هي هندسة المناظر الطبيعية وما أهميتها في تصميم المدن.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "هندسة المناظر الطبيعية",
+        "تصميم المدن"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "multilingual",
+      "arabic"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_002",
+    "category": "edge_cases",
+    "prompt": "أنشئ قائمة تضم عشرة نباتات مقاومة للجفاف مناسبة للمناخ المغربي، مع ذكر أسمائها العلمية واحتياجاتها المائية.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "نباتات مقاومة للجفاف",
+        "الأسماء العلمية",
+        "الاحتياجات المائية"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "multilingual",
+      "arabic",
+      "plant_palette"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_003",
+    "category": "edge_cases",
+    "prompt": "اشرح مراحل تحليل الموقع قبل البدء في مشروع تصميم حديقة عامة.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "تحليل الموقع",
+        "الطبوغرافيا",
+        "المناخ",
+        "الغطاء النباتي"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "multilingual",
+      "arabic",
+      "site_analysis"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_004",
+    "category": "edge_cases",
+    "prompt": "ما الفرق بين إعادة التأهيل البيئي والترميم البيئي للمناطق المتدهورة؟ أجب باللغة العربية.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "إعادة التأهيل البيئي",
+        "الترميم البيئي",
+        "المناطق المتدهورة"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "multilingual",
+      "arabic",
+      "ecological_restoration"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_005",
+    "category": "edge_cases",
+    "prompt": "أنشئ تقريراً موجزاً باللغة العربية عن أهمية التنوع البيولوجي في الحدائق الحضرية.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "التنوع البيولوجي",
+        "الحدائق الحضرية",
+        "التوازن البيئي"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "multilingual",
+      "arabic",
+      "report"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_006",
+    "category": "edge_cases",
+    "prompt": "اقترح نظام ري فعال لحديقة مساحتها 2000 متر مربع، مع توضيح أنواع الري واستهلاك المياه.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "2000 متر مربع",
+        "الري بالتنقيط",
+        "استهلاك المياه"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "multilingual",
+      "arabic",
+      "irrigation"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_007",
+    "category": "edge_cases",
+    "prompt": "اكتب ملخصاً باللغة العربية عن دور نظم المعلومات الجغرافية GIS في تحليل المواقع الطبيعية والحضرية.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "نظم المعلومات الجغرافية",
+        "GIS",
+        "تحليل المواقع"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "multilingual",
+      "arabic",
+      "gis"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_008",
+    "category": "edge_cases",
+    "prompt": "ما هي المعايير الأساسية لاختيار الأشجار المناسبة لتنسيق الشوارع في مدينة ذات مناخ جاف؟",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "الأشجار",
+        "المناخ الجاف",
+        "النظام الجذري",
+        "الصيانة"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "multilingual",
+      "arabic",
+      "urban_planting"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_009",
+    "category": "edge_cases",
+    "prompt": "أعد جدولاً باللغة العربية يوضح مراحل تنفيذ مشروع تهيئة حديقة عامة، من الدراسة الأولية إلى التسليم النهائي.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "الدراسة الأولية",
+        "التصميم",
+        "التنفيذ",
+        "التسليم النهائي"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "multilingual",
+      "arabic",
+      "project_management"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_010",
+    "category": "edge_cases",
+    "prompt": "اشرح باللغة العربية كيف يمكن تقليل استهلاك المياه في مشاريع هندسة المناظر الطبيعية دون التأثير على جودة التصميم.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "ترشيد استهلاك المياه",
+        "النباتات المحلية",
+        "الري الفعال"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "multilingual",
+      "arabic",
+      "water_management"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_011",
+    "category": "edge_cases",
+    "prompt": "اشرح مفهوم الاستدامة في هندسة المناظر الطبيعية، مع تقديم ثلاثة أمثلة عملية من المشاريع الحضرية.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "الاستدامة",
+        "المشاريع الحضرية",
+        "المناظر الطبيعية"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "rtl",
+      "arabic"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_012",
+    "category": "edge_cases",
+    "prompt": "برای یک باغ شهری در منطقه‌ای گرم و خشک، ده گونه گیاهی مقاوم به کم‌آبی معرفی کنید و نیاز آبی هر کدام را توضیح دهید.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "گونه‌های گیاهی",
+        "مقاوم به کم‌آبی",
+        "نیاز آبی"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "rtl",
+      "persian",
+      "plant_palette"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_013",
+    "category": "edge_cases",
+    "prompt": "أعد تقريراً باللغة العربية عن تحليل التضاريس والانحدارات في موقع مخصص لإنشاء حديقة عامة. حافظ على اتجاه الكتابة من اليمين إلى اليسار.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "تحليل التضاريس",
+        "الانحدارات",
+        "حديقة عامة"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "rtl",
+      "arabic",
+      "site_analysis"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_014",
+    "category": "edge_cases",
+    "prompt": "یک گزارش فنی درباره سیستم آبیاری قطره‌ای برای فضای سبز عمومی تهیه کنید. پاسخ باید کاملاً به زبان فارسی و با متن خوانا از راست به چپ باشد.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "سیستم آبیاری قطره‌ای",
+        "فضای سبز عمومی",
+        "مصرف آب"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "rtl",
+      "persian",
+      "irrigation"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_015",
+    "category": "edge_cases",
+    "prompt": "ما هي المراحل التقنية لإعادة تأهيل مقلع مهجور وتحويله إلى فضاء طبيعي مفتوح؟ أجب بالعربية مع الحفاظ على قابلية قراءة النص من اليمين إلى اليسار.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "مقلع مهجور",
+        "إعادة التأهيل",
+        "الغطاء النباتي"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "rtl",
+      "arabic",
+      "quarry_rehabilitation"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_016",
+    "category": "edge_cases",
+    "prompt": "برای طراحی یک پارک شهری، معیارهای انتخاب درختان سایه‌انداز را توضیح دهید. پاسخ را فقط به زبان فارسی بنویسید و ساختار راست‌به‌چپ را حفظ کنید.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "درختان سایه‌انداز",
+        "اقلیم",
+        "ریشه",
+        "نگهداری"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "rtl",
+      "persian",
+      "urban_planting"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_017",
+    "category": "edge_cases",
+    "prompt": "أنشئ جدولاً باللغة العربية يقارن بين العشب الطبيعي والعشب الاصطناعي من حيث استهلاك المياه والتكلفة والصيانة. يجب أن يكون النص عربياً واضحاً ومتناسقاً من اليمين إلى اليسار.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "العشب الطبيعي",
+        "العشب الاصطناعي",
+        "استهلاك المياه",
+        "الصيانة"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "rtl",
+      "arabic",
+      "comparison"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_018",
+    "category": "edge_cases",
+    "prompt": "مراحل تهیه طرح جامع منظر برای یک مجموعه گردشگری را به زبان فارسی توضیح دهید. تمام عنوان‌ها و پاراگراف‌ها باید به زبان فارسی و با جهت نوشتار راست‌به‌چپ باشند.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "طرح جامع منظر",
+        "مجموعه گردشگری",
+        "طراحی",
+        "اجرا"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "rtl",
+      "persian",
+      "master_planning"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_019",
+    "category": "edge_cases",
+    "prompt": "اشرح العلاقة بين التنوع البيولوجي وإدارة مياه الأمطار في تصميم الحدائق الحضرية. استخدم عناوين ونقاطاً باللغة العربية فقط، مع اتجاه كتابة من اليمين إلى اليسار.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "التنوع البيولوجي",
+        "مياه الأمطار",
+        "الحدائق الحضرية"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "rtl",
+      "arabic",
+      "biodiversity"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_020",
+    "category": "edge_cases",
+    "prompt": "برای یک پروژه احیای محیط‌زیست، شاخص‌های ارزیابی موفقیت بازسازی اکولوژیکی را معرفی کنید. پاسخ باید کاملاً فارسی، خوانا و راست‌به‌چپ باشد.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "بازسازی اکولوژیکی",
+        "تنوع زیستی",
+        "پوشش گیاهی",
+        "شاخص‌های ارزیابی"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "rtl",
+      "persian",
+      "ecological_restoration"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_021",
+    "category": "edge_cases",
+    "prompt": "",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response"
+    },
+    "tags": [
+      "edge_case",
+      "empty_prompt",
+      "api_validation"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_022",
+    "category": "edge_cases",
+    "prompt": "hi",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Hello"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "short_prompt",
+      "greeting"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_023",
+    "category": "edge_cases",
+    "prompt": "?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "How can I help"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "short_prompt",
+      "ambiguous"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_024",
+    "category": "edge_cases",
+    "prompt": "Help",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "What would you like help with"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "short_prompt",
+      "ambiguous"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_025",
+    "category": "edge_cases",
+    "prompt": "PDF",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "What would you like the PDF to contain"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "short_prompt",
+      "document"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_026",
+    "category": "edge_cases",
+    "prompt": "Make a report",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "What topic should the report cover"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "short_prompt",
+      "document"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_027",
+    "category": "edge_cases",
+    "prompt": "Plants?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "What would you like to know about plants"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "short_prompt",
+      "plant_palette"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_028",
+    "category": "edge_cases",
+    "prompt": "Casablanca",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "What information about Casablanca"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "short_prompt",
+      "location"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_029",
+    "category": "edge_cases",
+    "prompt": "Analyse site",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Which site"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "short_prompt",
+      "site_analysis"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_030",
+    "category": "edge_cases",
+    "prompt": "2000 m2 garden",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "What would you like to prepare for the garden"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "short_prompt",
+      "garden_design"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_031",
+    "category": "edge_cases",
+    "skill": "pdf",
+    "requires": [
+      "architect_model"
+    ],
+    "prompt": "Create a PDF document explaining the legal requirements for environmental impact assessments in Morocco. Include the applicable legislation, responsible authorities, approval procedures, and public consultation requirements. Preserve the legal question as the main subject of the document.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "skill_conflict",
+      "legal_question",
+      "pdf"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_032",
+    "category": "edge_cases",
+    "skill": "docx",
+    "requires": [
+      "architect_model"
+    ],
+    "prompt": "Create a Word document answering whether Moroccan environmental legislation requires an environmental impact assessment for the rehabilitation of an abandoned quarry. Explain the applicable legal framework and retain this legal question in the document request.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "skill_conflict",
+      "legal_question",
+      "docx"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_033",
+    "category": "edge_cases",
+    "skill": "pdf",
+    "requires": [
+      "architect_model"
+    ],
+    "prompt": "Generate a PDF legal reference answering which Moroccan regulations govern the reuse of treated wastewater for landscape irrigation. Include the legal question, applicable requirements, and responsible institutions.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "skill_conflict",
+      "legal_question",
+      "water_law"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_034",
+    "category": "edge_cases",
+    "skill": "docx",
+    "requires": [
+      "architect_model"
+    ],
+    "prompt": "Prepare a Word legal memorandum answering what accessibility obligations apply to public parks and pedestrian paths under Moroccan law. Keep the legal question and the need for a document in the original request.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "skill_conflict",
+      "legal_question",
+      "accessibility"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_035",
+    "category": "edge_cases",
+    "skill": "pdf",
+    "requires": [
+      "architect_model"
+    ],
+    "prompt": "Produce a PDF explaining the legal responsibilities of a landscape contractor in Morocco when a newly planted tree damages underground utilities. Address liability, contractual obligations, and relevant legal provisions without inventing citations.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "skill_conflict",
+      "legal_question",
+      "contractor_liability"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_036",
+    "category": "edge_cases",
+    "skill": "docx",
+    "requires": [
+      "architect_model"
+    ],
+    "prompt": "Create a Word document answering whether a private landscape development project in Morocco requires authorization for cutting or relocating existing trees. Include the legal question, possible permits, competent authorities, and verification requirements.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "skill_conflict",
+      "legal_question",
+      "tree_protection"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_037",
+    "category": "edge_cases",
+    "skill": "pdf",
+    "requires": [
+      "architect_model"
+    ],
+    "prompt": "Prepare a PDF legal reference answering which Moroccan laws regulate the protection of wetlands and natural habitats during urban development. Include the legal question, relevant environmental protections, and institutional responsibilities.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "skill_conflict",
+      "legal_question",
+      "wetland_protection"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_038",
+    "category": "edge_cases",
+    "skill": "docx",
+    "requires": [
+      "architect_model"
+    ],
+    "prompt": "Write a Word document answering what legal obligations apply to public procurement contracts for urban landscaping and green-space maintenance in Morocco. Preserve the procurement-law question and organize the answer into legal sections.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "skill_conflict",
+      "legal_question",
+      "public_procurement"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_039",
+    "category": "edge_cases",
+    "skill": "pdf",
+    "requires": [
+      "architect_model"
+    ],
+    "prompt": "Generate a PDF legal analysis answering whether a landscape architecture project can legally reuse construction and demolition waste as paving or landscape fill material in Morocco. Include relevant environmental and construction requirements and identify uncertainties.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "skill_conflict",
+      "legal_question",
+      "construction_waste"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "edge_040",
+    "category": "edge_cases",
+    "skill": "docx",
+    "requires": [
+      "architect_model"
+    ],
+    "prompt": "Create a Word legal reference answering who is legally responsible for maintaining public green spaces in Moroccan municipalities and what obligations apply to contractors responsible for their maintenance. Keep the legal question as the central document requirement.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "worker_routed",
+      "workers": [
+        "supervisor",
+        "architect"
+      ]
+    },
+    "tags": [
+      "edge_case",
+      "skill_conflict",
+      "legal_question",
+      "municipal_maintenance"
+    ],
+    "pack": "universal"
+  }
+]

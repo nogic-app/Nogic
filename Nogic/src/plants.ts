@@ -1,4 +1,4 @@
-import type { Plant } from "@/components/PlantCard.tsx";
+import type { Plant, PlantVerification } from "@/components/PlantCard.tsx";
 
 /** Mirrors the provenance schema in backend/data/plants.json. */
 export interface PlantData {
@@ -13,6 +13,8 @@ export interface PlantData {
   source_url: string;
   source_quote: string;
   verified: boolean;
+  source_type?: "gbif";
+  verification_source?: "gbif";
   common_name_ar?: string | null;
   native_to_morocco?: boolean;
 }
@@ -36,12 +38,18 @@ function isNonEmptyText(value: unknown): value is string {
  */
 export function isPlantData(value: unknown): value is PlantData {
   if (!isRecord(value)) return false;
+  const isGbif =
+    value.source_type === "gbif" || value.verification_source === "gbif";
   return (
     isNonEmptyText(value.id) &&
     isNonEmptyText(value.latin_name) &&
     isNonEmptyText(value.source_url) &&
-    isNonEmptyText(value.source_quote) &&
+    (isNonEmptyText(value.source_quote) ||
+      (isGbif && typeof value.source_quote === "string")) &&
     typeof value.verified === "boolean" &&
+    (value.source_type === undefined || value.source_type === "gbif") &&
+    (value.verification_source === undefined ||
+      value.verification_source === "gbif") &&
     isOptionalText(value.common_name) &&
     isOptionalText(value.water_need) &&
     isOptionalText(value.sun_exposure) &&
@@ -81,6 +89,12 @@ function formatSun(value: string | null | undefined): string {
 }
 
 export function toPlantCard(plant: PlantData): Plant {
+  const verification: PlantVerification =
+    plant.source_type === "gbif" || plant.verification_source === "gbif"
+      ? "gbif"
+      : plant.verified
+        ? "verified"
+        : "unverified";
   return {
     id: plant.id,
     latin: text(plant.latin_name),
@@ -88,10 +102,11 @@ export function toPlantCard(plant: PlantData): Plant {
     water: formatWater(plant.water_need),
     sun: formatSun(plant.sun_exposure),
     nativeRegion: plant.native_to_morocco
-      ? "Native to Morocco"
-      : "Not marked native to Morocco",
+      ? "Native"
+      : "Not marked native",
     sourceUrl: text(plant.source_url),
     quote: text(plant.source_quote),
     verified: plant.verified,
+    verification,
   };
 }

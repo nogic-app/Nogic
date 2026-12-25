@@ -88,14 +88,15 @@ class NumberedCanvas(canvas.Canvas):
         super().save()
 
 
-def draw_footer(current_date: str) -> Any:
+def draw_footer(current_date: str, label: str = "") -> Any:
     def on_page(pdf_canvas: Any, document: Any) -> None:
         pdf_canvas.saveState()
         pdf_canvas.setFont("Amiri", 8)
         pdf_canvas.setFillColor(SECONDARY)
-        pdf_canvas.drawString(
-            document.leftMargin, 10 * mm, f"Exported from Nogic · {current_date}"
-        )
+        line = f"Exported from Nogic · {current_date}"
+        if label:
+            line = f"Nogic · {label} · {current_date}"
+        pdf_canvas.drawString(document.leftMargin, 10 * mm, line)
         pdf_canvas.restoreState()
 
     return on_page
