@@ -1,229 +1,80 @@
-"""Ollama streaming, thinking extraction, and the DeepThink multi-pass loop."""
+"""The DeepThink multi-pass loop and Architect model selection.
 
-import json
+Streaming lives in `chat_streaming.py` and title generation in
+`chat_titles.py`; both public names are re-exported here.
+"""
+
 import sys
-import re
-import time
-from typing import Any, Callable
+from typing import Any
 
-import ollama
-from db import get_connection
-
+from chat_streaming import (
+    ANSWER_OPTIONS,
+    CRASH_NOTICE,
+    _emit_step,
+    _stream_call,
+    stream_answer,
+)
+from chat_titles import generate_title_async
+from db import get_settings
+from ollama_errors import ollama_generation_error_payload
 from deep_think_prompts import (
     CRITIQUE_INSTRUCTION,
     DRAFT_INSTRUCTION,
     PLAN_INSTRUCTION,
     REVISE_INSTRUCTION,
 )
+from worker_events import Emit
+from worker_models import resolve_installed_model
 
-Emit = Callable[[dict[str, Any]], None]
+__all__ = [
+    "ANSWER_OPTIONS",
+    "Emit",
+    "generate_title_async",
+    "resolve_architect_model",
+    "run_deep_think",
+    "stream_answer",
+]
 
-ANSWER_OPTIONS = {"num_predict": 1024, "temperature": 0.1}
-# DeepThink passes must fit both the reasoning stream and the visible text.
-# With think=True, a 512/1024 budget was consumed before the answer started.
 DEEP_THINK_OPTIONS = {"num_predict": 2048, "temperature": 0.2}
 MAX_HELPER_CHARS = 2000
-CRASH_NOTICE = "\n[Model crashed due to memory limits. Try switching to Fast mode.]"
-TITLE_OPTIONS = {"num_predict": 10, "temperature": 0.0, "num_ctx": 512}
-TITLE_TIMEOUT_SECONDS = 10
+
+
+def resolve_architect_model(supervisor_model: str) -> str:
+    """Use the configured Architect only when routing is enabled and installed."""
+    settings = get_settings()
+    if settings.get("enable_worker_routing", "true") != "true":
+        _log_worker_route("worker routing is disabled; using the Supervisor model.")
+        return supervisor_model
+
+    configured_model = settings.get("worker_architect_model", "qwen2.5-coder:7b")
+    if not isinstance(configured_model, str) or not configured_model.strip():
+        _log_worker_route("Architect model is not configured; using the Supervisor model.")
+        return supervisor_model
+    configured_model = configured_model.strip()
+    try:
+        return resolve_installed_model(
+            "Architect",
+            configured_model,
+            [
+                "qwen2.5-coder:7b",
+                "qwen2.5-coder:1.5b",
+                supervisor_model,
+            ],
+        )
+    except RuntimeError:
+        _log_worker_route(
+            f"Architect model is unavailable; using Supervisor model "
+            f"{supervisor_model}."
+        )
+        return supervisor_model
+
+
+def _log_worker_route(message: str) -> None:
+    print(f"Worker routing: {message}", file=sys.stderr, flush=True)
 
 
 def _log(message: str) -> None:
     print(f"DeepThink: {message}", file=sys.stderr, flush=True)
-
-
-def _fallback_title(user_prompt: str) -> str:
-    """Return a deterministic title when Ollama cannot answer."""
-    return (" ".join(user_prompt.split()[:4]).strip().capitalize() or "New Chat")[:50]
-
-
-def _title_from_response(response: Any) -> str | None:
-    raw_title = (
-        response.get("response")
-        if hasattr(response, "get")
-        else getattr(response, "response", None)
-    )
-    if not isinstance(raw_title, str):
-        return None
-    title = raw_title.strip().strip("\"'")
-    title = title.replace("\"", "").replace("'", "")
-    title = re.sub(r"^(?:Title|Chat title)\s*:\s*", "", title, flags=re.IGNORECASE)
-    words = title.split()
-    if len(words) > 6:
-        title = " ".join(words[:4])
-    else:
-        title = " ".join(words)
-    if not title or "error" in title.lower():
-        return None
-    return title[:50]
-
-
-def generate_title_async(
-    chat_id: str,
-    user_prompt: str,
-    model: str,
-    keep_alive: str = "5m",
-) -> None:
-    """Generate an isolated title after Ollama releases the chat context."""
-    time.sleep(0.5)
-    prompt = (
-        "Create a short, 2-4 word title for a chat that starts with this question. "
-        "Output ONLY the title text, no quotes, no punctuation, no explanations. "
-        f"Question: {user_prompt}"
-    )
-    new_title = _fallback_title(user_prompt)
-    try:
-        title_client = ollama.Client(timeout=TITLE_TIMEOUT_SECONDS)
-        response = title_client.generate(
-            model=model,
-            prompt=prompt,
-            options=TITLE_OPTIONS,
-            keep_alive=keep_alive,
-        )
-        new_title = _title_from_response(response) or new_title
-    except Exception as error:
-        _log(f"title generation failed; using prompt fallback: {error}")
-
-    try:
-        with get_connection() as conn:
-            conn.execute(
-                "UPDATE chats SET title = ? WHERE id = ? AND title = 'New Chat'",
-                (new_title, chat_id),
-            )
-        print(json.dumps({
-            "type": "chat_title_updated",
-            "chat_id": chat_id,
-            "new_title": new_title,
-        }), flush=True)
-    except Exception as error:
-        _log(f"title persistence failed: {error}")
-
-
-def _message_field(message: Any, name: str) -> str:
-    """Read a field from an Ollama Message object or a plain dict."""
-    if hasattr(message, "get"):
-        value = message.get(name)
-    else:
-        value = getattr(message, name, None)
-    return value if isinstance(value, str) else ""
-
-
-def _usage_field(chunk: Any, name: str) -> int | None:
-    value = chunk.get(name) if hasattr(chunk, "get") else getattr(chunk, name, None)
-    return value if isinstance(value, int) and value >= 0 else None
-
-
-def _emit_step(emit: Emit, req_id: Any, label: str) -> None:
-    emit({"type": "chat_step", "id": req_id, "step": label})
-
-
-def _emit_thinking(emit: Emit, req_id: Any, content: str) -> None:
-    emit({"type": "chat_thinking_chunk", "id": req_id, "content": content})
-
-
-def _stream_call(
-    model: str,
-    messages: list[dict[str, Any]],
-    think: bool,
-    options: dict[str, Any],
-    emit: Emit,
-    req_id: Any,
-    parts: list[str],
-    thinking_parts: list[str] | None = None,
-    emit_text: bool = True,
-    keep_alive: str = "5m",
-    usage: dict[str, int] | None = None,
-) -> None:
-    """Stream one Ollama call, forwarding reasoning and answer text.
-
-    Text is emitted as `chat_chunk` (unless this is a DeepThink helper pass)
-    and appended to `parts` as it arrives, so a mid-stream failure keeps
-    whatever the user already saw. Reasoning is appended to `thinking_parts`
-    when the caller needs it for persistence.
-    """
-    stream = ollama.chat(
-        model=model,
-        messages=messages,
-        think=think,
-        options=options,
-        keep_alive=keep_alive,
-        stream=True,
-    )
-    for chunk in stream:
-        if usage is not None:
-            prompt_tokens = _usage_field(chunk, "prompt_eval_count")
-            completion_tokens = _usage_field(chunk, "eval_count")
-            if prompt_tokens is not None:
-                usage["prompt_tokens"] = prompt_tokens
-            if completion_tokens is not None:
-                usage["completion_tokens"] = completion_tokens
-        message = chunk["message"]
-        thinking = _message_field(message, "thinking")
-        if thinking:
-            print(f"DEBUG REASONING CHUNK: {chunk}", file=sys.stderr, flush=True)
-            _emit_thinking(emit, req_id, thinking)
-            if thinking_parts is not None:
-                thinking_parts.append(thinking)
-        text = _message_field(message, "content")
-        if text:
-            if emit_text:
-                emit({"type": "chat_chunk", "id": req_id, "content": text})
-            parts.append(text)
-
-
-def stream_answer(
-    model: str,
-    messages: list[dict[str, Any]],
-    think: bool,
-    emit: Emit,
-    req_id: Any,
-    prefix: str = "",
-    thinking_parts: list[str] | None = None,
-    options: dict[str, Any] | None = None,
-    emit_notice: bool = True,
-    keep_alive: str = "5m",
-    usage: dict[str, int] | None = None,
-) -> str:
-    """Stream one answer, forwarding reasoning as chat_thinking_chunk.
-
-    A `think=True` pass can exhaust GPU memory and kill llama-server. When
-    that happens with no text produced yet, retry once with `think=False`.
-    If that fails too, the user gets a clean notice instead of a raw crash
-    log; the caller still emits `chat_done` afterwards. DeepThink disables
-    the notice so it can substitute its draft instead.
-    """
-    parts: list[str] = []
-    if prefix:
-        emit({"type": "chat_chunk", "id": req_id, "content": prefix})
-        parts.append(prefix)
-
-    attempts = [True, False] if think else [False]
-    for index, attempt_think in enumerate(attempts):
-        try:
-            _stream_call(
-                model,
-                messages,
-                attempt_think,
-                options or ANSWER_OPTIONS,
-                emit,
-                req_id,
-                parts,
-                thinking_parts,
-                keep_alive=keep_alive,
-                usage=usage,
-            )
-            return "".join(parts)
-        except Exception as e:
-            _log(f"stream failed (think={attempt_think}): {e}")
-            # Retry without reasoning only if nothing was streamed yet.
-            if index + 1 < len(attempts) and "".join(parts) == prefix:
-                continue
-            break
-
-    if not emit_notice:
-        return "".join(parts)
-    emit({"type": "chat_chunk", "id": req_id, "content": CRASH_NOTICE})
-    return "".join(parts) + CRASH_NOTICE
 
 
 def _complete(
@@ -238,6 +89,7 @@ def _complete(
     options: dict[str, Any] | None = None,
     keep_alive: str = "5m",
     usage: dict[str, int] | None = None,
+    error_sink: list[Exception] | None = None,
 ) -> str:
     """Run one streamed helper pass; failure leaves an empty result.
 
@@ -270,6 +122,8 @@ def _complete(
             return "".join(parts).strip()
         except Exception as error:
             _log(f"helper pass failed (think={attempt_think}): {error}")
+            if error_sink is not None:
+                error_sink.append(error)
     return ""
 
 
@@ -308,6 +162,7 @@ def run_deep_think(
     draft = ""
     critique = ""
     answer = ""
+    generation_errors: list[Exception] = []
     try:
         _emit_step(emit, req_id, "planning")
         plan = _complete(
@@ -320,6 +175,7 @@ def run_deep_think(
             thinking_parts=thinking_parts,
             options=options,
             keep_alive=keep_alive,
+            error_sink=generation_errors,
         )
 
         _emit_step(emit, req_id, "drafting")
@@ -333,6 +189,7 @@ def run_deep_think(
             thinking_parts=thinking_parts,
             options=options,
             keep_alive=keep_alive,
+            error_sink=generation_errors,
         )
 
         _emit_step(emit, req_id, "critiquing")
@@ -349,6 +206,7 @@ def run_deep_think(
             thinking_parts=thinking_parts,
             options=options,
             keep_alive=keep_alive,
+            error_sink=generation_errors,
         )
 
         _emit_step(emit, req_id, "revising")
@@ -381,9 +239,11 @@ def run_deep_think(
             usage=usage,
             # The draft is a better fallback than a crash notice.
             emit_notice=False,
+            error_sink=generation_errors,
         )
     except Exception as error:
         _log(f"pass failed: {error}")
+        generation_errors.append(error)
 
     # A failed or empty Revise pass must not leave an empty bubble. Ignore the
     # deterministic prefix when deciding whether the model produced anything.
@@ -398,6 +258,18 @@ def run_deep_think(
         else:
             if prefix and not answer.startswith(prefix):
                 emit({"type": "chat_chunk", "id": req_id, "content": prefix})
-            emit({"type": "chat_chunk", "id": req_id, "content": CRASH_NOTICE})
-            answer = f"{prefix}{CRASH_NOTICE}"
+            if generation_errors:
+                error_payload = ollama_generation_error_payload(generation_errors[-1])
+                error_message = str(error_payload["message"])
+                emit({"type": "chat_chunk", "id": req_id, "content": error_message})
+                emit({
+                    "type": "error",
+                    "id": req_id,
+                    "error": error_message,
+                    "payload": error_payload,
+                })
+                answer = f"{prefix}{error_message}"
+            else:
+                emit({"type": "chat_chunk", "id": req_id, "content": CRASH_NOTICE})
+                answer = f"{prefix}{CRASH_NOTICE}"
     return answer

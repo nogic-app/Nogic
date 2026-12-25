@@ -30,7 +30,7 @@ const TABS: ReadonlyArray<SettingsTab> = [
   "about",
 ];
 
-interface SettingsModalProps {
+export interface SettingsModalProps {
   open: boolean;
   onClose: () => void;
   /** Tab shown when the modal opens. */
@@ -71,7 +71,7 @@ export function SettingsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--overlay)] backdrop-blur-sm"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -80,16 +80,16 @@ export function SettingsModal({
         role="dialog"
         aria-modal="true"
         aria-label={t("settings.title")}
-        className="flex h-[600px] w-[800px] max-h-[calc(100vh-32px)] max-w-[calc(100vw-32px)] overflow-hidden rounded-xl bg-[var(--bg)] shadow-xl"
+        className="flex h-[83.333vh] w-[72vw] max-w-5xl overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] shadow-quiet"
       >
         <nav
           aria-label="Settings sections"
-          className="flex w-[200px] shrink-0 flex-col border-e border-[var(--border)] px-3 py-6"
+          className="flex w-1/4 shrink-0 flex-col border-e border-[var(--border)] bg-[var(--bg-side)] p-3"
         >
-          <p className="px-3 pb-4 text-title font-medium text-[var(--text-primary)]">
+          <h2 className="mb-4 px-3 text-lg font-semibold text-[var(--text-primary)]">
             {t("settings.title")}
-          </p>
-          <ul className="space-y-0.5">
+          </h2>
+          <ul className="flex flex-col gap-1">
             {TABS.map((tab) => (
               <li key={tab}>
                 <button
@@ -97,10 +97,10 @@ export function SettingsModal({
                   aria-current={activeTab === tab ? "page" : undefined}
                   onClick={() => setActiveTab(tab)}
                   className={cn(
-                    "flex w-full items-center gap-2 rounded-md px-3 py-1.5 text-start text-sec transition-colors duration-[120ms]",
+                    "flex w-full items-center rounded-lg px-3 py-2 text-start text-sm text-[var(--text-secondary)] transition-colors duration-[120ms]",
                     activeTab === tab
-                      ? "bg-[var(--accent-subtle)] text-[var(--text-primary)]"
-                      : "text-[var(--text-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]",
+                      ? "bg-[var(--accent-subtle)] font-medium text-[var(--accent)]"
+                      : "hover:bg-[var(--bg-muted)]/50 hover:text-[var(--text-primary)]",
                   )}
                 >
                   <span>{t(`settings.${tab}`)}</span>
@@ -110,23 +110,23 @@ export function SettingsModal({
           </ul>
         </nav>
 
-        <div className="flex min-w-0 flex-1 flex-col">
-          <div className="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
-            <h2 className="text-title font-medium text-[var(--text-primary)]">
-              {activeLabel}
-            </h2>
-            <button
-              type="button"
-              aria-label={t("settings.close")}
-              title={t("settings.close")}
-              onClick={onClose}
-              className="sidebar-icon-button rounded-md p-1"
-            >
-              <X size={18} aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div
+          id="settings-content"
+          className="relative min-h-0 min-w-0 flex-1 overflow-y-auto bg-[var(--bg)]"
+        >
+          <button
+            type="button"
+            aria-label={t("settings.close")}
+            title={t("settings.close")}
+            onClick={onClose}
+            className="sidebar-icon-button absolute right-6 top-4 rounded-md p-1"
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+          <h2 className="sticky top-0 z-10 mb-0 flex h-[60px] items-center border-b border-[var(--border)] bg-[var(--bg)] px-6 pr-14 text-lg font-semibold text-[var(--text-primary)]">
+            {activeLabel}
+          </h2>
+          <div className="p-6">
             <ErrorBoundary>
               {activeTab === "general" ? <SettingsGeneral /> : null}
               {activeTab === "models" ? <SettingsModels /> : null}

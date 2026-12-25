@@ -11,16 +11,6 @@ from xml.sax.saxutils import escape
 
 import arabic_reshaper
 from bidi.algorithm import get_display
-from markdown_clean import clean_markdown
-from memo_content import chat_message_items, file_items
-from memo_export_assets import app_icon_path, user_initials
-from memo_pdf_components import NumberedCanvas, draw_footer, message_table
-from memo_pdf_sections import append_memo_sections, append_sources
-from memo_templates import (
-    MEMO_TEMPLATES,
-    get_template_type,
-    messages_for_template,
-)
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT, TA_RIGHT
 from reportlab.lib.pagesizes import A4
@@ -33,8 +23,19 @@ from reportlab.platypus import (
     Paragraph,
     SimpleDocTemplate,
     Spacer,
-    Table,
-    TableStyle,
+)
+
+from markdown_clean import clean_markdown
+from memo_content import chat_message_items, file_items
+from memo_export_assets import app_icon_path, user_initials
+from memo_pdf_components import NumberedCanvas, draw_footer, message_table
+from memo_pdf_sections import append_memo_sections, append_sources
+from memo_pdf_theme import append_cover
+from memo_templates import (
+    MEMO_TEMPLATES,
+    get_template_type,
+    messages_for_template,
+    trailing_sections,
 )
 
 INK = colors.HexColor("#1F1F1D")
@@ -109,6 +110,17 @@ def _pdf_styles(template_type: str) -> dict[str, ParagraphStyle]:
     body_leading = 13 if template_type == "default" else body_size * 1.4
     section_leading = 15 if template_type == "default" else section_size * 1.25
     citation_leading = 13 if template_type == "default" else citation_size * 1.35
+    section_color = colors.HexColor("#3F5E45")
+    section_before = 14
+    if template.visual == "legal":
+        section_before = 22
+        section_leading = citation_size * 1.4
+        citation_leading = citation_size * 1.5
+    elif template.visual == "checklist":
+        section_before = 12
+        section_color = colors.HexColor("#1F1F1D")
+    elif template.visual == "site":
+        section_before = 18
     return {
         "wordmark": _pdf_style("NogicWordmark", 16, 20, ACCENT),
         "title": _pdf_style("ChatTitle", title_size, title_leading, INK, space_after=5),
@@ -117,8 +129,8 @@ def _pdf_styles(template_type: str) -> dict[str, ParagraphStyle]:
             "MemoSection",
             section_size,
             section_leading,
-            ACCENT,
-            space_before=14,
+            section_color,
+            space_before=section_before,
             space_after=5,
         ),
         "body": _pdf_style("MessageBody", body_size, body_leading, BODY),
@@ -143,7 +155,7 @@ def _pdf_styles(template_type: str) -> dict[str, ParagraphStyle]:
             "MapCaption",
             parent=getSampleStyleSheet()["Normal"],
             fontName="Helvetica-Oblique",
-            fontSize=10,
+            fontSize=10 if template.visual == "site" else 9,
             leading=12,
             textColor=SECONDARY,
             alignment=TA_LEFT,
@@ -173,44 +185,6 @@ def _paragraph(
         alignment=alignment,
     )
     return Paragraph(fix_arabic(text), actual_style)
-
-
-def _append_header(
-    story: list[Any],
-    title: str,
-    model_name: str,
-    message_count: int,
-    current_date: str,
-    styles: dict[str, ParagraphStyle],
-) -> None:
-    header = Table(
-        [[
-            _paragraph("Nogic", styles["wordmark"]),
-            _paragraph("Chat export", styles["meta"]),
-        ]],
-        colWidths=(83 * mm, 83 * mm),
-    )
-    header.setStyle(
-        TableStyle([
-            ("ALIGN", (1, 0), (1, 0), "RIGHT"),
-            ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("LEFTPADDING", (0, 0), (-1, -1), 0),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-            ("TOPPADDING", (0, 0), (-1, -1), 0),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-        ])
-    )
-    story.extend([
-        header,
-        _paragraph(REPORT_TITLE, styles["title"]),
-        _paragraph(
-            escape(
-                f"Exported {current_date} · {message_count} messages · "
-                f"Model {model_name}"
-            ),
-            styles["meta"],
-        ),
-    ])
 
 
 def _append_conversation(
@@ -281,28 +255,36 @@ def render_pdf(
         author="Nogic",
     )
     story: list[Any] = []
-    _append_header(
+    template = MEMO_TEMPLATES[template_type]
+    append_cover(
         story,
+        template_type,
         title,
-        model_name,
-        len(chat_message_items(render_messages)),
-        current_date,
-        styles,
-    )
-    _append_conversation(story, render_messages, styles, user_name, app_icon_path())
-    _append_files(story, render_messages, styles)
-    append_memo_sections(
-        story,
-        messages,
         styles,
         _paragraph,
-        clean_markdown,
-        fix_arabic,
-        map_image_path,
-        template_type,
+        user_name=user_name,
+        current_date=current_date,
+        message_count=len(chat_message_items(render_messages)),
+        model_name=model_name,
+        heading=REPORT_TITLE,
+    )
+    append_memo_sections(
+        story, messages, styles, _paragraph, clean_markdown, fix_arabic,
+        map_image_path, template_type, headings=template.front_sections,
+    )
+    if template.show_conversation:
+        if template.front_sections:
+            story.append(Spacer(1, 10))
+        _append_conversation(
+            story, render_messages, styles, user_name, app_icon_path()
+        )
+        _append_files(story, render_messages, styles)
+    append_memo_sections(
+        story, messages, styles, _paragraph, clean_markdown, fix_arabic,
+        map_image_path, template_type, headings=trailing_sections(template_type),
     )
     append_sources(story, render_messages, styles, _paragraph)
-    on_page = draw_footer(current_date)
+    on_page = draw_footer(current_date, template.label)
     document.build(
         story,
         onFirstPage=on_page,

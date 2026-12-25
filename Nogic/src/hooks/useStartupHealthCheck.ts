@@ -4,14 +4,20 @@ import { listenSidecar as listen } from "@/sidecarEvents.ts";
 import { isRecord, isTauriCallbackIdError } from "@/sidecarRequest.ts";
 
 const BOOT_PING_ID = "boot_ping";
-const BOOT_PING_TIMEOUT_MS = 10_000;
+// A cold sidecar boot can take 15-25s: heavy Python imports (av,
+// faster-whisper, pdfplumber, scikit-learn), antivirus scanning freshly
+// added modules, and the initial Ollama check when Ollama is offline. Ten
+// seconds declared a healthy-but-slow sidecar dead ("The Nogic engine
+// failed to start"), so give the boot a generous window instead.
+const BOOT_PING_TIMEOUT_MS = 30_000;
 
 export type StartupHealth = "checking" | "ready" | "failed";
 
 /**
  * Ping the sidecar once on startup. The packaged backend can take several
- * seconds to unpack, so the check waits up to 10 seconds for a `pong` before
- * declaring the engine unavailable. Any transport error fails immediately.
+ * seconds to unpack and a cold import can take longer still, so the check
+ * waits up to 30 seconds for a `pong` before declaring the engine
+ * unavailable. Any transport error fails immediately.
  */
 export function useStartupHealthCheck(): StartupHealth {
   const [health, setHealth] = useState<StartupHealth>("checking");

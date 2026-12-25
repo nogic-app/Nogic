@@ -12,7 +12,7 @@ interface FilePillProps {
   onRemove?: () => void;
 }
 
-const MAX_FILE_SIZE = 25 * 1024 * 1024;
+export const MAX_FILE_SIZE = 25 * 1024 * 1024;
 
 function formatSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;

@@ -1,41 +1,51 @@
-import type { ChatModes } from "@/chatModes.ts";
+import { Leaf } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
-function formatStep(step: string): string {
+function formatStep(step: string, thinkingLabel: string): string {
   const label = step.trim().replace(/\.{3}$/, "");
-  if (!label) return "Thinking...";
+  if (!label) return thinkingLabel;
   return `${label[0].toUpperCase()}${label.slice(1)}...`;
 }
 
 export function StreamingTicker({
-  modes,
+  pipelineStatus,
   currentStep = "",
-  isReasoningStreaming = false,
   isExtractive = false,
 }: {
-  modes: ChatModes;
+  pipelineStatus?: { worker: string; action: string };
   currentStep?: string;
-  isReasoningStreaming?: boolean;
   isExtractive?: boolean;
 }) {
-  const initialStep = modes.web
-    ? "Searching web"
-    : modes.deep_think
-      ? "Planning"
-      : "Thinking";
-  const displayStep = isReasoningStreaming
-    ? "Reasoning..."
-    : formatStep(currentStep || initialStep);
+  const { t } = useTranslation();
+  const status = pipelineStatus ??
+    (currentStep.trim()
+      ? { worker: "Supervisor", action: formatStep(currentStep, t("streaming.thinking")) }
+      : undefined);
+
+  if (!status) return null;
 
   return (
-    <p
+    <div
       aria-live="polite"
-      className="whitespace-nowrap font-mono text-meta text-tertiary"
-      aria-label={displayStep}
+      aria-label={t("streaming.workerAction", {
+        worker: status.worker,
+        action: status.action,
+      })}
+      className="flex w-fit items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-muted)] px-3 py-1.5 font-mono text-[11px] text-[var(--text-secondary)]"
     >
-      <span className="inline-block animate-shimmer">{displayStep}</span>
+      <Leaf
+        className="h-3.5 w-3.5 animate-pulse text-[var(--accent)]"
+        aria-hidden="true"
+      />
+      <span className="uppercase tracking-wider text-[var(--text-tertiary)]">
+        [{status.worker}]
+      </span>
+      <span>{status.action}</span>
       {isExtractive && (
-        <span className="ml-2">· Extractive mode (small model)</span>
+        <span className="border-s border-[var(--border)] ps-2 text-[var(--text-tertiary)]">
+          {t("streaming.extractiveMode")}
+        </span>
       )}
-    </p>
+    </div>
   );
 }

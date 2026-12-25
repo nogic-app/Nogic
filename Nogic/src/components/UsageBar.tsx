@@ -22,7 +22,7 @@ export function UsageBar({ label, detail, percent, warning = false }: UsageBarPr
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={percent === null ? undefined : Math.round(percent)}
-        className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]"
+        className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--border)]"
       >
         <div
           className={`h-full rounded-full transition-[width] duration-200 ${

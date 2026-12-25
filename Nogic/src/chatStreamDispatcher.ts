@@ -1,4 +1,3 @@
-import { invoke } from "@tauri-apps/api/core";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import {
   handleChatStreamEvent,
@@ -7,6 +6,10 @@ import {
   mergeStreamMessage,
   updateTrackedStreamMessage,
 } from "@/chatStreamCache.ts";
+import {
+  loadChatHistory,
+  type ChatHistoryStore,
+} from "@/chatHistoryCache.ts";
 import type { ChatMessage } from "@/WorkspaceContent.tsx";
 import type { ErrorPayload } from "@/types/errors.ts";
 import { isTokenUsage, type TokenUsage } from "@/types/tokenUsage.ts";
@@ -17,9 +20,8 @@ interface StreamEventRefs {
   activeStreamsRef: RefObject<
     Record<string, { message: ChatMessage; requestId: string }>
   >;
-  historyRequestId: RefObject<string | null>;
   draftsRef: RefObject<Record<string, unknown>>;
-  chatCache: RefObject<Record<string, ChatMessage[]>>;
+  chatCache: ChatHistoryStore;
   mutationRollback: RefObject<(() => void) | null>;
   pendingRegeneration: RefObject<{
     requestId: string;
@@ -33,6 +35,7 @@ interface StreamEventSetters {
   setIsStreaming: Dispatch<SetStateAction<boolean>>;
   setErrorPayload: Dispatch<SetStateAction<ErrorPayload | null>>;
   setLastTokenUsage: Dispatch<SetStateAction<TokenUsage | null>>;
+  setStatusToast: Dispatch<SetStateAction<string | null>>;
 }
 
 export function dispatchChatStreamEvent(
@@ -61,12 +64,13 @@ export function dispatchChatStreamEvent(
       stream.requestId,
       payload,
     );
-    const cachedMessages = refs.chatCache.current[trackedChatId];
-    if (cachedMessages) {
-      refs.chatCache.current[trackedChatId] = mergeStreamMessage(
-        cachedMessages,
-        stream.requestId,
-        stream.message,
+    const cachedMessages = refs.chatCache.get(trackedChatId);
+    if (cachedMessages !== undefined) {
+      // Keeps the cached branch current through streaming and `chat_done`, so
+      // switching away and back never needs a fresh SQLite read.
+      refs.chatCache.set(
+        trackedChatId,
+        mergeStreamMessage(cachedMessages, stream.requestId, stream.message),
       );
     }
   }
@@ -101,8 +105,19 @@ export function dispatchChatStreamEvent(
   }
 
   if (payload.type === "chat_done") {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event("nogic:chat-done"));
+    }
+    if (isActiveStream && payload.success === false) {
+      setters.setStatusToast(
+        "generatedFile.pptxUnavailableToast",
+      );
+    }
     if (isActiveStream) {
       refs.mutationRollback.current = null;
+      setters.setActiveLeafId(
+        typeof payload.message_id === "string" ? payload.message_id : requestId,
+      );
       if (isTokenUsage(payload.usage)) {
         setters.setLastTokenUsage(payload.usage);
       } else if (payload.usage !== undefined) {
@@ -113,28 +128,27 @@ export function dispatchChatStreamEvent(
       }
     }
     delete refs.draftsRef.current[chatId];
-    if (isActiveStream && !chatId.startsWith("temp_")) {
-      if (typeof payload.message_id === "string") {
-        setters.setActiveLeafId(payload.message_id);
-      }
-      const refreshId = `history:${crypto.randomUUID()}`;
-      refs.historyRequestId.current = refreshId;
-      void invoke("send_to_sidecar", {
-        message: JSON.stringify({
-          action: "get_history",
-          id: refreshId,
-          chat_id: chatId,
-        }),
-      }).catch((error: unknown) => {
-        if (refs.historyRequestId.current === refreshId) {
-          refs.historyRequestId.current = null;
-        }
-        console.error(
+    if (
+      isActiveStream &&
+      !chatId.startsWith("temp_") &&
+      payload.cached !== true
+    ) {
+      // Reload the persisted branch ids after a completed turn. The module
+      // cache dedupes this with any request already in flight.
+      void loadChatHistory(chatId).catch((error: unknown) => {
+        console.warn(
           "Failed to refresh chat history after a response.",
           error,
         );
       });
     }
+  }
+
+  if (
+    payload.type === "error" &&
+    streamEntry?.[1].message.isFailedMessageRetry
+  ) {
+    setters.setStatusToast("generatedFile.retryFailedToast");
   }
 
   if (isActiveStream) {

@@ -1,9 +1,4 @@
-"""Extract memo content from the chat messages passed to the exporter.
-
-Only the supplied ``messages`` list is read. This module never loads the
-whole plant table or another chat, so a memo cannot contain a plant row that
-was not part of the exported conversation.
-"""
+"""Extract memo content from the supplied chat messages only."""
 
 from __future__ import annotations
 
@@ -11,6 +6,7 @@ import re
 from datetime import datetime
 from typing import Any
 
+from memo_derived_sections import checklist_items, recommendation_items
 from source_dedup import deduplicate_sources, preferred_law_name
 
 EMPTY_SECTION = "None recorded in this conversation."
@@ -39,9 +35,7 @@ def memo_title(raw_title: str) -> str:
         return _TRAILING_ELLIPSIS.sub("", title).strip() or "Chat"
 
     command = match.group("command").casefold()
-    subject = _TRAILING_ELLIPSIS.sub(
-        "", (match.group("subject") or "")
-    ).strip()
+    subject = _TRAILING_ELLIPSIS.sub("", match.group("subject") or "").strip()
     if command == "site":
         return f"Site Memo: {subject}" if subject else "Site Memo"
     return subject or "Chat"
@@ -87,9 +81,7 @@ def _citation_label(source: dict[str, Any]) -> str:
     return label
 
 
-def legal_constraint_items(
-    messages: list[dict[str, Any]],
-) -> list[tuple[str, str]]:
+def legal_constraint_items(messages: list[dict[str, Any]]) -> list[tuple[str, str]]:
     """Return law citations paired with their jurisdiction for the PDF table."""
     items = []
     for source in _cited_sources(messages):
@@ -109,11 +101,8 @@ def source_items(messages: list[dict[str, Any]]) -> list[tuple[str, list[str]]]:
             continue
 
         provenance = str(
-            source.get("publication")
-            or source.get("source_name")
-            or source.get("publisher")
-            or source.get("details")
-            or ""
+            source.get("publication") or source.get("source_name")
+            or source.get("publisher") or source.get("details") or ""
         ).strip()
         consolidated = source.get("consolidated_year")
         if provenance and consolidated:
@@ -299,9 +288,11 @@ def file_items(messages: list[dict[str, Any]]) -> list[tuple[str, str, str]]:
 def memo_sections(
     messages: list[dict[str, Any]],
 ) -> list[tuple[str, list[list[str]]]]:
-    """Return the three memo sections in display order."""
+    """Return the memo sections each template may assemble in its own order."""
     return [
+        ("Recommendations", recommendation_items(messages)),
         ("Legal Constraints", _legal_items(messages)),
         ("Plant Palette", _plant_items(messages)),
         ("Site Context", _site_items(messages)),
+        ("Checklist", checklist_items(messages)),
     ]

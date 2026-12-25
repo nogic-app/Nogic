@@ -607,15 +607,28 @@ pub fn run() {
         ))
         .setup(|app| {
             let mut command;
-            if cfg!(not(debug_assertions)) {
-                let backend_path = app
-                    .path()
-                    .resource_dir()?
-                    .join("nogic-backend.exe");
-                command = Command::new(backend_path);
-            } else {
+            let backend_path = app
+                .path()
+                .resource_dir()?
+                .join("nogic-backend.exe");
+            let in_dev = cfg!(debug_assertions);
+            if in_dev {
+                // Dev: spawn Python source so backend edits take effect on next launch
+                // without a PyInstaller rebuild. tauri.conf.json still declares the exe
+                // as a resource so `tauri build` bundles it; it is not spawned here.
                 command = Command::new("python");
                 command.args(["../../backend/main.py"]);
+                tracing::info!(target: "sidecar", "Spawning Python source (dev mode)");
+            } else if backend_path.exists() {
+                // Release: spawn the frozen sidecar bundled by tauri build
+                command = Command::new(backend_path);
+                tracing::info!(target: "sidecar", "Spawning frozen sidecar (release mode)");
+            } else {
+                // Release fallback if the exe is missing — should not happen because
+                // tauri.conf.json declares it as a resource and the build fails without it
+                command = Command::new("python");
+                command.args(["../../backend/main.py"]);
+                tracing::warn!(target: "sidecar", "Frozen sidecar missing in release; falling back to Python source");
             }
 
             let mut child = spawn_hidden(&mut command)

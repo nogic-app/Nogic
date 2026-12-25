@@ -53,6 +53,9 @@ archive/
 # Keep the verified plant table in version control.
 !backend/data/plants.json
 
+# Rebuildable Wikimedia photo cache (attribution is re-fetched on demand)
+backend/data/image_cache/
+
 # Internal Task Files
 TASKS.md
 TASKS_V1.*.md
@@ -61,14 +64,10 @@ TASKS_V2.*.md
 # Internal development files (not for public repo)
 .rules
 STATE.md
-DECISIONS.md
-PROJECT.md
-DESIGN.md
 progress.py
 HANDOVER_v1.0.0.md
 AUDIT_REPORT.md
 HOTFIX_v1.0.1.md
-docs/planning/
 
 # IDE and Editor folders
 .vscode/
@@ -83,4 +82,42 @@ src-tauri/icons/ios/
 # Local backend tests (kept local for development, not published)
 backend/tests/
 
-text
+# Large raw book PDFs (never commit copyrighted material)
+backend/data/books/
+
+# Dynamic learned knowledge (changes constantly, shouldn't bloat commits)
+backend/data/nogic_la_dynamic_qa.json
+backend/data/nogic_la_dynamic_qa.json.lock
+
+# Raw AI outputs (merged into final files)
+backend/data/raw_ai_knowledge/
+backend/data/raw_ai_qa/
+
+# Abandoned extraction state
+backend/data/extraction_state.json
+
+# Build artifacts (regenerated)
+backend/build/
+backend/dist/
+backend/__pycache__/
+backend/.ruff_cache/
+
+# Eval history
+evals/results/
+
+# Runtime caches (regenerated on use)
+backend/data/image_cache/
+backend/data/laws_backup/
+
+# Active database
+backend/nogic.db
+backend/nogic.db-wal
+backend/nogic.db-shm
+
+# Database backups (never commit)
+backend/nogic.db.*
+backend/*.db.before-*
+
+# Raw planning artifacts (never published; ADR-153 section 7 publishes decision docs only)
+docs/planning/**/learned-qa-*.json
+docs/planning/**/eval-history/

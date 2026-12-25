@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { requestSidecar } from "@/sidecarRequest.ts";
-
-function isStringArray(value: unknown): value is string[] {
-  return Array.isArray(value) && value.every((item) => typeof item === "string");
-}
+import { parseInstalledModelNames } from "@/modelSettingsUtils.ts";
 
 export function useInstalledModels(enabled: boolean): string[] {
   const [models, setModels] = useState<string[]>([]);
@@ -11,9 +8,13 @@ export function useInstalledModels(enabled: boolean): string[] {
   useEffect(() => {
     if (!enabled) return;
     let cancelled = false;
-    void requestSidecar("get_installed_models", {}, isStringArray, 12000)
+    void requestSidecar("get_installed_models", {}, undefined, 12000)
       .then((result) => {
-        if (!cancelled) setModels(result);
+        const names = parseInstalledModelNames(result);
+        if (names === null) {
+          throw new Error("The sidecar returned an invalid installed-model list.");
+        }
+        if (!cancelled) setModels(names);
       })
       .catch((error: unknown) => {
         if (cancelled) return;

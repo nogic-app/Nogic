@@ -31,11 +31,13 @@ def _is_relevant_result(query: str, display_name: str) -> bool:
     if len(query_terms) <= 1:
         return True
     result_terms = re.findall(r"[\w]+", display_name.casefold())
-    return any(
-        result_terms[index : index + 2] == query_terms[position : position + 2]
-        for index in range(len(result_terms) - 1)
-        for position in range(len(query_terms) - 1)
-    )
+    result_index = 0
+    for term in query_terms:
+        try:
+            result_index = result_terms.index(term, result_index) + 1
+        except ValueError:
+            return False
+    return True
 
 
 def search_location(query: str) -> dict[str, Any]:
@@ -53,7 +55,10 @@ def search_location(query: str) -> dict[str, Any]:
                 "limit": 1,
                 "polygon_geojson": 1,
             },
-            headers={"User-Agent": USER_AGENT},
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept-Language": "en",
+            },
             timeout=REQUEST_TIMEOUT_SECONDS,
         )
         response.raise_for_status()

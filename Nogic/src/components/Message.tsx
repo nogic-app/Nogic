@@ -1,18 +1,15 @@
 import { useEffect, useState, type ReactNode } from "react";
-import {
-  Check,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Copy,
-  Pencil,
-  RefreshCw,
-  X,
-} from "lucide-react";
-import type { ChatModes } from "@/chatModes.ts";
+import { Check, ChevronDown, Copy, Pencil, RefreshCw, X } from "lucide-react";
 import { Markdown } from "./Markdown.tsx";
 import { UnverifiedWebBadge } from "./UnverifiedWebBadge.tsx";
 import { StreamingTicker } from "./StreamingTicker.tsx";
+import logoIcon from "@/assets/logo-icon.png";
+import {
+  BranchNavigation,
+  type BranchNavigationProps,
+} from "./MessageBranchNavigation.tsx";
+import { useTranslation } from "react-i18next";
+import { message } from "@tauri-apps/plugin-dialog";
 
 interface UserMessageProps {
   content: string;
@@ -23,46 +20,6 @@ interface UserMessageProps {
   branchNavigation?: BranchNavigationProps;
 }
 
-interface BranchNavigationProps {
-  current: number;
-  total: number;
-  onPrevious: () => void;
-  onNext: () => void;
-}
-
-function BranchNavigation({
-  current,
-  total,
-  onPrevious,
-  onNext,
-}: BranchNavigationProps) {
-  return (
-    <div className="mt-1 flex items-center justify-end gap-1 text-meta text-[var(--text-secondary)]">
-      <button
-        type="button"
-        aria-label="Previous message branch"
-        title="Previous branch"
-        disabled={current === 1}
-        onClick={onPrevious}
-        className="rounded p-0.5 hover:bg-[var(--bg-muted)] disabled:opacity-40"
-      >
-        <ChevronLeft size={14} aria-hidden="true" />
-      </button>
-      <span aria-live="polite">{current} / {total}</span>
-      <button
-        type="button"
-        aria-label="Next message branch"
-        title="Next branch"
-        disabled={current === total}
-        onClick={onNext}
-        className="rounded p-0.5 hover:bg-[var(--bg-muted)] disabled:opacity-40"
-      >
-        <ChevronRight size={14} aria-hidden="true" />
-      </button>
-    </div>
-  );
-}
-
 export function UserMessage({
   content,
   children,
@@ -71,6 +28,7 @@ export function UserMessage({
   onSave,
   branchNavigation,
 }: UserMessageProps) {
+  const { t } = useTranslation();
   const [draft, setDraft] = useState(content);
 
   if (isEditing) {
@@ -86,8 +44,8 @@ export function UserMessage({
         <div className="mt-1 flex justify-end gap-1">
           <button
             type="button"
-            aria-label="Cancel edit"
-            title="Cancel"
+            aria-label={t("chat.cancel")}
+            title={t("chat.cancel")}
             onClick={() => {
               setDraft(content);
               onEditingChange(false);
@@ -98,10 +56,10 @@ export function UserMessage({
           </button>
           <button
             type="button"
-            aria-label="Save edit"
-            title="Save"
+            aria-label={t("chat.save")}
+            title={t("chat.save")}
             disabled={!onSave}
-            onClick={() => {
+            onClick={async () => {
               if (!onSave) return;
               const trimmedDraft = draft.trim();
               if (!trimmedDraft) {
@@ -110,7 +68,15 @@ export function UserMessage({
                 return;
               }
               onEditingChange(false);
-              void onSave(trimmedDraft).catch(() => undefined);
+              try {
+                await onSave(trimmedDraft);
+              } catch (error: unknown) {
+                console.error("Failed to save edit.", error);
+                await message("Failed to save edit.", {
+                  title: "Error",
+                  kind: "error",
+                });
+              }
             }}
             className="rounded-md p-1.5 text-[var(--accent)] hover:bg-[var(--accent-subtle)] disabled:text-[var(--text-tertiary)]"
           >
@@ -125,15 +91,15 @@ export function UserMessage({
   // and nesting those inside a paragraph is invalid HTML.
   return (
     <div className="group relative ml-auto w-fit max-w-[80%]">
-      <div className="user-message rounded-2xl bg-[var(--accent-subtle)] px-4 py-3 text-body font-medium text-[var(--text-primary)]">
+      <div className="user-message rounded-2xl bg-[var(--bg-muted)] px-4 py-2.5 text-sm text-[var(--text-primary)]">
         {children}
       </div>
       {branchNavigation && <BranchNavigation {...branchNavigation} />}
       {onSave && (
         <button
           type="button"
-          aria-label="Edit message"
-          title="Edit message"
+          aria-label={t("chat.editMessage")}
+          title={t("chat.editMessage")}
           onClick={() => {
             setDraft(content);
             onEditingChange(true);
@@ -147,17 +113,8 @@ export function UserMessage({
   );
 }
 
-function StreamingDots() {
-  return (
-    <span className="streaming-dots ml-1 flex items-center gap-1" aria-hidden="true">
-      <span />
-      <span />
-      <span />
-    </span>
-  );
-}
-
 function ThinkingPanel({ text }: { text: string }) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(true);
   return (
     <details
@@ -166,7 +123,7 @@ function ThinkingPanel({ text }: { text: string }) {
       className="group text-[var(--text-secondary)]"
     >
       <summary className="flex list-none cursor-pointer select-none items-center gap-1 text-xs opacity-60 transition-opacity duration-200 hover:opacity-100">
-        Reasoning
+        {t("message.reasoning")}
         <ChevronDown
           size={12}
           aria-hidden="true"
@@ -183,13 +140,11 @@ function ThinkingPanel({ text }: { text: string }) {
 interface AssistantMessageProps {
   children: ReactNode;
   isStreaming?: boolean;
-  elapsedSeconds?: number;
   thinkingText?: string;
-  isReasoningStreaming?: boolean;
   stepText?: string;
   showThinking?: boolean;
-  modes: ChatModes;
   isExtractive?: boolean;
+  pipelineStatus?: { worker: string; action: string };
   rawContent?: string;
   persistedMessageId?: string;
   isCached?: boolean;
@@ -201,13 +156,11 @@ interface AssistantMessageProps {
 export function AssistantMessage({
   children,
   isStreaming = false,
-  elapsedSeconds = 0,
   thinkingText = "",
-  isReasoningStreaming = false,
   stepText = "",
   showThinking = false,
-  modes,
   isExtractive = false,
+  pipelineStatus,
   rawContent = "",
   persistedMessageId,
   isCached = false,
@@ -215,6 +168,7 @@ export function AssistantMessage({
   onRegenerate,
   branchNavigation,
 }: AssistantMessageProps) {
+  const { t } = useTranslation();
   const [isCopied, setIsCopied] = useState(false);
   const hasContent = children !== "" && children !== null && children !== undefined;
   const hasThinking = thinkingText.trim().length > 0;
@@ -240,68 +194,67 @@ export function AssistantMessage({
     !unverifiedWeb && (hasThinking || (isStreaming && showThinking));
 
   return (
-    <div className="group relative pb-4 text-body text-primary">
-      {unverifiedWeb && <UnverifiedWebBadge />}
-      {isStreaming && !unverifiedWeb && (
-        <div className="mb-2">
-          <StreamingTicker
-            modes={modes}
-            currentStep={stepText}
-            isReasoningStreaming={
-              isReasoningStreaming && isStreaming && hasThinking
-            }
-            isExtractive={isExtractive}
-          />
-        </div>
-      )}
-
-      <div className="flex flex-col">
-        {showPanel && <ThinkingPanel key="thinking-panel" text={thinkingText} />}
-        {isStreaming && !unverifiedWeb && !hasContent && (
-          <div
-            className="streaming-indicator !inline-flex !h-auto !flex-wrap !items-center !gap-1 !px-0 text-body"
-            role="status"
-            aria-label={`Thinking for ${elapsedSeconds} seconds`}
-          >
-            <span>Thinking... {elapsedSeconds}s</span>
-            <StreamingDots />
+    <div className="group relative flex items-start gap-3 pb-4 text-[15px] leading-relaxed text-primary">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-muted)] p-1.5">
+        <img src={logoIcon} alt="" className="h-full w-full object-contain" />
+      </div>
+      <div className="min-w-0 flex-1">
+        {unverifiedWeb && <UnverifiedWebBadge />}
+        {isStreaming && !unverifiedWeb && (
+          <div className="mb-2">
+            <StreamingTicker
+              pipelineStatus={pipelineStatus}
+              currentStep={stepText}
+              isExtractive={isExtractive}
+            />
           </div>
         )}
-        {hasContent && <div className="mb-4">{children}</div>}
-      </div>
-      {!isStreaming && rawContent.length > 0 && (
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            aria-label={isCopied ? "Copied" : "Copy message"}
-            title={isCopied ? "Copied" : "Copy message"}
-            onClick={() => void copyMessage()}
-            className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-meta text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]"
-          >
-            {isCopied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
-            {isCopied ? "Copied" : "Copy"}
-          </button>
-          {isCached && (
-            <span className="rounded bg-[var(--bg-muted)] px-1.5 py-0.5 text-[10px] text-[var(--text-tertiary)]">
-              Cached
-            </span>
+
+        <div className="flex flex-col">
+          {showPanel && (
+            <ThinkingPanel key="thinking-panel" text={thinkingText} />
           )}
-          {onRegenerate && persistedMessageId && (
-            <button
-              type="button"
-              aria-label="Regenerate response"
-              title="Regenerate response"
-              onClick={() => onRegenerate(persistedMessageId)}
-              className="rounded-md p-1.5 text-[var(--text-secondary)] opacity-0 transition-opacity group-hover:opacity-100 hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)] focus:opacity-100"
-            >
-              <RefreshCw size={13} aria-hidden="true" />
-            </button>
+          {hasContent && (
+            <div className="mb-4 text-[15px] leading-relaxed">{children}</div>
           )}
         </div>
-      )}
-      {!isStreaming && branchNavigation && (
-        <BranchNavigation {...branchNavigation} />
-      )}
+        {!isStreaming && rawContent.length > 0 && (
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              aria-label={isCopied ? t("message.copied") : t("message.copy")}
+              title={isCopied ? t("message.copied") : t("message.copy")}
+              onClick={() => void copyMessage()}
+              className="rounded-md p-1.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]"
+            >
+              {isCopied ? (
+                <Check size={14} aria-hidden="true" />
+              ) : (
+                <Copy size={14} aria-hidden="true" />
+              )}
+            </button>
+            {isCached && (
+              <span className="ml-2 rounded bg-[var(--bg-muted)] px-2 py-0.5 text-[10px] font-semibold uppercase text-[var(--text-tertiary)]">
+                {t("message.cached")}
+              </span>
+            )}
+            {onRegenerate && persistedMessageId && (
+              <button
+                type="button"
+                aria-label={t("chat.regenerateResponse")}
+                title={t("chat.regenerateResponse")}
+                onClick={() => onRegenerate(persistedMessageId)}
+                className="rounded-md p-1.5 text-[var(--text-secondary)] opacity-0 transition-opacity group-hover:opacity-100 hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)] focus:opacity-100"
+              >
+                <RefreshCw size={13} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        )}
+        {!isStreaming && branchNavigation && (
+          <BranchNavigation {...branchNavigation} />
+        )}
+      </div>
     </div>
   );
 }

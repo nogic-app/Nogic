@@ -1,17 +1,23 @@
+/* V1.3 official brand palette: Forest, Leaf, Sage, Paper, Ink, and Leaf dark. */
 :root {
-  --bg: #fafaf7;
-  --bg-elevated: #ffffff;
-  --bg-muted: #f2f1ec;
-  --text-primary: #1f1f1d;
-  --text-secondary: #6b6b66;
-  --text-tertiary: #9a9a93;
-  --border: #e5e3dd;
-  --border-strong: #c9c7bf;
-  --accent: #4a6b4e;
-  --accent-subtle: #e8ede7;
-  --warning: #b8860b;
-  --danger: #a84743;
-  --focus: #4a6b4e40;
+  --bg: #F6F4EC;
+  --bg-side: #EDEADF;
+  --bg-elevated: #FFFFFF;
+  --bg-muted: #E7E4D8;
+  --text-primary: #1E2327;
+  --text-secondary: #4F5A54;
+  --text-tertiary: #5B665F;
+  --border: #D9D5C3;
+  --border-strong: #B9B49F;
+  --accent: #3F5E45;
+  --fill: #4A6B4E;
+  --accent-subtle: #DDE6D8;
+  --on-accent: #FFFFFF;
+  --warning: #7A5A0E;
+  --warning-bg: #F3E8C8;
+  --danger: #A84743;
+  --overlay: rgba(30,35,39,.40);
+  --focus: #3F5E4540;
 }
 
 @keyframes text-shimmer {
@@ -42,24 +48,25 @@
   }
 }
 
-/*
- * Dark-mode values for the frozen DESIGN.md tokens. Same roles, inverted
- * surfaces; the muted green is lifted so links and active controls stay
- * readable on a dark page. Applied by SettingsContext via <html class="dark">.
- */
+/* Applied by SettingsContext via <html class="dark">. */
 .dark {
   color-scheme: dark;
-  --bg: #161714;
-  --bg-elevated: #1d1f1b;
-  --bg-muted: #232521;
-  --text-primary: #ecebe6;
-  --text-secondary: #a6a59d;
-  --text-tertiary: #76766e;
-  --border: #2f312c;
-  --border-strong: #474a42;
-  --accent: #74a07d;
-  --accent-subtle: #24322a;
-  --warning: #d4a63a;
-  --danger: #d37772;
-  --focus: #74a07d40;
+  --bg: #171B1E;
+  --bg-side: #1E2327;
+  --bg-elevated: #242A2E;
+  --bg-muted: #2B3237;
+  --text-primary: #ECEBE4;
+  --text-secondary: #A9B1AB;
+  --text-tertiary: #8D9791;
+  --border: #323A3F;
+  --border-strong: #4A5459;
+  --accent: #9DBA9F;
+  --fill: #4A6B4E;
+  --accent-subtle: #27342B;
+  --on-accent: #1E2327;
+  --warning: #D9B15A;
+  --warning-bg: #35301F;
+  --danger: #E58E88;
+  --overlay: rgba(8,10,11,.64);
+  --focus: #9DBA9F40;
 }

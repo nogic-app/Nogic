@@ -4,6 +4,7 @@ import { listenSidecar as listen } from "@/sidecarEvents.ts";
 import { isTauriCallbackIdError } from "@/sidecarRequest.ts";
 import { isPlantData, toPlantCard, type PlantData } from "@/plants.ts";
 import { PlantCard } from "./PlantCard.tsx";
+import { useTranslation } from "react-i18next";
 import {
   EMPTY_PLANT_FORM,
   isPlantFormComplete,
@@ -24,7 +25,13 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-export function PlantUploadCard() {
+interface PlantUploadCardProps {
+  onCancel?: () => void;
+  onSaved?: () => void;
+}
+
+export function PlantUploadCard({ onCancel, onSaved }: PlantUploadCardProps) {
+  const { t } = useTranslation();
   const [values, setValues] = useState<PlantFormValues>(EMPTY_PLANT_FORM);
   const [status, setStatus] = useState<UploadStatus>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -57,7 +64,7 @@ export function PlantUploadCard() {
             setError(
               typeof payload.error === "string"
                 ? payload.error
-                : "The plant could not be saved.",
+                : t("plantUpload.saveFailed"),
             );
             return;
           }
@@ -67,7 +74,7 @@ export function PlantUploadCard() {
           if (!isPlantData(plant) || typeof total !== "number") {
             awaitingResponse.current = false;
             setStatus("filled");
-            setError("The sidecar returned an unreadable plant.");
+            setError(t("plantUpload.unreadablePlant"));
             return;
           }
 
@@ -81,6 +88,7 @@ export function PlantUploadCard() {
           setSavedTotal(total);
           setStatus("saved");
           setError(null);
+          onSaved?.();
         });
 
         if (cancelled) {
@@ -102,7 +110,7 @@ export function PlantUploadCard() {
       window.clearTimeout(startTimer);
       unlisten?.();
     };
-  }, [requestId]);
+  }, [onSaved, requestId, t]);
 
   function handleChange(patch: Partial<PlantFormValues>) {
     setValues((current) => ({ ...current, ...patch }));
@@ -110,6 +118,10 @@ export function PlantUploadCard() {
   }
 
   function cancel() {
+    if (onCancel) {
+      onCancel();
+      return;
+    }
     awaitingResponse.current = false;
     setStatus("cancelled");
     setError(null);
@@ -148,15 +160,14 @@ export function PlantUploadCard() {
     return (
       <div className={CARD_CLASSES}>
         <p className="text-[14px] leading-[1.6] text-[var(--text-primary)]">
-          Saved.{" "}
-          <span className="font-medium">{savedPlant.latin_name}</span> is now in
-          the verified table.
+          {t("plantUpload.saved", { name: savedPlant.latin_name })}
         </p>
-        <ul className="mt-3 space-y-1" aria-label="Saved plant">
+        <ul className="mt-3 space-y-1" aria-label={t("plantUpload.savedPlant")}>
           <PlantCard plant={toPlantCard(savedPlant)} defaultOpen />
         </ul>
         <p className="mt-3 text-[12px] text-[var(--text-secondary)]">
-          Table · {savedSourceName} · {savedTotal} plants
+          {t("plantUpload.tableLabel")} · {savedSourceName} ·{" "}
+          {t("plants.speciesCount", { count: savedTotal })}
         </p>
       </div>
     );
@@ -166,7 +177,7 @@ export function PlantUploadCard() {
     return (
       <div className={CARD_CLASSES}>
         <p className="text-[14px] text-[var(--text-secondary)]">
-          Cancelled. Nothing was added to the table.
+          {t("plantUpload.cancelled")}
         </p>
       </div>
     );

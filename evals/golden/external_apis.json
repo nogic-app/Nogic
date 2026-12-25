@@ -1,0 +1,592 @@
+[
+  {
+    "id": "api_weather_01",
+    "requires": [
+      "internet"
+    ],
+    "category": "external_apis",
+    "prompt": "What's the weather in Rabat?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "°C"
+      ],
+      "attribution": [
+        "Open-Meteo",
+        "CC BY 4.0"
+      ]
+    },
+    "tags": [
+      "api",
+      "weather"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_weather_02",
+    "requires": [
+      "internet"
+    ],
+    "category": "external_apis",
+    "prompt": "Give me today's forecast for Rabat.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "°C"
+      ],
+      "attribution": [
+        "Open-Meteo",
+        "CC BY 4.0"
+      ]
+    },
+    "tags": [
+      "api",
+      "weather"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_weather_03",
+    "requires": [
+      "internet"
+    ],
+    "category": "external_apis",
+    "prompt": "What is the current temperature in Rabat?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "°C"
+      ],
+      "attribution": [
+        "Open-Meteo",
+        "CC BY 4.0"
+      ]
+    },
+    "tags": [
+      "api",
+      "weather"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_weather_04",
+    "requires": [
+      "internet"
+    ],
+    "category": "external_apis",
+    "prompt": "Will it rain in Rabat today?",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "°C"
+      ],
+      "attribution": [
+        "Open-Meteo",
+        "CC BY 4.0"
+      ]
+    },
+    "tags": [
+      "api",
+      "weather"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_weather_05",
+    "requires": [
+      "internet"
+    ],
+    "category": "external_apis",
+    "prompt": "Tell me the weather conditions in Rabat now.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "°C"
+      ],
+      "attribution": [
+        "Open-Meteo",
+        "CC BY 4.0"
+      ]
+    },
+    "tags": [
+      "api",
+      "weather"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_weather_06",
+    "requires": [
+      "internet"
+    ],
+    "category": "external_apis",
+    "prompt": "Show today's high and low for Rabat.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "°C"
+      ],
+      "attribution": [
+        "Open-Meteo",
+        "CC BY 4.0"
+      ]
+    },
+    "tags": [
+      "api",
+      "weather"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_weather_07",
+    "requires": [
+      "internet"
+    ],
+    "category": "external_apis",
+    "prompt": "Is Rabat warm today? Include the forecast.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "°C"
+      ],
+      "attribution": [
+        "Open-Meteo",
+        "CC BY 4.0"
+      ]
+    },
+    "tags": [
+      "api",
+      "weather"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_weather_08",
+    "requires": [
+      "internet"
+    ],
+    "category": "external_apis",
+    "prompt": "Give me a current weather update for Rabat.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "°C"
+      ],
+      "attribution": [
+        "Open-Meteo",
+        "CC BY 4.0"
+      ]
+    },
+    "tags": [
+      "api",
+      "weather"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_gbif_01",
+    "requires": [
+      "internet",
+      "plant_table"
+    ],
+    "category": "external_apis",
+    "prompt": "/plant Ginkgo biloba",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "GBIF"
+      ],
+      "attribution": [
+        "GBIF",
+        "CC BY 4.0"
+      ]
+    },
+    "tags": [
+      "api",
+      "gbif",
+      "fallback"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_gbif_02",
+    "requires": [
+      "internet",
+      "plant_table"
+    ],
+    "category": "external_apis",
+    "prompt": "/plant \"Ginkgo biloba\"",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "GBIF"
+      ],
+      "attribution": [
+        "GBIF",
+        "CC BY 4.0"
+      ]
+    },
+    "tags": [
+      "api",
+      "gbif",
+      "fallback"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_gbif_03",
+    "requires": [
+      "internet",
+      "plant_table"
+    ],
+    "category": "external_apis",
+    "prompt": "/plant ginkgo biloba",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "GBIF"
+      ],
+      "attribution": [
+        "GBIF",
+        "CC BY 4.0"
+      ]
+    },
+    "tags": [
+      "api",
+      "gbif",
+      "fallback"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_gbif_04",
+    "requires": [
+      "internet",
+      "plant_table"
+    ],
+    "category": "external_apis",
+    "prompt": "/plant GINKGO BILOBA",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "GBIF"
+      ],
+      "attribution": [
+        "GBIF",
+        "CC BY 4.0"
+      ]
+    },
+    "tags": [
+      "api",
+      "gbif",
+      "fallback"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_gbif_05",
+    "requires": [
+      "internet",
+      "plant_table"
+    ],
+    "category": "external_apis",
+    "prompt": "/plant 'Ginkgo biloba'",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "GBIF"
+      ],
+      "attribution": [
+        "GBIF",
+        "CC BY 4.0"
+      ]
+    },
+    "tags": [
+      "api",
+      "gbif",
+      "fallback"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_gbif_06",
+    "requires": [
+      "internet",
+      "plant_table"
+    ],
+    "category": "external_apis",
+    "prompt": "/plant Ginkgo biloba ",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "GBIF"
+      ],
+      "attribution": [
+        "GBIF",
+        "CC BY 4.0"
+      ]
+    },
+    "tags": [
+      "api",
+      "gbif",
+      "fallback"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_site_01",
+    "requires": [
+      "internet"
+    ],
+    "category": "external_apis",
+    "prompt": "/site Anfa Park",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "lat",
+        "lon"
+      ],
+      "attribution": [
+        "OpenStreetMap"
+      ],
+      "must_have_coordinates": true,
+      "must_have_map": true
+    },
+    "tags": [
+      "api",
+      "site",
+      "osm"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_site_02",
+    "requires": [
+      "internet"
+    ],
+    "category": "external_apis",
+    "prompt": "/site Anfa Park Casablanca",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "lat",
+        "lon"
+      ],
+      "attribution": [
+        "OpenStreetMap"
+      ],
+      "must_have_coordinates": true,
+      "must_have_map": true
+    },
+    "tags": [
+      "api",
+      "site",
+      "osm"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_site_03",
+    "requires": [
+      "internet"
+    ],
+    "category": "external_apis",
+    "prompt": "/site Anfa Park, Casablanca",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "lat",
+        "lon"
+      ],
+      "attribution": [
+        "OpenStreetMap"
+      ],
+      "must_have_coordinates": true,
+      "must_have_map": true
+    },
+    "tags": [
+      "api",
+      "site",
+      "osm"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_site_04",
+    "requires": [
+      "internet"
+    ],
+    "category": "external_apis",
+    "prompt": "/site Anfa Park in Casablanca",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "lat",
+        "lon"
+      ],
+      "attribution": [
+        "OpenStreetMap"
+      ],
+      "must_have_coordinates": true,
+      "must_have_map": true
+    },
+    "tags": [
+      "api",
+      "site",
+      "osm"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_site_05",
+    "requires": [
+      "internet"
+    ],
+    "category": "external_apis",
+    "prompt": "/site Anfa Park Morocco",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "lat",
+        "lon"
+      ],
+      "attribution": [
+        "OpenStreetMap"
+      ],
+      "must_have_coordinates": true,
+      "must_have_map": true
+    },
+    "tags": [
+      "api",
+      "site",
+      "osm"
+    ],
+    "pack": "universal"
+  },
+  {
+    "id": "api_site_06",
+    "requires": [
+      "internet"
+    ],
+    "category": "external_apis",
+    "prompt": "/site Anfa Park, Morocco",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "api_response",
+      "must_contain": [
+        "lat",
+        "lon"
+      ],
+      "attribution": [
+        "OpenStreetMap"
+      ],
+      "must_have_coordinates": true,
+      "must_have_map": true
+    },
+    "tags": [
+      "api",
+      "site",
+      "osm"
+    ],
+    "pack": "universal"
+  }
+]

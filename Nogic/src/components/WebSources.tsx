@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown, Globe } from "lucide-react";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import type { WebSource } from "@/types/webSources.ts";
+import { useTranslation } from "react-i18next";
 
 function hostnameOf(url: string): string {
   try {
@@ -12,6 +13,7 @@ function hostnameOf(url: string): string {
 }
 /** Compact favicon row for Web-mode answers, with an expandable source list. */
 export function WebSources({ sources }: { sources: WebSource[] }) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [failedUrls, setFailedUrls] = useState<string[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -34,7 +36,7 @@ export function WebSources({ sources }: { sources: WebSource[] }) {
   return (
     <div ref={containerRef} className="mt-3 w-full">
       <div className="flex items-center gap-2">
-        <span className="text-meta text-[var(--text-secondary)]">Web sources</span>
+        <span className="text-meta text-[var(--text-secondary)]">{t("webSources.title")}</span>
         <div className="flex items-center gap-1">
           {sources.map((source, index) => {
             const domain = hostnameOf(source.url);
@@ -61,7 +63,7 @@ export function WebSources({ sources }: { sources: WebSource[] }) {
         </div>
         <button
           type="button"
-          aria-label="Show web sources"
+          aria-label={t("sources.showWebSources")}
           aria-controls={panelId}
           aria-expanded={isOpen}
           onClick={() => setIsOpen((open) => !open)}

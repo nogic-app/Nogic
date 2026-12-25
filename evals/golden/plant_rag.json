@@ -1,0 +1,2162 @@
+[
+  {
+    "id": "plant_001",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_002",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_003",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_004",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_005",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_006",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_007",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_008",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_009",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_010",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_011",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_012",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_013",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_014",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_015",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_016",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_017",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_018",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_019",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_020",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_021",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_022",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_023",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_024",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_025",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_026",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_027",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_028",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_029",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_030",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_031",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_032",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_033",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_034",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_035",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_036",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_037",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_038",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_039",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_040",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_041",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_042",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_043",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_044",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_045",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_046",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_047",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_048",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_049",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_050",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_051",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_052",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_053",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_054",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_055",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_056",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_057",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_058",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_059",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_060",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "content_match",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "lookup",
+      "properties"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_061",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_062",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_063",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_064",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_065",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_066",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_067",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_068",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_069",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_070",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_071",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_072",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_073",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_074",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_075",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_076",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_077",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_078",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Pinus halepensis, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Pinus halepensis",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_079",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Olea europaea, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Olea europaea",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  },
+  {
+    "id": "plant_080",
+    "requires": [
+      "plant_table"
+    ],
+    "category": "plant_rag",
+    "prompt": "Tell me about Lavandula stoechas, including its water needs and sun exposure.",
+    "modes": {
+      "think": false,
+      "web": false,
+      "deep_think": false
+    },
+    "expected": {
+      "type": "refusal",
+      "must_contain": [
+        "Lavandula stoechas",
+        "low",
+        "full"
+      ]
+    },
+    "tags": [
+      "plant",
+      "refusal",
+      "not_in_table"
+    ],
+    "pack": "data_dependent"
+  }
+]

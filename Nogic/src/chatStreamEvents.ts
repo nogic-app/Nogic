@@ -1,128 +1,57 @@
 import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 import {
+  isPptxTemplateId,
   isSiteData,
   isLawSourceArray,
   type ChatMessage,
 } from "@/WorkspaceContent.tsx";
 import { isPlantDataArray } from "@/plants.ts";
+import { isWeatherData } from "@/weather.ts";
 import { isWebSourceArray } from "@/types/webSources.ts";
+import { isMemoTemplateType } from "@/memoTemplates.ts";
 import {
-  isMemoTemplateType,
-  type MemoTemplateType,
-} from "@/memoTemplates.ts";
+  completeAssistantMessage,
+  updateAssistantMessage,
+} from "@/chatStreamUpdates.ts";
 import {
   normalizeErrorPayload,
   type ErrorPayload,
 } from "@/types/errors.ts";
+import { applyPptxImageRequiredEvent } from "@/pptxImageEvents.ts";
 
-const EMPTY_ANSWER_NOTICE =
-  "The local model returned an empty answer. Try again or switch modes.";
+export { updateAssistantMessage } from "@/chatStreamUpdates.ts";
+
+/**
+ * Parse a `learning_active` sidecar event (the Subconscious indicator).
+ * Returns null for every other event type so callers can fall through.
+ */
+export function parseLearningActive(
+  payload: Record<string, unknown>,
+): boolean | null {
+  if (payload.type !== "learning_active") return null;
+  if (typeof payload.active !== "boolean") {
+    console.error(
+      "Received an invalid learning_active event from the Python sidecar.",
+      payload,
+    );
+    return null;
+  }
+  return payload.active;
+}
 
 function isGeneratedFileType(
   value: unknown,
 ): value is NonNullable<ChatMessage["file_type"]> {
-  return value === "PDF" || value === "DOCX" || value === "XLSX";
+  return (
+    value === "PDF" ||
+    value === "DOCX" ||
+    value === "XLSX" ||
+    value === "PPTX"
+  );
 }
 
 /**
- * Find the assistant message that belongs to a stream event. Events carry the
- * request ID, so chunks always land on their own message even if another
- * message is appended while the stream is running. Older payloads without an
- * ID fall back to the last assistant message.
- */
-function assistantIndex(
-  current: ChatMessage[],
-  messageId: string | null,
-): number {
-  if (messageId) {
-    const index = current.findIndex(
-      (message) => message.role === "assistant" && message.id === messageId,
-    );
-    if (index >= 0) return index;
-  }
-  const lastIndex = current.length - 1;
-  return lastIndex >= 0 && current[lastIndex].role === "assistant"
-    ? lastIndex
-    : -1;
-}
-
-/** Apply an update to one assistant message, addressed by request ID. */
-export function updateAssistantMessage(
-  current: ChatMessage[],
-  messageId: string | null,
-  update: (message: ChatMessage) => ChatMessage,
-): ChatMessage[] {
-  const index = assistantIndex(current, messageId);
-  if (index < 0) return current;
-  const next = [...current];
-  next[index] = update(next[index]);
-  return next;
-}
-
-/**
- * Finish the streaming message from the authoritative `chat_done` payload.
- *
- * `content` is the full accumulated answer. It replaces the streamed text only
- * when it actually contains text: an empty payload must never wipe out the
- * chunks the user already saw. A new array and a new message object are always
- * returned so React cannot skip the final render.
- */
-export function completeAssistantMessage(
-  current: ChatMessage[],
-  messageId: string | null,
-  sources: ChatMessage["sources"],
-  plantData: NonNullable<ChatMessage["plant_data"]>,
-  webSources: NonNullable<ChatMessage["web_sources"]>,
-  siteData: ChatMessage["site_data"],
-  finalThinking: string,
-  finalContent: string,
-  filePath: string | null,
-  persistedMessageId: string | null,
-  fileSize?: number,
-  fileType?: ChatMessage["file_type"],
-  templateType?: MemoTemplateType,
-  cached = false,
-  unverifiedWeb = false,
-): ChatMessage[] {
-  return updateAssistantMessage(current, messageId, (message) => {
-    const finished: ChatMessage = {
-      ...message,
-      isStreaming: false,
-      isReasoningStreaming: false,
-      cached,
-      sources,
-      plant_data: plantData,
-      web_sources: webSources,
-      site_data: siteData,
-      ...(unverifiedWeb ? { unverified_web: true } : {}),
-      step: undefined,
-    };
-    if (persistedMessageId) {
-      finished.persistedId = persistedMessageId;
-    } else {
-      delete finished.persistedId;
-    }
-    if (filePath) finished.file_path = filePath;
-    if (fileSize !== undefined) finished.file_size = fileSize;
-    if (fileType !== undefined) finished.file_type = fileType;
-    if (templateType !== undefined) finished.template_type = templateType;
-    if (finalContent.trim().length > 0) {
-      finished.content = finalContent;
-    } else if (message.content.trim().length === 0) {
-      // Nothing was streamed and the payload has no text either.
-      finished.content = EMPTY_ANSWER_NOTICE;
-    }
-    const thinking =
-      finalThinking.trim().length > 0 ? finalThinking : message.thinking;
-    if (thinking !== undefined) finished.thinking = thinking;
-    return finished;
-  });
-}
-
-/**
- * Apply one chat-stream event (`chat_thinking_chunk`, `chat_step`,
- * `chat_chunk`, `chat_done`, `error`) to the assistant message whose ID
- * matches the event.
+ * Apply one chat-stream event to the assistant message whose ID matches it.
  */
 export function handleChatStreamEvent(
   payload: Record<string, unknown>,
@@ -142,6 +71,27 @@ export function handleChatStreamEvent(
       })),
     );
     setIsStreaming(true);
+  } else if (payload.type === "worker_step") {
+    if (
+      typeof payload.worker !== "string" ||
+      !payload.worker.trim() ||
+      typeof payload.action !== "string" ||
+      !payload.action.trim()
+    ) {
+      console.error("Received an invalid worker step from the Python sidecar.", payload);
+      return;
+    }
+    const pipelineStatus = {
+      worker: payload.worker,
+      action: payload.action,
+    };
+    setMessages((current) =>
+      updateAssistantMessage(current, messageId, (message) => ({
+        ...message,
+        isStreaming: true,
+        pipelineStatus,
+      })),
+    );
   } else if (payload.type === "chat_thinking_chunk") {
     if (typeof payload.content !== "string") {
       console.error("Received a thinking chunk without string content.", payload);
@@ -153,6 +103,14 @@ export function handleChatStreamEvent(
         ...message,
         isStreaming: true,
         thinking: (message.thinking ?? "") + thinking,
+        ...(thinking.trim().length > 0
+          ? {
+              pipelineStatus: {
+                worker: message.pipelineStatus?.worker ?? "Supervisor",
+                action: "Reasoning...",
+              },
+            }
+          : {}),
         isReasoningStreaming:
           message.content.trim().length === 0 &&
           `${message.thinking ?? ""}${thinking}`.trim().length > 0,
@@ -188,10 +146,18 @@ export function handleChatStreamEvent(
         isReasoningStreaming:
           content.trim().length > 0 ? false : message.isReasoningStreaming,
         ...(content.trim().length > 0
-          ? { step: "drafting" }
+          ? {
+              step: "drafting",
+              pipelineStatus: {
+                worker: message.pipelineStatus?.worker ?? "Supervisor",
+                action: "Drafting...",
+              },
+            }
           : {}),
       })),
     );
+  } else if (payload.type === "pptx_image_required") {
+    applyPptxImageRequiredEvent(payload, messageId, setMessages);
   } else if (payload.type === "chat_done") {
     const sources = payload.sources;
     const plantData = payload.plant_data ?? [];
@@ -203,6 +169,14 @@ export function handleChatStreamEvent(
         : isSiteData(rawSiteData)
           ? rawSiteData
           : null;
+    const rawWeatherData = payload.weather_data;
+    const weatherData =
+      rawWeatherData === null || rawWeatherData === undefined
+        ? undefined
+        : isWeatherData(rawWeatherData)
+          ? rawWeatherData
+          : null;
+    const weatherLocation = payload.weather_location;
     const finalThinking = payload.thinking;
     const finalContent =
       typeof payload.content === "string" ? payload.content : "";
@@ -216,13 +190,23 @@ export function handleChatStreamEvent(
     const fileType = payload.file_type;
     const templateType = payload.template_type;
     const unverifiedWeb = payload.unverified_web === true;
+    const success = payload.success;
     if (
       !isLawSourceArray(sources) ||
       !isPlantDataArray(plantData) ||
       !isWebSourceArray(webSources) ||
       siteData === null ||
+      weatherData === null ||
+      (weatherLocation !== undefined &&
+        weatherLocation !== null &&
+        typeof weatherLocation !== "string") ||
+      (weatherData !== undefined &&
+        (typeof weatherLocation !== "string" ||
+          weatherLocation.trim().length === 0)) ||
       (payload.unverified_web !== undefined &&
         typeof payload.unverified_web !== "boolean") ||
+      (payload.cached !== undefined && typeof payload.cached !== "boolean") ||
+      (success !== undefined && typeof success !== "boolean") ||
       (finalThinking !== undefined && typeof finalThinking !== "string") ||
       (fileSize !== undefined &&
         fileSize !== null &&
@@ -234,7 +218,8 @@ export function handleChatStreamEvent(
         !isGeneratedFileType(fileType)) ||
       (templateType !== undefined &&
         templateType !== null &&
-        !isMemoTemplateType(templateType))
+        !isMemoTemplateType(templateType) &&
+        !isPptxTemplateId(templateType))
     ) {
       console.error(
         "Received invalid sources, plant data, or site data from the Python sidecar.",
@@ -277,6 +262,8 @@ export function handleChatStreamEvent(
         isMemoTemplateType(templateType) ? templateType : undefined,
         payload.cached === true,
         unverifiedWeb,
+        weatherData ?? undefined,
+        typeof weatherLocation === "string" ? weatherLocation : undefined,
       ),
     );
     activeRequestId.current = null;

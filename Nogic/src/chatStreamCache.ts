@@ -5,6 +5,7 @@ import type {
   SetStateAction,
 } from "react";
 import { handleChatStreamEvent } from "@/chatStreamEvents.ts";
+import type { ChatHistoryStore } from "@/chatHistoryCache.ts";
 import type { ChatMessage } from "@/WorkspaceContent.tsx";
 import type { ErrorPayload } from "@/types/errors.ts";
 
@@ -14,17 +15,17 @@ export function remapChatStream(
   activeStreamsRef: RefObject<
     Record<string, { message: ChatMessage; requestId: string }>
   >,
-  chatCache: RefObject<Record<string, ChatMessage[]>>,
+  chatCache: ChatHistoryStore,
 ): void {
   const stream = activeStreamsRef.current[oldChatId];
   if (stream) {
     activeStreamsRef.current[newChatId] = stream;
     delete activeStreamsRef.current[oldChatId];
   }
-  const cachedMessages = chatCache.current[oldChatId];
-  if (cachedMessages) {
-    chatCache.current[newChatId] = cachedMessages;
-    delete chatCache.current[oldChatId];
+  const cachedMessages = chatCache.get(oldChatId);
+  if (cachedMessages !== undefined) {
+    chatCache.set(newChatId, cachedMessages);
+    chatCache.delete(oldChatId);
   }
 }
 

@@ -1,116 +1,206 @@
-# <p align="center"><img src="docs/assets/nogic-wordmark.png" alt="Nogic" width="300"></p>
+<div align="center">
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-4A6B4E?style=flat-square" alt="License: GPL-3.0"></a>
-  <img src="https://img.shields.io/badge/Platform-Windows-4A6B4E?style=flat-square" alt="Platform: Windows">
-  <img src="https://img.shields.io/badge/Built%20with-Tauri%20%2B%20React%20%2B%20Python-4A6B4E?style=flat-square" alt="Built with Tauri, React, and Python">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/nogic-logo-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/nogic-logo-light.png">
+  <img alt="Nogic" src="docs/assets/nogic-logo-light.png" width="240">
+</picture>
 
-## The Pitch
+**Cite or refuse.** A local-first AI colleague for landscape architecture.
 
-Nogic is a local-first AI colleague for landscape architecture. It runs entirely on your machine, using local LLMs via Ollama, and answers questions about landscape law and plants by citing its sources—never from memory.
+![license GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)
+![release](https://img.shields.io/github/v/release/nogic-app/Nogic?label=release)
+![platform Windows](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-blue)
+![requires Ollama](https://img.shields.io/badge/requires-Ollama%20(local)-orange)
+![telemetry none](https://img.shields.io/badge/telemetry-none-brightgreen)
+![languages](https://img.shields.io/badge/languages-18%20(RTL%20%2B%20LTR)-blue)
+
+</div>
+
+![Nogic workspace: the welcome screen with three prompt cards — ask about local law, native plants, or your site](docs/assets/hero.png)
+
+Nogic is a desktop app that runs entirely on your machine: a Tauri shell, a Python sidecar over stdio JSON-RPC, SQLite for storage, and Ollama for the models. It answers questions about landscape law and plants from **sources you give it** — an indexed article with a clickable PDF page, a plant row with a source URL and a verbatim quote per field — and refuses calmly when the data is not there. No accounts, no cloud, no telemetry.
+
+> **Official downloads only.** Releases live on the [Releases page](https://github.com/nogic-app/Nogic/releases/latest). The installer is not code-signed yet, so Windows SmartScreen warns the first time you run it: **More info → Run anyway**. Auto-update manifests are signed; the app checks `releases/latest/download/latest.json`. Not us: `nogic.dev` and the "Nogic" VS Code extension are unrelated projects — this repository is the desktop app.
+
+## Install
+
+[![Download Nogic for Windows](https://img.shields.io/badge/⬇%20Download%20Nogic%20for%20Windows-V1.3.0-2ea44f?style=for-the-badge)](https://github.com/nogic-app/Nogic/releases/latest)
+
+~235 MB · GPL-3.0 · Windows 10/11 x64
+
+| | |
+|---|---|
+| OS | Windows 10 / 11 (x64). macOS and Linux are not published in V1.3.0. |
+| Models | [Ollama](https://ollama.com) running on `127.0.0.1:11434`. There is no cloud fallback. |
+| Installer | `Nogic_1.3.0_x64-setup.exe` — unsigned, see the SmartScreen note above |
+| First launch | 7-step onboarding: name → local models → choose a model → laws → **region** → smart features → quality mode |
+| Updates | Settings → About checks GitHub; signed updates install in one click from V1.3.0 onward |
+
+On first launch Nogic detects a candidate region from your OS locale and IANA timezone (no network call, no IP geolocation) and asks you to confirm it. The confirmed region sets plant, law, and weather defaults and can be changed any time in **Settings → General**.
+
+### Verify your download
+
+Every release ships `SHA256SUMS` next to the installer. In PowerShell:
+
+```powershell
+(Get-FileHash .\Nogic_1.3.0_x64-setup.exe -Algorithm SHA256).Hash.ToLower()
+Select-String -Path .\SHA256SUMS -Pattern Nogic_1.3.0_x64-setup.exe -SimpleMatch
+```
+
+The hash from the first command must equal the one on the line the second prints.
+
+## The contract
+
+| You ask about | You get | If the data is missing |
+|---|---|---|
+| Law | the quoted article + a clickable PDF page | a calm refusal — `/add-law` to add PDFs |
+| A plant | a row from the verified table with a source URL and verbatim quote per field | a calm refusal — `/add-plant`; GBIF fallback |
+| Weather / site | a live Open-Meteo card / OSMnx walkability analysis with attribution | a calm refusal offline |
+| Anything else | a local model answer grounded in the LA corpus | refusal over invention |
+
+Every citation opens the PDF at the cited page. A citation that looks wrong is one click away from the source. That is the whole idea.
+
+## What's new in V1.3.0
+
+- **Region-neutral defaults** — OS locale + timezone detection, confirmed once; law libraries ship empty in every region by design.
+- **219 verified plants** with per-field provenance (up from 100).
+- **Four document formats** — PPTX, PDF, Word, Excel — with charts, plant-card grids, mood boards, Wikimedia photos with attribution, and procedural art offline.
+- **18 languages**, right-to-left Arabic and Persian, left-to-right Hindi and the rest.
+- **Error hardening** — a missing model, an empty library or Ollama offline all resolve to a calm next step; the crash screen's Reload restores the last database backup.
+- **Signed auto-update** from the GitHub release manifest.
+
+Full notes: [docs/release-notes/V1.3.0.md](docs/release-notes/V1.3.0.md).
+
+## Features
+
+- **Honest law RAG.** FTS5 over the PDFs you upload. Answers quote the article, carry the PDF page, and pass a citation guard. Foreign jurisdictions are refused — never web-searched.
+- **219 verified plants.** Every row carries a source URL and a verbatim quote per field; `verified` means the quote appears on the cited page. Unknown species refuse, then fall back to GBIF.
+- **Seven-worker architecture.** Supervisor, Router, Librarian, Architect, Judge, Scout, Scribe — routed per task, with installed-model fallbacks. The live pipeline trace shows each worker's step while the answer streams.
+- **Documents that hold up.** 20 template variants for PDF, Word and PPTX (Client Summary, Client Pitch, Site Analysis, Plant Palette, Maintenance Plan, Checklist, Legal Reference…), auto-detected from the prompt; charts grounded in retrieved data; plant cards rendered locally.
+- **Invisible intelligence.** Open-Meteo weather cards (CC BY 4.0), GBIF biodiversity (CC BY 4.0), OSMnx site analysis with a walkability score (ODbL) — no commands to remember.
+- **Quality tiers that match the hardware.** Basic / Standard / Enhanced from detected VRAM and RAM; a Model Advisor for worker combos; the header shows tier and active model; Basic switches small models to extractive answers and says so.
+- **Nothing autonomous.** Every write — files, plant table, law ingestion — sits behind an approval card.
+- **No telemetry.** Logs rotate daily and stay local; diagnostics leave the device only when you click *Report a problem*.
+- **Calm errors.** Structured errors with a recovery action; a missing active model shows a banner with an *Open Settings* button instead of an error page.
+- **Semantic cache and prompt auto-save** are on by default; both toggle in Settings → Advanced.
+
+## How it works
+
+```mermaid
+flowchart LR
+  UI["React UI (Tauri WebView)"] <-->|stdio JSON-RPC| S["Python sidecar"]
+  S --> DB[("SQLite: chats, laws, plants")]
+  S --> RAG["FTS5 law index · TF-IDF LA retriever"]
+  S --> OLL["Ollama · 127.0.0.1:11434 (workers)"]
+  S -.->|only when asked| EXT["Open-Meteo · GBIF · OSMnx · Wikimedia"]
+  UI -.->|release check / auto-update| GH["GitHub releases"]
+```
+
+## The seven workers
+
+| Worker | Does |
+|---|---|
+| Supervisor | drafts answers, plans decks |
+| Router | classifies intent: law, plant, site, general, web |
+| Architect | structured output: documents, PPTX content |
+| Judge | validates retrieved context and reranks |
+| Scout | reads images: attachments, Wikimedia candidates |
+| Scribe | transcribes audio |
+| Librarian | embeddings for semantic cache and prompt matching |
+
+Every worker falls back to an installed model. Nothing is downloaded for you.
+
+## What leaves your computer
+
+| When | Where | Data |
+|---|---|---|
+| Every model call | `127.0.0.1:11434` (Ollama) | prompts and context — never leaves the machine |
+| Weather question | `api.open-meteo.com` | city coordinates |
+| Plant range / GBIF fallback | `api.gbif.org` | species name |
+| `/site` | Nominatim + Overpass (OpenStreetMap) | place name or coordinates |
+| Web fallback *(on by default; Settings → Advanced)* | web search | the query; results are labelled **Unverified Web Result** and never mixed with local citations |
+| PPTX photos | `commons.wikimedia.org` | image query |
+| Settings → About | `api.github.com` | release metadata request |
+| Auto-update | `releases/latest/download/latest.json` | signed manifest |
+
+No telemetry, no analytics, no accounts. Weather, GBIF and OSMnx fire only when the question needs them; web fallback can be turned off in **Settings → Advanced**.
+
+## Evaluation
+
+The eval suite has 400 golden cases, split into **240 universal** (work out of the box) and **160 data-dependent** (run against open-licence fixture PDFs that ship with the harness).
+
+**Bounded run on V1.3.0 (30 cases): Universal 9/10 (90%) · Data-dependent 15/15 (100%).** Five chart-heavy document tests are skipped for the 1.7B eval model and verified manually with `qwen3.5:4b` — the generated decks are in the screenshots below. The ADR-153 ship gate is 75% universal (target 85%); the full 400-case re-run is queued and its report will be published.
+
+Run it yourself:
+
+```powershell
+python evals/run_evals.py --pack universal --limit 15
+python evals/run_evals.py --pack data_dependent --limit 15
+```
 
 ## Screenshots
 
-### Main chat
+| Region confirm (first launch) | Settings → General: your region |
+|---|---|
+| <img src="docs/assets/region-confirm.png" width="460" alt="Region confirm dialog"> | <img src="docs/assets/settings-region.png" width="460" alt="Settings region row"> |
 
-![Nogic chat answering a law question and a plant question with citations](docs/screenshots/01-chat-law-plant.png)
+| Chat with a cited plant answer | Weather card |
+|---|---|
+| <img src="docs/assets/chat-plant-answer.png" width="460" alt="Plant answer with sources"> | <img src="docs/assets/weather-card.png" width="460" alt="Weather card"> |
 
-### The `+` menu (If the LLM doesn't support vision = can't attach images to the app)
+| Quality mode | Model Advisor |
+|---|---|
+| <img src="docs/screenshots/v1.3-models-quality-mode.png" width="460" alt="Quality mode"> | <img src="docs/screenshots/v1.3-models-all-tiers.png" width="460" alt="Model Advisor combos"> |
 
-![Nogic skills menu for document generation](docs/screenshots/02-skills-menu.png)
+Generated PPTX (5 slides, English, `qwen3.5:4b`) — title, genetic python design, content cards, sources:
 
-### Generated document (PDF, WORD, EXCEL)
+<img src="docs/assets/pptx-slide.png" width="720" alt="Generated slide">
 
-![Nogic generating a PDF document](docs/screenshots/03-generating-pdf.png)
+## Known limitations
 
-### Reading a DOCX (Same as other file types)
+Windows-only; Ollama required; **law library empty by design**; region-neutral but Morocco-tested; 219 of 300 plants (81 pending — RHS/Kew bot protection); Subconscious background learning off by default until a soak test; PDF/Word may run longer than a "one-page" ask; the sidecar can stall under load and self-recover; 14 files exceed the 300-line budget (code debt); the installer is unsigned.
 
-![Nogic reading an attached Word document](docs/screenshots/04-reading-files.png)
+The full, honest list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
-### Attachments (Attached files limit 25 MB)
+## Requirements and hardware
 
-![Nogic composer with file attachments](docs/screenshots/05-file-attachments.png)
+| Tier | Typical hardware | What you get |
+|---|---|---|
+| Basic | 4 GB VRAM or CPU-only | small models, extractive answers, 1 hero image per deck, no Scout validation |
+| Standard | 6–8 GB VRAM | richer answers, 2 hero images, Scout validates photos |
+| Enhanced | 12 GB+ VRAM | full quality — largest workers, 3 hero images, higher Judge pass rate |
 
-### OSM site analysis (Other information are gathered from the WEB)
+Ollama swaps models between workers, so expect 20–60 s per deck depending on tier. On 4 GB VRAM or CPU-only, generation can take 60–120 s per document. That is the hardware floor, not a bug.
 
-![Nogic site map powered by OpenStreetMap](docs/screenshots/06-site-map.png)
+## From source
 
-### V1.2 usage dashboard
+```powershell
+git clone https://github.com/nogic-app/Nogic
+cd Nogic
+npm --prefix Nogic install
+pip install -r backend/requirements.txt   # Python 3.11+
+npm --prefix Nogic run tauri dev
+```
 
-![Nogic usage dashboard](docs/screenshots/v1.2-usage.png)
+Dev mode spawns `python ../../backend/main.py`; release mode bundles the frozen sidecar built with PyInstaller (`backend/nogic-backend.spec`).
 
-### V1.2 plant comparison
+Tests:
 
-![Nogic side-by-side plant comparison](docs/screenshots/v1.2-compare.png)
+```powershell
+python -m unittest backend.test_region_detection backend.test_weather
+python -m unittest backend.test_template_registry backend.test_pptx_generation
+```
 
-### V1.2 model settings
+## Documentation
 
-![Nogic model behavior settings](docs/screenshots/v1.2-models.png)
-
-### V1.2 clear context
-
-![Nogic clear context control](docs/screenshots/v1.2-clear-context.png)
-
-## Key Features
-
-- **Honest RAG** : Law and Plant databases with source citations.
-- **Site Analysis** : OpenStreetMap integration via `/site`.
-- **Vision & Document Processing** : Upload images, PDFs, Word, and Excel files for the AI to read.
-- **AI Skills** : Generate structured PDF, Word, and Excel documents.
-- **Multi-language** : UI support for EN, FR, AR (RTL), ES, and PT.
-- **Total AI Control** : VRAM management (`keep_alive`), temperature sliders, context window sizing, and custom personas.
-- **Advanced UX** : AI-generated chat titles, clear context (eraser), deterministic plant comparisons, and token usage indicators.
-- **Message Branching**: Edit and regenerate messages without losing history.
-- **Prompt Library**: Automatically saves your most-used prompts.
-- **Native PDF Viewer**: Opens citations directly at the cited page inside the app.
-- **Web Fallback**: Honest, unverified web search when local data is missing.
-
-## Why Nogic? (Built on Honesty)
-
-Nogic follows one rule: **cite or refuse**. If the local law or plant data cannot support an answer, Nogic says so instead of filling the gap with a confident guess. The goal is not to sound intelligent; it is to be useful when the source matters.
-
-It was **vibe-coded by a non-programmer using AI agents**—and that is a badge of honor. The project is an experiment in making careful, transparent software with the tools available now.
-
-## Attribution & Special Thanks
-
-This app would not be possible without the incredible open-source community. Special thanks to:
-
-- **[Ollama](https://ollama.com/)** : The local LLM runtime that powers all inference.
-- **[Tesseract OCR](https://github.com/tesseract-ocr/tesseract)** : (Apache 2.0) Used for extracting text from scanned PDFs. Nogic distributes a portable version of Tesseract to ensure zero-configuration for the user.
-- **Document Generation** : [PyMuPDF](https://pymupdf.readthedocs.io/), [ReportLab](https://www.reportlab.com/), [python-docx](https://python-docx.readthedocs.io/), and [openpyxl](https://openpyxl.readthedocs.io/).
-- **[OpenStreetMap](https://www.openstreetmap.org/) & [Nominatim](https://nominatim.org/)** : For geocoding and site map generation via the `/site` command.
-- **[Tauri](https://tauri.app/)**, **[React](https://react.dev/)**, and **[Tailwind CSS](https://tailwindcss.com/)** : The foundation of the desktop app.
-- The AI agents that helped build this: **Claude**, **ChatGPT**, **GitHub-Copilot**, **Cline**, **OpenCode**, and **Tabbit**.
-
-*Disclaimer: Nogic may bundle or utilize other open-source tools and libraries that carry their own respective licenses. Please refer to the `docs/LICENSES.md` for more information.*
-
-## Getting Started
-
-See the [V1.2 release notes](docs/RELEASE_NOTES.md) for the latest features, fixes, and installation notes.
-
-1. Download the latest Nogic `.exe` installer from the [GitHub Releases](https://github.com/nogic-app/nogic/releases) page.
-2. Install [Ollama](https://ollama.com/download/windows) and download a model, for example:
-
-   ```powershell
-   ollama pull gemma3:4b
-   ```
-
-3. Run Nogic from the Start menu. It will connect to Ollama locally.
-
-## The SmartScreen Note
-
-Because Nogic is an independent, open-source project, the Windows installer is not code-signed. Windows SmartScreen will flag it. This is normal for indie software; you can safely click “More info” → “Run anyway”.
-
-Note: The installer requires Administrator (UAC) rights to install per-machine.
-
-## Development
-
-See [Developer Setup](docs/DEVELOPER_SETUP.md) for Python dependency installation,
-PyInstaller sidecar builds, and running the Tauri development app.
+- [User manual](docs/DOCUMENTATION.md) — every feature, command and setting
+- [Limitations](docs/LIMITATIONS.md) — the honest list
+- [Release notes V1.3.0](docs/release-notes/V1.3.0.md)
+- [Decision records](DECISIONS.md) — 150+ ADRs, including [ADR-153: Neutral Region Defaults](docs/planning/v1.3/ADR-153-NEUTRAL-REGION.md)
+- [Design system](DESIGN.md) · [Project brief](PROJECT.md)
+- [Legal safety](docs/LEGAL_SAFETY.md) · [Third-party licenses](docs/THIRD_PARTY_LICENSES.md)
 
 ## License
 
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/nogic-app/nogic?tab=GPL-3.0-1-ov-file)
-
-Nogic is released under the GNU General Public License v3.0. See the [License Overview](https://github.com/nogic-app/nogic?tab=GPL-3.0-1-ov-file) for permissions and limitations.
+[GPL-3.0](LICENSE). Bundled data attributions: Open-Meteo (CC BY 4.0), GBIF (CC BY 4.0), OpenStreetMap (ODbL), Wikimedia Commons photos (per-image licence, credited in the deck), UI fonts (SIL OFL 1.1). Full list: [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md).

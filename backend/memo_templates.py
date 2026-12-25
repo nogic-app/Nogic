@@ -20,6 +20,15 @@ class MemoTemplate:
     include_site: bool
     checklist: bool = False
     prompt_instruction: str = ""
+    # Presentation profile shared by the PDF and Word renderers. Each named
+    # template owns a distinct block sequence and visual treatment; `visual`
+    # selects the cover/banner style, `show_conversation` decides whether the
+    # chat transcript is part of the document at all, and `front_sections`
+    # lists memo sections that render before the transcript.
+    visual: str = "memo"
+    cover_page: bool = False
+    show_conversation: bool = True
+    front_sections: tuple[str, ...] = ()
 
 
 MEMO_TEMPLATES: dict[str, MemoTemplate] = {
@@ -27,6 +36,8 @@ MEMO_TEMPLATES: dict[str, MemoTemplate] = {
         "Default Memo", 25, 9.5, 12, 9.5,
         ("Legal Constraints", "Plant Palette", "Site Context"),
         True, True, True,
+        visual="memo",
+        cover_page=True,
     ),
     "client_summary": MemoTemplate(
         "Client Summary", 21, 10.5, 11, 9.5,
@@ -36,6 +47,8 @@ MEMO_TEMPLATES: dict[str, MemoTemplate] = {
             "Write in plain language for a client. Avoid legal jargon and focus "
             "on clear recommendations, using site and plant details when present."
         ),
+        visual="client",
+        front_sections=("Recommendations",),
     ),
     "legal_reference": MemoTemplate(
         "Legal Reference", 24, 10, 14, 12.5,
@@ -46,21 +59,62 @@ MEMO_TEMPLATES: dict[str, MemoTemplate] = {
             "conversation. Do not include plant or site sections, and do not "
             "invent legal authorities or citations."
         ),
+        visual="legal",
+        show_conversation=False,
+        front_sections=("Legal Constraints",),
     ),
     "checklist": MemoTemplate(
         "Checklist", 22, 10, 12, 10.5,
-        ("Checklist", "Legal Constraints", "Site Context"),
-        False, True, True,
+        ("Checklist", "Legal Constraints"),
+        False, True, False,
         checklist=True,
         prompt_instruction=(
             "Do not invent filing requirements."
         ),
+        visual="checklist",
+        show_conversation=False,
+        front_sections=("Checklist", "Legal Constraints"),
     ),
+    "site_analysis": MemoTemplate(
+        "Site Analysis", 23, 10, 13, 10,
+        ("Site Context", "Plant Palette"),
+        True, False, True,
+        prompt_instruction=(
+            "Describe the site from the supplied map, coordinates, and site "
+            "notes, then suggest plants from the verified plant table. Never "
+            "invent coordinates, measurements, or site details."
+        ),
+        visual="site",
+        show_conversation=False,
+        front_sections=("Site Context", "Plant Palette"),
+    ),
+}
+
+# Registry template IDs map onto the shared memo layout keys so a caller may
+# pass either form without knowing which registry produced the request.
+TEMPLATE_ALIASES: dict[str, str] = {
+    "default_memo": "default",
+    "pdf_default_memo": "default",
+    "docx_default_memo": "default",
+    "pdf_client_summary": "client_summary",
+    "docx_client_summary": "client_summary",
+    "pdf_legal_reference": "legal_reference",
+    "docx_legal_reference": "legal_reference",
+    "pdf_checklist": "checklist",
+    "docx_checklist": "checklist",
+    "pdf_site_analysis": "site_analysis",
+    "pdf_site_analysis_report": "site_analysis",
+    "docx_site_analysis": "site_analysis",
+    "docx_site_analysis_report": "site_analysis",
 }
 
 _INTENTS = (
     ("checklist", re.compile(
         r"\bchecklist\b|\bsteps?\b|what\s+do\s+i\s+need\s+to\s+file",
+        re.IGNORECASE,
+    )),
+    ("site_analysis", re.compile(
+        r"\bsite\s+analysis\b|\bsite\s+report\b|\banaly[sz]e\s+(?:the\s+)?site\b",
         re.IGNORECASE,
     )),
     ("client_summary", re.compile(r"\bclient\b", re.IGNORECASE)),
@@ -73,8 +127,9 @@ def get_template_type(template_type: str | None = None) -> str:
     selected = "default" if template_type is None else template_type
     if not isinstance(selected, str):
         raise TypeError("The memo template must be a string.")
+    selected = TEMPLATE_ALIASES.get(selected, selected)
     if selected not in MEMO_TEMPLATES:
-        raise ValueError(f"Unknown memo template: {selected}")
+        raise ValueError(f"Unknown memo template: {template_type}")
     return selected
 
 
@@ -170,6 +225,14 @@ def format_template_markdown(markdown: str, template_type: str) -> str:
         seen_items.add(normalized_item)
         formatted.append(f"- [{'x' if is_checked else ' '}] {item}")
     return "\n".join(formatted)
+
+
+def trailing_sections(template_type: str) -> tuple[str, ...]:
+    """Return section headings that render after the transcript block."""
+    template = MEMO_TEMPLATES[get_template_type(template_type)]
+    return tuple(
+        name for name in template.section_order if name not in template.front_sections
+    )
 
 
 def messages_for_template(

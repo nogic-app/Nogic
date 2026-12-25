@@ -1,31 +1,35 @@
-import { FileSpreadsheet, FileText, FileType, X } from "lucide-react";
 import {
-  memoTemplateLabel,
-  type MemoTemplateType,
-} from "@/memoTemplates.ts";
+  FileSpreadsheet,
+  FileText,
+  FileType,
+  Presentation,
+  X,
+} from "lucide-react";
 import type { SkillTag } from "./Composer.tsx";
 
 interface AttachedSkillPillProps {
   skill: SkillTag;
-  templateType?: MemoTemplateType;
   onRemove: () => void;
 }
 
 export function AttachedSkillPill({
   skill,
-  templateType,
   onRemove,
 }: AttachedSkillPillProps) {
   const icon = skill === "pdf"
     ? <FileText size={16} />
     : skill === "word"
       ? <FileType size={16} />
-      : <FileSpreadsheet size={16} />;
+      : skill === "pptx"
+        ? <Presentation size={16} />
+        : <FileSpreadsheet size={16} />;
   const label = skill === "pdf"
     ? "PDF report"
     : skill === "word"
       ? "Word document"
-      : "Excel document";
+      : skill === "pptx"
+        ? "Presentation deck"
+        : "Excel document";
 
   return (
     <div className="flex px-4 pt-3">
@@ -33,11 +37,6 @@ export function AttachedSkillPill({
         <span aria-hidden="true">{icon}</span>
         <span className="text-sec font-medium">
           {label}
-          {templateType && (
-            <span className="text-meta text-secondary">
-              · {memoTemplateLabel(templateType)}
-            </span>
-          )}
         </span>
         <button
           type="button"

@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import { RotateCw } from "lucide-react";
 import { relaunch } from "@tauri-apps/plugin-process";
-import { open as openDialog, save as saveDialog } from "@tauri-apps/plugin-dialog";
+import {
+  ask,
+  message,
+  open as openDialog,
+  save as saveDialog,
+} from "@tauri-apps/plugin-dialog";
 import { Button } from "./ui/button.tsx";
 import { FactoryResetModal } from "./FactoryResetModal.tsx";
 import { appDataDir, join } from "@tauri-apps/api/path";
@@ -11,6 +16,8 @@ import { TesseractRequirement } from "./TesseractRequirement.tsx";
 import { AutomaticBackupSetting } from "./AutomaticBackupSetting.tsx";
 import { WebFallbackSetting } from "./WebFallbackSetting.tsx";
 import { requestSidecar } from "../sidecarRequest.ts";
+import { SemanticCacheSetting } from "./SemanticCacheSetting.tsx";
+import { SettingsPromptIntelligence } from "./SettingsPromptIntelligence.tsx";
 
 function isSuccessfulAction(value: unknown): value is { success: true } {
   return (
@@ -21,11 +28,11 @@ function isSuccessfulAction(value: unknown): value is { success: true } {
   );
 }
 
-const COMMANDS: ReadonlyArray<{ command: string; description: string }> = [
-  { command: "/add-law", description: "Add a custom law PDF to the local library." },
-  { command: "/add-plant", description: "Add a custom plant with provenance to the verified table." },
-  { command: '/plant "<name>"', description: "Look up a verified plant directly, bypassing the LLM." },
-  { command: "/help", description: "List available commands and their usage." },
+const COMMANDS: ReadonlyArray<{ command: string; descriptionKey: string }> = [
+  { command: "/add-law", descriptionKey: "settings.addLawDescription" },
+  { command: "/add-plant", descriptionKey: "settings.addPlantDescription" },
+  { command: '/plant "<name>"', descriptionKey: "settings.plantLookupDescription" },
+  { command: "/help", descriptionKey: "settings.helpDescription" },
 ];
 
 export function SettingsAdvanced() {
@@ -80,7 +87,7 @@ export function SettingsAdvanced() {
         isSuccessfulAction,
         120000,
       );
-      setDatabaseToast("Database backup saved successfully.");
+      setDatabaseToast(t("settingsAdvanced.backupSuccess"));
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
       console.error("Failed to back up the Nogic database.", error);
@@ -100,11 +107,10 @@ export function SettingsAdvanced() {
         filters: [{ name: "SQLite database", extensions: ["db"] }],
       });
       if (!sourcePath || Array.isArray(sourcePath)) return;
-      if (
-        !window.confirm(
-          "Are you sure? This will overwrite your current chats, laws, and plants. Nogic will restart.",
-        )
-      ) {
+      if (!(await ask(t("settingsAdvanced.restoreConfirm"), {
+        title: t("settingsAdvanced.restoreDatabase"),
+        kind: "warning",
+      }))) {
         return;
       }
 
@@ -134,7 +140,7 @@ export function SettingsAdvanced() {
         {},
         isSuccessfulAction,
       );
-      setDatabaseToast("Semantic cache cleared successfully.");
+      setDatabaseToast(t("settingsAdvanced.cacheCleared"));
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
       console.error("Failed to clear the semantic response cache.", error);
@@ -145,12 +151,12 @@ export function SettingsAdvanced() {
   };
 
   return (
-    <div className="space-y-7">
+    <div>
       <section>
-        <h3 className="text-title font-medium text-[var(--text-primary)]">
+        <h3 className="mb-2 text-sm font-semibold text-[var(--text-primary)]">
           {t("settings.dataFolder")}
         </h3>
-        <p className="mt-0.5 text-meta text-[var(--text-secondary)]">
+        <p className="mb-3 text-sm text-[var(--text-secondary)]">
           {t("settings.dataFolderDescription")}
         </p>
         <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2.5">
@@ -168,10 +174,13 @@ export function SettingsAdvanced() {
                 await openPath(dataPath);
               } catch (error) {
                 console.error("Failed to open the data folder.", error);
-                window.alert(`Nogic could not open the data folder: ${String(error)}`);
+                await message(
+                  t("errors.openDataFolder", { error: String(error) }),
+                  { title: "Error", kind: "error" },
+                );
               }
             }}
-            className="text-meta text-[var(--text-secondary)] hover:text-[var(--accent)] hover:underline"
+            className="inline-flex h-8 shrink-0 items-center rounded-lg border border-[var(--border-strong)] px-3 text-meta text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-muted)]"
           >
             {t("settings.openFolder")}
           </a>
@@ -179,71 +188,53 @@ export function SettingsAdvanced() {
       </section>
 
       <section>
-        <h3 className="text-title font-medium text-[var(--text-primary)]">
-          Database Management
+        <h3 className="mt-6 mb-2 text-sm font-semibold text-[var(--text-primary)]">
+          {t("settingsAdvanced.databaseManagement")}
         </h3>
-        <p className="mt-0.5 text-meta text-[var(--text-secondary)]">
-          Back up or restore your local chats, laws, and plant library.
+        <p className="mb-3 text-sm text-[var(--text-secondary)]">
+          {t("settingsAdvanced.backupDescription")}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Button
+          <button
             type="button"
-            variant="outline"
             disabled={databaseBusy}
             onClick={() => void handleDatabaseBackup()}
+            className="rounded-lg border border-[var(--border-strong)] bg-transparent px-4 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-muted)] disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {databaseBusy ? "Working..." : "Backup Database"}
-          </Button>
-          <Button
+            {databaseBusy ? t("common.working") : t("settingsAdvanced.backupDatabase")}
+          </button>
+          <button
             type="button"
-            variant="outline"
             disabled={databaseBusy}
             onClick={() => void handleDatabaseRestore()}
-            className="border-[var(--danger)] text-[var(--danger)] hover:bg-[var(--danger)] hover:text-white"
+            className="rounded-lg border border-[var(--danger)] bg-transparent px-4 py-2 text-sm font-medium text-[var(--danger)] transition-colors hover:bg-[var(--bg-muted)] disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Restore Database
-          </Button>
+            {t("settingsAdvanced.restoreDatabase")}
+          </button>
         </div>
-        <div className="mt-4 flex items-center justify-between gap-4 border-t border-[var(--border)] pt-4">
-          <div>
-            <p className="text-sec font-medium text-[var(--text-primary)]">
-              Semantic Cache
-            </p>
-            <p className="mt-0.5 text-meta text-[var(--text-secondary)]">
-              Instantly answer repeated questions.
-            </p>
-          </div>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={databaseBusy}
-            onClick={() => void handleClearSemanticCache()}
-          >
-            Clear Cache
-          </Button>
-        </div>
-        {databaseToast ? (
-          <p
-            role="status"
-            className="mt-3 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 text-sec text-[var(--text-primary)]"
-          >
-            {databaseToast}
-          </p>
-        ) : null}
-        {databaseError ? (
-          <p role="alert" className="mt-3 text-meta text-[var(--danger)]">
-            {databaseError}
-          </p>
-        ) : null}
         <AutomaticBackupSetting />
-        <WebFallbackSetting />
       </section>
 
       <section>
-        <h3 className="text-title font-medium text-[var(--text-primary)]">
+        <h3 className="mt-6 mb-2 text-sm font-semibold text-[var(--text-primary)]">
+          {t("settings.smartFeatures")}
+        </h3>
+        <SemanticCacheSetting
+          busy={databaseBusy}
+          toast={databaseToast}
+          error={databaseError}
+          onClear={() => void handleClearSemanticCache()}
+        />
+        <WebFallbackSetting />
+      </section>
+
+      <SettingsPromptIntelligence />
+
+      <section>
+        <h3 className="mt-6 mb-2 text-sm font-semibold text-[var(--text-primary)]">
           {t("settings.ollamaAddress")}
         </h3>
-        <p className="mt-0.5 text-meta text-[var(--text-secondary)]">
+        <p className="mb-3 text-sm text-[var(--text-secondary)]">
           {t("settings.ollamaAddressDescription")}
         </p>
         <div className="mt-3">
@@ -251,13 +242,13 @@ export function SettingsAdvanced() {
             type="text"
             value={ollamaAddress}
             onChange={(event) => setOllamaAddress(event.target.value)}
-            className="block w-full rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sec text-[var(--text-primary)] font-mono outline-none focus:border-[var(--border-strong)] focus:ring-2 focus:ring-[var(--focus)]"
+            className="block w-full rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sec text-[var(--text-primary)] font-mono outline-none focus:border-[var(--border-strong)] focus:ring-2 focus:ring-[var(--focus)]"
           />
         </div>
       </section>
 
       <section>
-        <h3 className="text-title font-medium text-[var(--text-primary)]">
+        <h3 className="mt-6 mb-2 text-sm font-semibold text-[var(--text-primary)]">
           {t("settings.commands")}
         </h3>
         <ul className="mt-3 divide-y divide-[var(--border)] border-y border-[var(--border)]">
@@ -267,13 +258,7 @@ export function SettingsAdvanced() {
                 {command.command}
               </span>
               <p className="min-w-0 text-meta text-[var(--text-secondary)]">
-                {command.command === "/add-law"
-                  ? t("settings.addLawDescription")
-                  : command.command === "/add-plant"
-                    ? t("settings.addPlantDescription")
-                    : command.command.startsWith("/plant")
-                      ? t("settings.plantLookupDescription")
-                      : t("settings.helpDescription")}
+                {t(command.descriptionKey)}
               </p>
             </li>
           ))}
@@ -282,12 +267,12 @@ export function SettingsAdvanced() {
 
       <TesseractRequirement />
 
-      <section>
+      <section className="mt-6">
         <Button
           type="button"
           variant="outline"
           onClick={() => setResetOpen(true)}
-          className="border-[var(--danger)] text-[var(--danger)] hover:bg-[var(--danger)] hover:text-white"
+          className="h-9 rounded-lg border-[var(--danger)] bg-transparent px-4 text-[var(--danger)] hover:bg-[var(--danger)] hover:text-white"
         >
           <RotateCw size={16} aria-hidden="true" />
           {t("settings.factoryReset")}

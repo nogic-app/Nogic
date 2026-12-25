@@ -8,10 +8,12 @@ from typing import Any
 
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Mm, Pt, RGBColor
-from markdown_clean import markdown_runs
+
+from markdown_clean import markdown_spans
 from memo_content import chat_message_items, file_items
 from memo_export_assets import user_initials
 
@@ -19,6 +21,8 @@ _ARABIC = re.compile(r"[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe
 ACCENT_SUBTLE = "E8EDE7"
 USER_BUBBLE = "F0F0ED"
 USER_AVATAR = "F2F1EC"
+SECONDARY_RUN = RGBColor(0x6B, 0x6B, 0x66)
+BODY_RUN = RGBColor(0, 0, 0)
 
 
 def set_default_font(document: Any, size: float = 9.5) -> None:
@@ -52,7 +56,7 @@ def docx_run(
     paragraph: Any,
     text: str,
     size: float = 9.5,
-    color: RGBColor = RGBColor(0x6B, 0x6B, 0x66),
+    color: RGBColor = SECONDARY_RUN,
     bold: bool = False,
 ) -> Any:
     run = paragraph.add_run(text)
@@ -69,6 +73,74 @@ def docx_run(
     return run
 
 
+def _set_run_font(run: Any, name: str) -> None:
+    """Apply a font family to every script run in a Word run."""
+    run.font.name = name
+    properties = run._element.get_or_add_rPr()
+    fonts = properties.rFonts
+    if fonts is None:
+        fonts = OxmlElement("w:rFonts")
+        properties.append(fonts)
+    for attribute in ("ascii", "hAnsi", "cs", "eastAsia"):
+        fonts.set(qn(f"w:{attribute}"), name)
+
+
+def add_docx_hyperlink(
+    paragraph: Any,
+    text: str,
+    address: str,
+    size: float,
+    color: RGBColor,
+) -> None:
+    """Append a real clickable hyperlink run to a Word paragraph."""
+    relation = paragraph.part.relate_to(address, RT.HYPERLINK, is_external=True)
+    link = OxmlElement("w:hyperlink")
+    link.set(qn("r:id"), relation)
+    run = OxmlElement("w:r")
+    properties = OxmlElement("w:rPr")
+    fonts = OxmlElement("w:rFonts")
+    for attribute in ("ascii", "hAnsi", "cs", "eastAsia"):
+        fonts.set(qn(f"w:{attribute}"), "Segoe UI")
+    properties.append(fonts)
+    size_element = OxmlElement("w:sz")
+    size_element.set(qn("w:val"), str(int(size * 2)))
+    properties.append(size_element)
+    color_element = OxmlElement("w:color")
+    color_element.set(qn("w:val"), str(color))
+    properties.append(color_element)
+    underline = OxmlElement("w:u")
+    underline.set(qn("w:val"), "single")
+    properties.append(underline)
+    run.append(properties)
+    content = OxmlElement("w:t")
+    content.set(qn("xml:space"), "preserve")
+    content.text = text
+    run.append(content)
+    link.append(run)
+    paragraph._p.append(link)
+
+
+def write_docx_spans(
+    paragraph: Any,
+    text: str,
+    size: float = 9.5,
+    color: RGBColor = BODY_RUN,
+) -> None:
+    """Write Markdown as real bold/italic/code/link runs in a Word paragraph."""
+    align_for_text(paragraph, text)
+    for span in markdown_spans(text):
+        if span.text == "\n":
+            paragraph.add_run().add_break()
+            continue
+        if span.href:
+            add_docx_hyperlink(paragraph, span.text, span.href, size, color)
+            continue
+        run = docx_run(paragraph, span.text, size, color, span.bold)
+        run.italic = span.italic
+        if span.code:
+            _set_run_font(run, "Consolas")
+
+
 def docx_markdown(
     paragraph: Any,
     text: str,
@@ -76,13 +148,7 @@ def docx_markdown(
     color: RGBColor,
 ) -> None:
     """Write Markdown as real bold/italic runs and preserve list lines."""
-    align_for_text(paragraph, text)
-    for chunk, bold, italic in markdown_runs(text):
-        if chunk == "\n":
-            paragraph.add_run().add_break()
-            continue
-        run = docx_run(paragraph, chunk, size, color, bold)
-        run.italic = italic
+    write_docx_spans(paragraph, text, size, color)
 
 
 def shade_cell(cell: Any, fill: str) -> None:
@@ -190,3 +256,25 @@ def add_bottom_border(paragraph: Any, color: str) -> None:
     bottom.set(qn("w:color"), color)
     borders.append(bottom)
     properties.append(borders)
+
+
+def add_left_border(paragraph: Any, color: str, size: int = 18) -> None:
+    """Draw a heavy left rule on a Word paragraph (citation panels)."""
+    properties = paragraph._p.get_or_add_pPr()
+    borders = OxmlElement("w:pBdr")
+    left = OxmlElement("w:left")
+    left.set(qn("w:val"), "single")
+    left.set(qn("w:sz"), str(size))
+    left.set(qn("w:space"), "8")
+    left.set(qn("w:color"), color)
+    borders.append(left)
+    properties.append(borders)
+
+
+def shade_paragraph(paragraph: Any, fill: str) -> None:
+    """Apply a background fill to a Word paragraph (banner rows)."""
+    properties = paragraph._p.get_or_add_pPr()
+    shading = OxmlElement("w:shd")
+    shading.set(qn("w:val"), "clear")
+    shading.set(qn("w:fill"), fill)
+    properties.append(shading)

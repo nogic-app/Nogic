@@ -117,6 +117,7 @@ export function SettingsAboutUpdates() {
       <div className="flex flex-wrap items-center gap-3">
         <Button
           variant="outline"
+          className="h-9 rounded-lg border-transparent bg-[var(--fill)] px-4 text-white hover:bg-[var(--fill)] hover:opacity-90"
           disabled={status === "checking" || status === "installing"}
           onClick={() => void checkForUpdates()}
         >

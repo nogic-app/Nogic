@@ -1,0 +1,38 @@
+[
+  {
+    "id": "pl_04",
+    "latin_name": "Olea europaea",
+    "common_name": "Olivier",
+    "water_need": "low",
+    "sun_exposure": "full",
+    "source_url": "https://plants.ces.ncsu.edu/plants/olea-europaea/",
+    "source_quote": "Olive prefers fertile, well-drained soils with average moisture in full sun. They are drought tolerant once established.",
+    "verified": true,
+    "common_name_ar": "زيتون",
+    "native_to_morocco": true
+  },
+  {
+    "id": "pl_02",
+    "latin_name": "Lavandula stoechas",
+    "common_name": "Lavande papillon",
+    "water_need": "low",
+    "sun_exposure": "full",
+    "source_url": "https://plants.ces.ncsu.edu/plants/lavandula-stoechas/",
+    "source_quote": "Prefers full sun and gritty, sandy, or loamy, well-drained soil. It is poor-soil- and drought-tolerant and deer- and rabbit-resistant.",
+    "verified": true,
+    "common_name_ar": "خزامى",
+    "native_to_morocco": true
+  },
+  {
+    "id": "pl_56",
+    "latin_name": "Pinus halepensis",
+    "common_name": "Pin d'Alep",
+    "water_need": "low",
+    "sun_exposure": "full",
+    "source_url": "https://pfaf.org/user/Plant.aspx?LatinName=Pinus+halepensis",
+    "source_quote": "S. Europe to W. Asia.",
+    "verified": true,
+    "common_name_ar": "صنوبر حلب",
+    "native_to_morocco": true
+  }
+]

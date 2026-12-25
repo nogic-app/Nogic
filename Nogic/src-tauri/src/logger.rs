@@ -93,6 +93,7 @@ pub fn init() -> Result<WorkerGuard, Box<dyn Error + Send + Sync>> {
     tracing_subscriber::fmt()
         .with_env_filter(filter)
         .with_writer(writer)
+        .with_timer(tracing_subscriber::fmt::time::ChronoLocal::rfc_3339())
         .try_init()?;
     Ok(guard)
 }

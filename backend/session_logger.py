@@ -1,11 +1,10 @@
+import logging
 import platform
+import re
 from collections import deque
 from datetime import datetime
-import logging
-import re
 
 from log_setup import log_directory, today_log_path
-
 
 _ERROR_LOG_PATTERN = re.compile(
     r"^\S+\s+\S+\s+(?P<level>WARNING|ERROR)\s+(?P<logger>[^:]+):"

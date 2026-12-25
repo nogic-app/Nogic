@@ -1,0 +1,1374 @@
+[
+  {
+    "question": "What is the minimum recommended width for a two-way residential access road in landscape infrastructure?",
+    "answer": "A two-way residential access road requires a minimum width of 5.5 to 6.0 meters to allow two standard passenger vehicles to pass comfortably at low speeds, excluding sidewalks.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "ceb1d6df-5864-4759-87b1-39002cc74a3b",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard inside turning radius for a passenger car at low-speed intersections?",
+    "answer": "The standard inside turning radius for a passenger car is 4.0 meters, while the outside radius is typically 6.0 to 7.0 meters.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "d93ff622-fad6-40ea-8758-d335acc29608",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard turning radius required to accommodate a standard single-unit delivery truck or garbage truck?",
+    "answer": "A standard single-unit waste collection or delivery truck requires an outside turning radius of 12.0 to 13.0 meters and an inside radius of approximately 6.5 meters.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "fe361fbd-0a96-418d-ab67-238dd79976d1",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the maximum allowable longitudinal gradient for a primary site access road carrying public traffic?",
+    "answer": "The maximum recommended longitudinal gradient for primary site access roads is 8% (1:12.5), though 5% to 6% is preferred for comfort and universal accessibility.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "13a7de2d-8795-47ae-a3c1-caccdb6d6fff",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the maximum cross-fall (transverse slope) for asphalt or concrete vehicular pavements to ensure proper surface drainage?",
+    "answer": "The standard cross-fall for vehicular pavements ranges from 2.0% to 2.5% (1:50 to 1:40) directed toward curbs or edge swales.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "8d4a30ad-d6da-42f2-b077-c8abef334265",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What are the standard dimensions and design parameters for a speed bump (trapezoidal or circular) in a low-speed zone?",
+    "answer": "Circular speed bumps are typically 75 to 100 mm in height with a chord length of 1.0 to 1.8 meters, designed for advisory speeds of 15 to 20 km/h.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "4a941003-109e-42b0-8a70-08f0c1d7cdf4",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum stopping sight distance required for a design speed of 30 km/h on a landscape access road?",
+    "answer": "The minimum stopping sight distance for a design speed of 30 km/h is 25 to 30 meters, accounting for driver perception-reaction time and braking distance on dry pavement.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "9e795747-c26e-4cc0-b8ab-2e6c3f22c338",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard width for a single-lane one-way vehicular drive in a campus or park setting?",
+    "answer": "A single-lane one-way drive should have a minimum paved width of 3.5 to 4.0 meters, plus a 0.5-meter clearance margin on each side.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "ce80e603-1050-4aa8-a5b1-3e65ad147ace",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the maximum allowable transverse slope (cross-fall) on curves to counteract centrifugal force?",
+    "answer": "Superelevation (cross-fall on curves) can reach a maximum of 4% to 6% in high-speed or controlled environments, but is typically limited to 2.5% in low-speed pedestrian-priority landscapes.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "a4047634-8ffd-4d07-9615-328ae0734b1a",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard vertical clearance required under overhead tree branches or architectural structures above a fire access road?",
+    "answer": "A minimum vertical clearance of 4.5 meters is required above all emergency and fire vehicle access routes.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "46b0502c-fad5-4607-9893-b13e406b71d0",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended minimum width for a dedicated emergency fire lane serving high-density landscape developments?",
+    "answer": "A dedicated fire access lane must maintain a clear width of at least 3.5 to 4.0 meters, with a load-bearing capacity capable of supporting a 15-tonne axle load.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "92464eb6-ec7f-402d-a9a7-a38cf6c82fe3",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the typical gradient range for residential driveway ramps connecting street level to underground parking?",
+    "answer": "Driveway ramps should have a maximum gradient of 15% (1:6.6), with mandatory transition slopes of 7.5% for the first 3.0 to 5.0 meters at both top and bottom to prevent vehicle scraping.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "616be023-5ff8-4a92-86b2-ae5e10acce52",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard clearance radius for emergency turnaround hammerheads or cul-de-sacs?",
+    "answer": "A standard cul-de-sac turnaround requires an outer radius of at least 9.0 to 12.0 meters, or a hammerhead configuration with a minimum stem length of 12.0 meters.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "3bdeb1f0-40d2-410b-891f-a5839499635e",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended maximum gradient for secondary service roads utilized by maintenance vehicles?",
+    "answer": "Secondary service roads can have a maximum gradient of up to 10% (1:10) over short distances, provided high-traction surface materials are used.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "e7593558-352d-469a-8c83-3b81137a7ba4",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum corner sight triangle distance required at an unscheduled intersection of two internal site roads?",
+    "answer": "A clear sight triangle measuring at least 15 meters along each approach leg from the intersection point must be kept free of tall planting exceeding 0.6 meters in height.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "3e7a2edd-1d7d-462f-98ab-9f075e601d82",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard lateral clearance (shoulder width) required adjacent to a primary internal vehicular road without curbs?",
+    "answer": "A stabilized grass or gravel shoulder of 1.0 to 1.5 meters width should be provided adjacent to uncurbed vehicular roads for pedestrian safety and structural edge support.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "c5a637f3-daff-4e04-ba0c-70c97dc9d4da",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the design vehicle length typically used for standard parking lot maneuvering and aisle width calculations?",
+    "answer": "A standard design passenger vehicle length of 4.8 to 5.0 meters is used for parking lot geometry calculations.",
+    "topic": "Vehicle Circulation & Road Design (VRD)",
+    "id": "e510e930-8d39-4039-a820-9ab14738b268",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What are the standard dimensions for a perpendicular (90-degree) standard car parking bay?",
+    "answer": "A standard perpendicular parking bay is 2.4 to 2.5 meters wide and 5.0 meters long.",
+    "topic": "Parking & Drop-offs",
+    "id": "f9005f8f-d6ac-4991-9a56-9068e34c9616",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum aisle width required for two-way traffic circulation serving 90-degree parking bays?",
+    "answer": "The minimum two-way aisle width for 90-degree parking is 6.0 meters.",
+    "topic": "Parking & Drop-offs",
+    "id": "2cddaebb-bffc-4ee2-a127-bd11a0d742d7",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What are the dimensions and layout requirements for an accessible (disabled) parking bay?",
+    "answer": "An accessible parking bay requires a minimum width of 3.5 meters (comprising a 2.5-meter parking space plus a 1.0-meter shared access aisle) and a length of 5.0 meters.",
+    "topic": "Parking & Drop-offs",
+    "id": "e8032db6-2a83-4eaa-bfd8-a0d6cd1107ca",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard angle and bay dimensions for acute-angle (60-degree) parking layouts?",
+    "answer": "For 60-degree parking, bay width is 2.5 meters (measured parallel to the aisle) and bay length is 5.0 to 5.4 meters, with a one-way aisle width of 4.5 to 5.0 meters.",
+    "topic": "Parking & Drop-offs",
+    "id": "8c0fe863-0b2a-4c2d-a5f8-d111772a8222",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What are the dimensions for parallel street parking bays?",
+    "answer": "A parallel parking bay should be a minimum of 2.0 to 2.2 meters wide and 6.0 meters long for standalone spaces, or 5.5 meters long within continuous rows.",
+    "topic": "Parking & Drop-offs",
+    "id": "3d8d71a3-affc-4a5e-a076-38f0776099b6",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the maximum longitudinal gradient permitted within a parking lot bay or circulation aisle?",
+    "answer": "Parking bays and aisles should have a maximum longitudinal and transverse gradient of 4% (1:25) to prevent unattended vehicles from rolling and to ensure door operation safety.",
+    "topic": "Parking & Drop-offs",
+    "id": "57209583-c47c-4a91-8451-23c2e7e81323",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What are the dimensional standards for a passenger drop-off zone (lay-by) along a public or institutional access road?",
+    "answer": "A drop-off lay-by requires a minimum length of 12.0 to 15.0 meters for a single vehicle (or 25 meters for two vehicles) and a width of 3.0 meters, plus an adjoining 1.5-meter unloading platform.",
+    "topic": "Parking & Drop-offs",
+    "id": "4e5f48e3-7e78-4000-9d79-ed8e00f59ae7",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum turning radius for buses entering a designated transit drop-off loop?",
+    "answer": "Standard transit buses require an outer turning radius of 12.0 to 14.0 meters and an inner turning radius of 7.0 meters.",
+    "topic": "Parking & Drop-offs",
+    "id": "8ad253fe-0cd2-4f74-8197-d5340348d958",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard length and width for a roadside bus bay (bus stop slip lane)?",
+    "answer": "A bus bay requires a length of 20 to 25 meters for a single standard bus, a width of 3.0 to 3.25 meters, and a taper entry/exit ratio of 1:5 or 1:6.",
+    "topic": "Parking & Drop-offs",
+    "id": "fd91a683-f952-44a3-a43b-14efdbb0ab42",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard bicycle parking space dimension for a standard U-rack or Sheffield stand?",
+    "answer": "A standard bicycle parking space measures 0.6 meters in width by 1.8 to 2.0 meters in length per bike, with a minimum aisle clearance of 1.2 meters between parked rows.",
+    "topic": "Parking & Drop-offs",
+    "id": "5e1851bf-42bd-48b3-bc3b-c6c45be0e958",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended clearance distance between parked cars and structural columns in covered parking structures?",
+    "answer": "A minimum lateral clearance of 0.3 meters should be maintained between the edge of a parking bay and any adjacent structural column or wall.",
+    "topic": "Parking & Drop-offs",
+    "id": "ef2b6c65-4288-4059-ba76-7727ff8f3e6e",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum vertical clearance required for standard car parking structures and multi-level garages?",
+    "answer": "A minimum clear headroom of 2.2 to 2.4 meters is required for standard passenger vehicles, and at least 2.5 to 2.6 meters for accessible parking areas and van-accessible spaces.",
+    "topic": "Parking & Drop-offs",
+    "id": "f7973d9f-9247-49bd-9ee1-489f0eec424f",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the maximum slope allowed for a pedestrian pathway connecting an accessible parking stall to an accessible building entrance?",
+    "answer": "The connecting accessible path must have a maximum running slope of 5% (1:20); slopes exceeding 5% are classified as ramps and require handrails and landings.",
+    "topic": "Parking & Drop-offs",
+    "id": "80bb7e9f-5edd-4c57-8f36-bb7712a33e48",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended percentage of accessible parking bays required in public or commercial parking lots?",
+    "answer": "Standard guidelines recommend providing 2% to 4% of total parking capacity as designated accessible bays, located closest to the primary accessible building entry.",
+    "topic": "Parking & Drop-offs",
+    "id": "c73fdc18-53dd-44e7-b707-d0f269c48713",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard width for a two-way access aisle serving 45-degree parking layouts?",
+    "answer": "The minimum aisle width for two-way traffic serving 45-degree parking is 6.0 meters, while one-way aisles require 3.5 to 4.0 meters.",
+    "topic": "Parking & Drop-offs",
+    "id": "896f832e-291a-4500-ad3c-d5cf364694cc",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum unobstructed width for a primary public pedestrian walkway (sidewalk) accommodating high-density foot traffic?",
+    "answer": "A primary pedestrian pathway should have a minimum unobstructed width of 2.0 to 2.5 meters, allowing two wheelchair users or three pedestrians to pass abreast.",
+    "topic": "Pedestrian Accessibility",
+    "id": "9d88a83f-561f-4e03-98dd-89df28d1039e",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the absolute maximum running slope permitted for an outdoor pedestrian ramp without violating universal accessibility codes?",
+    "answer": "The maximum running slope for an exterior accessible ramp is 8.33% (1:12), though 5% (1:20) or less is strongly encouraged to avoid the need for handrails.",
+    "topic": "Pedestrian Accessibility",
+    "id": "c4bf77a7-5eb0-4ab6-980f-8b5ae6f1846e",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the maximum allowable cross-fall (transverse slope) for an accessible pedestrian walkway?",
+    "answer": "The maximum cross-fall for an accessible walkway is 2.0% (1:50) to prevent lateral tipping of wheelchairs while ensuring adequate surface drainage.",
+    "topic": "Pedestrian Accessibility",
+    "id": "59cf0d2a-6496-48de-bc55-e319318a84c6",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the required minimum length and frequency of level resting landings on a long pedestrian ramp?",
+    "answer": "Landings must be provided at least every 750 mm of vertical rise, with a minimum level length of 1.5 meters unobstructed by door swings.",
+    "topic": "Pedestrian Accessibility",
+    "id": "308a15d0-74f5-49ae-b238-d22a5712cbfa",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard height range for handrails installed on both sides of an accessible ramp or staircase?",
+    "answer": "Handrails must be mounted at a continuous height of 850 to 900 mm above the finished stair nosing or ramp surface.",
+    "topic": "Pedestrian Accessibility",
+    "id": "c1a9e3d8-16c7-4054-8bf8-c6e909ee003d",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the required horizontal extension length for handrails beyond the top and bottom of a ramp or stair run?",
+    "answer": "Handrails must extend horizontally at least 300 mm beyond the top and bottom of ramp runs and staircases, with returned ends for safety.",
+    "topic": "Pedestrian Accessibility",
+    "id": "5010a8dd-90f9-486a-b821-277b7daa649c",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What are the standard dimensions and profile requirements for truncated domes on tactile ground surface indicators (TGSIs)?",
+    "answer": "Tactile warning indicators feature truncated domes with a base diameter of 35 mm, a top diameter of 25 mm, and a height of 5 mm, spaced on a square or triangular grid of 50 mm center-to-center.",
+    "topic": "Pedestrian Accessibility",
+    "id": "91cc6364-9834-4950-8e98-6f72baba24ad",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum clearance width required for a wheelchair to pass through a gate, turnstile, or bollard spacing?",
+    "answer": "A minimum clear opening of 900 mm is required for single-file wheelchair access through gates, bollards, or security checkpoints.",
+    "topic": "Pedestrian Accessibility",
+    "id": "f2cea827-56af-418e-ad4e-9b3474fddabf",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the maximum vertical lip or step height permitted on an accessible walking path without requiring a bevel or ramp?",
+    "answer": "Vertical surface discontinuities (lips or steps) must not exceed 6 mm; heights between 6 mm and 15 mm must be beveled with a slope no steeper than 1:2.",
+    "topic": "Pedestrian Accessibility",
+    "id": "4da3a53a-58a1-4395-8104-009f0c4bf428",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard stair riser height and tread depth for comfortable outdoor public steps?",
+    "answer": "Outdoor public steps should have a riser height of 140 to 160 mm and a tread depth of 300 to 350 mm, satisfying the ergonomic formula: 2 × Riser + Tread = 600–630 mm.",
+    "topic": "Pedestrian Accessibility",
+    "id": "e6bafd8e-4834-4877-aa73-6f2d6cac0dfc",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum clear vertical headroom required along all public pedestrian pathways and boardwalks?",
+    "answer": "A minimum vertical headroom clearance of 2.1 to 2.4 meters must be maintained free of low-hanging tree branches, signage, or architectural elements.",
+    "topic": "Pedestrian Accessibility",
+    "id": "11fa505d-d587-4006-9865-f85a932a7068",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended maximum spacing for resting benches along heavily trafficked urban pedestrian corridors?",
+    "answer": "Benches or resting places should be provided at intervals of no more than 60 to 100 meters along pedestrian routes used by the elderly or mobility-impaired.",
+    "topic": "Pedestrian Accessibility",
+    "id": "b72ffa8d-173d-4ea7-abcb-4c6c683f7234",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum width required for a secondary residential garden path accommodating single-file foot traffic and maintenance wheelbarrows?",
+    "answer": "A secondary garden path should be at least 1.2 meters wide to allow comfortable single-file walking and small utility cart movement.",
+    "topic": "Pedestrian Accessibility",
+    "id": "c53d81cf-2843-48f6-996f-dd5e0e7f09bd",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the required depth and placement of directional tactile paving indicators along shared pedestrian-cyclist paths?",
+    "answer": "Directional corduroy hazard indicators (parallel raised bars) measuring 5 mm in height are installed parallel to the direction of travel to guide visually impaired users.",
+    "topic": "Pedestrian Accessibility",
+    "id": "6d971d4b-29c9-4076-9f12-f2756692092a",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the maximum gradient allowed for a curb ramp transition at a street intersection crosswalk?",
+    "answer": "Curb ramps must have a maximum running slope of 8.33% (1:12) and a flare side slope not exceeding 10% (1:10) when adjacent to pedestrian walking zones.",
+    "topic": "Pedestrian Accessibility",
+    "id": "b67eff02-0958-42af-911b-a5da4938a7ef",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum level landing space required at the top and bottom of every curb ramp?",
+    "answer": "A level landing measuring at least 1.2 by 1.2 meters (ideally 1.5 by 1.5 meters) must be provided at the top and bottom of every curb ramp.",
+    "topic": "Pedestrian Accessibility",
+    "id": "cff11466-c457-4819-b6b4-6899f199b63f",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum clear width required for an outdoor exterior boardwalk path intended for dual pedestrian and maintenance cart traffic?",
+    "answer": "A multi-use boardwalk requires a minimum clear width of 1.8 to 2.4 meters, flanked by protective edge curbs or toe rails.",
+    "topic": "Pedestrian Accessibility",
+    "id": "e711860b-3612-4fce-9e1f-6eab943bce2f",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the maximum stable cut slope ratio in cohesive clay soils without structural retaining support?",
+    "answer": "In stable cohesive clay soils, unsupported cut slopes should not exceed a 2:1 (horizontal to vertical) ratio, or 50% gradient, for long-term stability.",
+    "topic": "Earthworks & Drainage",
+    "id": "6b597025-b9cb-4644-8de3-2fcefcb7dec8",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the maximum stable fill slope ratio for compacted earth embankments in general landscape grading?",
+    "answer": "Compacted fill slopes should be constructed at a maximum gradient of 3:1 (horizontal to vertical) to ensure safe mechanical mowing and prevent surface erosion.",
+    "topic": "Earthworks & Drainage",
+    "id": "3b6d6b50-6213-48f4-b55c-e82033435408",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum longitudinal gradient required for unlined grass stormwater swales to prevent standing water and mosquito breeding?",
+    "answer": "Unlined grass swales require a minimum longitudinal gradient of 1.0% (1:100), with 1.5% to 2.0% preferred for positive drainage.",
+    "topic": "Earthworks & Drainage",
+    "id": "542de298-21ed-4709-a4e2-dea4a77e3513",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the maximum longitudinal gradient recommended for grass swales to prevent high-velocity soil erosion?",
+    "answer": "Grass swales should not exceed a longitudinal gradient of 4.0% to 5.0%; steeper slopes require check dams, riprap lining, or concrete steps to dissipate energy.",
+    "topic": "Earthworks & Drainage",
+    "id": "da7462d1-e865-4e53-baee-c76303608464",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What are the standard side slope ratios for grass bioswales and retention basins?",
+    "answer": "Bioswale and retention basin side slopes should be gently graded at 3:1 or 4:1 (horizontal to vertical) to ensure safety, ease of maintenance, and turf establishment.",
+    "topic": "Earthworks & Drainage",
+    "id": "f6fb82e5-1335-48cf-80a5-7e6007383c65",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard sizing rule for perforated underdrain pipes in French drain systems?",
+    "answer": "French drains typically utilize perforated PVC or corrugated HDPE pipes with a minimum diameter of 100 to 150 mm, encased in washed gravel and wrapped in non-woven geotextile fabric.",
+    "topic": "Earthworks & Drainage",
+    "id": "4296a21b-f5a3-4a57-ac57-0596fb9083f7",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the required compaction percentage (Proctor density) for subgrade soils beneath vehicular paving and structural plazas?",
+    "answer": "Subgrade soils beneath vehicular pavements must be compacted to a minimum of 95% to 98% Maximum Dry Density (Standard or Modified Proctor test), while landscape planting beds require only 80% to 85% to preserve root aeration.",
+    "topic": "Earthworks & Drainage",
+    "id": "169dc589-da61-4223-bead-f706810e8083",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum depth and sizing criteria for surface catch basins (drainage inlets) in paved pedestrian plazas?",
+    "answer": "Catch basins should be sized to drain specific catchment areas, typically spaced no further than 15 to 25 meters apart, with a minimum sump depth of 150 to 300 mm to trap sediment.",
+    "topic": "Earthworks & Drainage",
+    "id": "5f50010d-e78e-4e8d-9615-afe516f9183f",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum gradient required for underground gravity stormwater drainage pipes?",
+    "answer": "Underground gravity drainage pipes require a minimum self-cleansing slope of 0.5% (1:200) for 100mm to 150mm pipes, and 0.3% for larger diameters.",
+    "topic": "Earthworks & Drainage",
+    "id": "cd4a4844-0b2b-46dc-b8d9-86e8d20ce65d",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended sizing and aggregate grading for the stone reservoir layer in permeable interlocking concrete pavement (PICP) systems?",
+    "answer": "The aggregate reservoir layer typically consists of ASTM No. 2 open-graded crushed stone (38 to 63 mm stone) with 40% void space, wrapped in geotextile fabric.",
+    "topic": "Earthworks & Drainage",
+    "id": "d305f238-69dd-4b61-9bd1-67ba26074fca",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard side slope gradient for dry stone retaining walls or boulder stack walls without mortar?",
+    "answer": "Dry-stacked boulder and stone retaining walls should be built with a backward batter (slant) of 10% to 15% (approximately 6:1 vertical-to-horizontal) into the retained slope for stability.",
+    "topic": "Earthworks & Drainage",
+    "id": "94be52d6-64ef-4a5a-96f8-1cc81238d8f8",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum thickness requirement for the topsoil stripping layer prior to general site grading and excavation?",
+    "answer": "Topsoil should be stripped to its full natural depth, typically ranging from 150 to 300 mm, and stockpiled separately for reuse in softscape planting beds.",
+    "topic": "Earthworks & Drainage",
+    "id": "c474a125-b7bd-4b5b-807d-ac5c1571eb6c",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the maximum allowable ponding duration for stormwater bioretention basins and rain gardens after a storm event?",
+    "answer": "Stormwater ponded in a bioretention basin must completely drain down or infiltrate within 24 to 48 hours to prevent mosquito breeding and plant root rot.",
+    "topic": "Earthworks & Drainage",
+    "id": "9e40d6c3-c5be-496f-a473-4b3a470ef453",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard stone size and layer thickness for riprap erosion protection on steep drainage channel banks?",
+    "answer": "Riprap armor layers should be sized according to peak water velocity, typically consisting of well-graded stone (d50 = 150 to 300 mm) placed in a layer 300 to 450 mm thick over geotextile filter fabric.",
+    "topic": "Earthworks & Drainage",
+    "id": "62c63f33-48d4-4104-930c-81c43cb141e4",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the required depth of washed gravel backfill behind subsurface retaining wall drainage tiles (weep holes)?",
+    "answer": "A continuous vertical layer of washed gravel at least 300 mm wide wrapped in geotextile fabric must be placed behind retaining walls up to the weep hole level to relieve hydrostatic pressure.",
+    "topic": "Earthworks & Drainage",
+    "id": "63640de5-056b-4361-9766-f3b97bfba452",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard catch-basin spacing formula for parking lot surface drainage calculation?",
+    "answer": "Catch basins in parking lots are typically spaced to drain a maximum contributory drainage area of 400 to 500 square meters per inlet under standard rainfall intensities.",
+    "topic": "Earthworks & Drainage",
+    "id": "89773cee-0dc9-486b-94fd-2c864e7503b1",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard thickness of hot-mix asphalt (HMA) surface and binder courses for a pedestrian multi-use pathway?",
+    "answer": "A multi-use pedestrian and light maintenance asphalt path requires a 40 mm asphalt surface course (wearing course) over a 60 mm binder base course, resting on 150 to 200 mm of compacted aggregate base.",
+    "topic": "Hardscape & Materials",
+    "id": "8232cae0-17e4-4909-ade8-bca454071e5b",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard thickness and concrete strength for a reinforced concrete pedestrian plaza pavement?",
+    "answer": "A heavy-duty pedestrian plaza pavement requires 100 to 150 mm of cast-in-place concrete with a minimum compressive strength of 25 to 30 MPa (C25/30), reinforced with welded wire mesh or fiber.",
+    "topic": "Hardscape & Materials",
+    "id": "9a6913fa-3893-4fac-bdda-9c3bd16d9fb5",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard thickness of the crushed aggregate sub-base layer beneath rigid concrete or unit paver pedestrian pavements?",
+    "answer": "The aggregate sub-base layer beneath pedestrian pavements should be 150 to 200 mm thick, consisting of well-graded crushed stone compacted to 98% maximum dry density.",
+    "topic": "Hardscape & Materials",
+    "id": "861f4a25-cbfd-47c9-b1d5-70aff02ccc97",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the required bedding sand thickness for exterior concrete unit pavers or clay brick pavers?",
+    "answer": "Unit pavers require a screeded bedding sand layer of 25 to 30 mm thickness, composed of clean, sharp concrete sand (ASTM C33).",
+    "topic": "Hardscape & Materials",
+    "id": "4d31d58c-e8fc-4ff9-acac-74521a00b4a0",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard depth and concrete footing size for precast or cast-in-place concrete edge restraints supporting unit pavers?",
+    "answer": "Edge restraints require a concrete haunch measuring at least 150 mm in width and extending down 100 mm below the base course level to prevent paver spreading under lateral loads.",
+    "topic": "Hardscape & Materials",
+    "id": "fc512c1e-e02c-417c-a252-28a51ee4d951",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended joint width and joint filler material for interlocking concrete unit pavers?",
+    "answer": "Joint widths between pavers should be maintained at 2.0 to 3.0 mm and filled with polymeric jointing sand swept and compacted into joints.",
+    "topic": "Hardscape & Materials",
+    "id": "78cee618-b75b-473f-ba53-a35d0f18958d",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard depth-to-height ratio for gravity retaining walls constructed of concrete or masonry without soil anchors?",
+    "answer": "A gravity retaining wall requires a base width (depth) equal to 0.5 to 0.7 times the total height of the wall to resist overturning and sliding forces.",
+    "topic": "Hardscape & Materials",
+    "id": "171f113a-ae9a-47c1-a784-e6daa0b50c73",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard foundation embedment depth (frost depth protection) for outdoor masonry walls and structural footings in temperate climates?",
+    "answer": "Footings for masonry walls and structural hardscape elements must be embedded to a minimum depth of 450 to 900 mm below finished grade, depending on local frost line depths.",
+    "topic": "Hardscape & Materials",
+    "id": "50f958c4-f491-4028-97fe-46bfc0cc1dbb",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard spacing requirement for expansion and contraction control joints in large cast-in-place concrete paving slabs?",
+    "answer": "Control joints should be spaced at intervals equal to 24 to 30 times the slab thickness (typically 3.0 to 4.5 meters apart for 100 mm thick slabs) and cut to a depth of one-quarter the slab thickness.",
+    "topic": "Hardscape & Materials",
+    "id": "e9620ad1-a2c0-4db0-89f2-600d9d33230c",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard thickness and aggregate specification for decomposed granite (DG) or stabilized gravel pathways?",
+    "answer": "Stabilized decomposed granite pathways require a compacted thickness of 75 to 100 mm over 150 mm of crushed aggregate sub-base, mixed with an organic or resin stabilizer.",
+    "topic": "Hardscape & Materials",
+    "id": "294a84bb-4e91-4bac-87bb-bbe0f4eb6167",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended structural asphalt section for a vehicular access and parking drive serving passenger cars?",
+    "answer": "A vehicular asphalt pavement section requires 50 mm of asphalt surface course over 70 mm of binder course, sitting on 250 to 300 mm of compacted crushed stone base and sub-base.",
+    "topic": "Hardscape & Materials",
+    "id": "72283be5-d8b3-4192-9052-184da1db851c",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard dimension and profile for precast concrete road curbs and gutters (combination curb and gutter)?",
+    "answer": "Standard combination curbs are 450 to 600 mm in total width, featuring a 150 mm high vertical curb face and a 300 to 450 mm gutter pan sloping at 5% toward the drainage inlet.",
+    "topic": "Hardscape & Materials",
+    "id": "44856b3e-a7da-4d1f-844c-f1dc2374f47e",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard thickness and bedding specification for natural stone flagstone paving slabs in pedestrian gardens?",
+    "answer": "Natural stone flagstones should have a minimum thickness of 30 to 50 mm for mortar-set installations over a concrete slab, or 50 to 75 mm for dry-set installations over compacted aggregate bases.",
+    "topic": "Hardscape & Materials",
+    "id": "1e83b559-7e71-457c-a118-d3f9a9a775f9",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard height and footing requirement for decorative masonry garden seat walls?",
+    "answer": "Garden seat walls are typically constructed at a finished height of 450 to 500 mm and a width of 400 to 450 mm, resting on a reinforced concrete strip footing at least 300 mm deep.",
+    "topic": "Hardscape & Materials",
+    "id": "b499e0bd-a099-41c5-8a7d-ee3ad64ca1b0",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the required overlap width for geotextile stabilization fabric placed over soft subgrade soils?",
+    "answer": "Geotextile separation and stabilization fabrics must be overlapped by a minimum of 300 to 600 mm along all adjacent seams to maintain structural integrity during aggregate placement.",
+    "topic": "Hardscape & Materials",
+    "id": "caafa371-a94f-49d3-945b-5cb79994c3ac",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard dimension for modular timber decking boards used in boardwalks and outdoor terraces?",
+    "answer": "Exterior hardwood or composite decking boards should have a minimum thickness of 25 to 38 mm and a width of 90 to 140 mm, fastened to joists spaced at maximum 400 to 450 mm intervals.",
+    "topic": "Hardscape & Materials",
+    "id": "f8ecde26-05fc-4384-87b6-fc7f1fa70ff5",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum recommended soil volume required for a standard canopy street tree in an urban paved environment?",
+    "answer": "A medium-to-large canopy street tree requires a minimum uncompacted soil volume of 15 to 30 cubic meters (or roughly 0.06 cubic meters of soil per 1 square meter of projected canopy drip-line area).",
+    "topic": "Softscape & Planting",
+    "id": "7d0576e3-6fd8-46ed-8ded-ab860580635b",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What are the standard pit dimensions for planting a nursery-grown standard tree with a 50 mm caliper root ball?",
+    "answer": "The planting pit should be dug 2 to 3 times the width of the root ball (diameter of 1.5 to 1.8 meters) and equal in depth to the root ball, ensuring the root flare sits 25 to 50 mm above finished grade.",
+    "topic": "Softscape & Planting",
+    "id": "8ccffb93-135b-4ba0-97d7-78d15184afd9",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard depth of organic mulch (wood chips or bark) applied to landscape planting beds and tree rings?",
+    "answer": "Mulch should be applied at a uniform depth of 50 to 75 mm, keeping mulch pulled 50 to 100 mm away from direct contact with tree trunks to prevent collar rot and pest infestation.",
+    "topic": "Softscape & Planting",
+    "id": "6a6603a8-81fa-4420-b00d-a26e3e41b456",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard planting spacing (on-center distance) for multi-row deciduous or evergreen privacy hedges?",
+    "answer": "Hedge shrubs in formal layouts are typically spaced 600 to 900 mm apart on-center, depending on mature shrub width and species density requirements.",
+    "topic": "Softscape & Planting",
+    "id": "6e1ed237-3af6-4938-96a8-294189125f23",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum recommended topsoil depth for intensive rooftop gardens and green roofs supporting small shrubs and perennials?",
+    "answer": "Intensive green roofs require a specialized growing medium depth of 300 to 1000 mm or more, depending on plant selection and structural load capacities.",
+    "topic": "Softscape & Planting",
+    "id": "6d455bfa-6dec-4cd9-af6d-0b1d9a402308",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum recommended soil depth for extensive green roofs utilizing sedums and drought-tolerant groundcovers?",
+    "answer": "Extensive green roofs require a lightweight growing medium depth of 75 to 150 mm to support low-growing, drought-hardy sedums and succulents.",
+    "topic": "Softscape & Planting",
+    "id": "764b36eb-ef77-4f4c-9841-9ac0d3803a43",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard depth of topsoil required in general landscape planting beds for perennial flowers and shrubs?",
+    "answer": "Planting beds for shrubs and perennials require a minimum topsoil depth of 450 to 600 mm of fertile, well-drained loamy soil.",
+    "topic": "Softscape & Planting",
+    "id": "b9f2143b-c969-49db-898a-56a8796f89e9",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard depth of topsoil required to establish a healthy, durable turfgrass lawn in public parks?",
+    "answer": "Turfgrass lawns require a minimum topsoil depth of 150 to 300 mm over a properly ripped and de-compacted subgrade.",
+    "topic": "Softscape & Planting",
+    "id": "4be05cc2-ddcd-450b-ae4d-2f590e7f6f3f",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard installation depth and setback distance for linear root barrier panels adjacent to sidewalks and curbs?",
+    "answer": "Linear root barriers should be installed vertically to a depth of 600 to 900 mm, positioned at a minimum setback distance of 1.2 to 1.5 meters from adjacent pavement edges.",
+    "topic": "Softscape & Planting",
+    "id": "8c518c01-8038-46f7-b91e-dd4f8697cc98",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard height and spacing for tree staking and guy wires supporting newly planted 100 mm caliper trees in windy sites?",
+    "answer": "Trees should be supported using two or three low-profile stakes or subterranean root-ball anchors secured with wide, flexible webbing straps attached at the lower third to half of the trunk height.",
+    "topic": "Softscape & Planting",
+    "id": "0221c605-e846-43b5-ab5d-7e4a1d71dc7e",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended buffer clearance distance between large shade tree trunks and underground utility lines (water, sewer, gas)?",
+    "answer": "Large canopy trees should maintain a minimum horizontal setback of 1.5 to 3.0 meters from underground utility lines to prevent root intrusion and utility damage.",
+    "topic": "Softscape & Planting",
+    "id": "19cc4bff-b9fd-4eb1-8662-f6ba36652b24",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard grid spacing and volume requirement for structural soil cells (e.g., Silva Cells) beneath paved plazas supporting street trees?",
+    "answer": "Structural soil suspension cells are installed beneath pavements at a rate providing at least 0.5 to 0.75 cubic meters of uncompacted soil volume per 1 square meter of mature tree canopy area.",
+    "topic": "Softscape & Planting",
+    "id": "13d7122a-ebf7-4340-b201-8051237d83de",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard planting density (plants per square meter) for rapid groundcover establishment using containerized perennials?",
+    "answer": "Groundcover perennials in 100 mm pots are typically planted at a density of 6 to 9 plants per square meter (spaced 300 to 400 mm on-center) for quick bed coverage.",
+    "topic": "Softscape & Planting",
+    "id": "7bc2675e-1260-41f1-8649-4ce1782cbbb2",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended clearance zone between low-branching landscape shrubs and pedestrian pathway edges?",
+    "answer": "Shrubs planted adjacent to walkways should maintain a setback of at least 500 to 750 mm from the path edge to prevent mature growth from encroaching into the pedestrian right-of-way.",
+    "topic": "Softscape & Planting",
+    "id": "636ef840-f818-4152-9d42-970e87fac2d9",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard topsoil organic matter percentage recommended for healthy landscape planting beds?",
+    "answer": "Landscape topsoil should contain an organic matter content of 5% to 10% by dry weight, balanced with a sandy loam texture (approx. 50-60% sand, 20-30% silt, 10-20% clay).",
+    "topic": "Softscape & Planting",
+    "id": "7a56a54a-c262-4fcc-b875-81c6c37f4e6f",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard depth and width for a subsurface root trench barrier installed along a property line shared with neighboring gardens?",
+    "answer": "A root barrier trench should be excavated to a depth of 750 to 1000 mm and lined with high-density polyethylene (HDPE) root barrier sheets to prevent invasive runner roots from crossing boundaries.",
+    "topic": "Softscape & Planting",
+    "id": "760d4b0c-4a45-43cb-90f5-be8b279e24aa",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended water depth for a formal ornamental fountain basin in a public plaza to prevent accidental immersion while maintaining visual effect?",
+    "answer": "Maintain a maximum water depth of 300–400 mm in the basin. Use a false bottom or gravel layer if deeper structural depth is required, ensuring the free water surface remains under 400 mm for safety.",
+    "topic": "Water Features & Pools",
+    "id": "9dac4fc3-8738-4e4b-8ba4-73b34887b002",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What edge detail is required for a public reflecting pool to meet accessibility and fall-protection standards?",
+    "answer": "Provide a continuous 150–200 mm wide raised coping or tactile warning strip set 20–30 mm above finished water level, with a non-slip finish and a maximum vertical drop of 100 mm from adjacent paving.",
+    "topic": "Water Features & Pools",
+    "id": "b002217f-1d6d-4011-a43f-30e828091ab2",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What minimum clear internal dimensions are required for a pump and filtration room serving a medium public fountain?",
+    "answer": "Provide minimum internal clear dimensions of 2.40 m length × 1.80 m width × 2.20 m clear height, with a 900 mm wide access door opening outward and a floor drain with trap.",
+    "topic": "Water Features & Pools",
+    "id": "447b15cf-6a0e-4712-802e-2e529f88ed8f",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What circulation turnover rate is typically specified for a decorative public fountain to maintain water clarity?",
+    "answer": "Design for a complete water volume turnover every 2 to 4 hours, depending on organic loading and exposure. High-traffic or heavily planted settings require the shorter interval.",
+    "topic": "Water Features & Pools",
+    "id": "23e63b65-0b16-408b-9704-07e0c31393a9",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What slip-resistance value is required for pool surround paving and wet fountain edges in public landscape works?",
+    "answer": "Specify a pendulum test value (PTV) of ≥ 40 when wet, or R11/R12 rating according to DIN 51130. Surfaces must remain non-slip under continuous wetting.",
+    "topic": "Water Features & Pools",
+    "id": "d4cbe136-ce7a-4c85-b08f-0f5199fcfaed",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard seat height and depth for a freestanding public bench in a landscape setting?",
+    "answer": "Seat height 430–450 mm above finished grade; seat depth 400–450 mm. Provide a backrest height of 400–450 mm measured from the seat surface when a back is included.",
+    "topic": "Urban Furniture & Signage",
+    "id": "c007e0a5-0424-4086-b161-56004aa42cd5",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What clear width and mounting height are required for a wheelchair-accessible picnic table?",
+    "answer": "Provide a minimum clear knee space of 700 mm width × 480 mm depth × 700 mm height under the table top. Table top height shall be 750–800 mm above finished surface.",
+    "topic": "Urban Furniture & Signage",
+    "id": "ae0ad548-f976-42e2-9a2b-b9f4b593cbf6",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the typical height and spacing for fixed steel bollards protecting a pedestrian plaza from vehicle intrusion?",
+    "answer": "Bollard height 900–1100 mm above finished grade; centre-to-centre spacing 1200–1500 mm to prevent vehicle passage while allowing wheelchair and bicycle access.",
+    "topic": "Urban Furniture & Signage",
+    "id": "f6eef80f-4cd3-492a-8f3b-437b9e34cfda",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What capacity and mounting height are standard for a public litter bin in a high-use urban park?",
+    "answer": "Specify 80–120 litre capacity with a top opening at 900–1100 mm above grade. Provide a secure liner and weather-protected aperture to minimise rain ingress.",
+    "topic": "Urban Furniture & Signage",
+    "id": "f5d58855-f462-4807-bde5-74480c709f5c",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What maximum height and clear sight-line requirements apply to freestanding monument or wayfinding signs in a pedestrian zone?",
+    "answer": "Overall sign height shall not exceed 2.40 m. Maintain a clear pedestrian zone of 2.00 m minimum beneath any projecting element and ensure the primary message band lies between 1.00 m and 1.80 m above grade for readability.",
+    "topic": "Urban Furniture & Signage",
+    "id": "6e4d5214-fdcb-4cc3-82dd-3618eebbf13e",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What minimum clear width must be maintained beside a bench or litter bin along a primary pedestrian path?",
+    "answer": "Maintain a continuous clear path width of at least 1.50 m past any fixed furniture element. In high-volume corridors increase to 1.80–2.00 m.",
+    "topic": "Urban Furniture & Signage",
+    "id": "92120505-8505-4610-a7ed-9665bf2c81b3",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended mounting height for pedestrian-scale lighting poles in a residential streetscape?",
+    "answer": "Pole height 3.50–4.50 m above finished grade, with luminaire mounting height typically 3.00–4.00 m to achieve appropriate vertical illuminance without excessive glare.",
+    "topic": "Lighting & Electrical",
+    "id": "25912ab8-064b-4cb9-b5dd-ece7c8ffbb42",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What average maintained illuminance is required on primary pedestrian walkways in a public park according to common European and international practice?",
+    "answer": "Provide 10–20 lux average maintained illuminance on the walking surface, with a uniformity ratio (min/avg) of at least 0.25 and careful control of upward light.",
+    "topic": "Lighting & Electrical",
+    "id": "88db34b4-32a5-42aa-8064-b1881b93f83b",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What mounting height and spacing are typical for low bollard luminaires along a garden path?",
+    "answer": "Bollard height 600–900 mm; spacing 4–6 m centres depending on optic distribution and desired illuminance, ensuring continuous coverage without dark gaps.",
+    "topic": "Lighting & Electrical",
+    "id": "21b3a1cf-faa3-489a-bbd8-fe85b2d1621f",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What minimum cover depth is required for underground electrical conduits serving landscape lighting in a trafficked area?",
+    "answer": "Provide minimum 600 mm cover under pedestrian areas and 800–1000 mm cover under vehicular areas, measured from finished surface to the top of the conduit.",
+    "topic": "Lighting & Electrical",
+    "id": "7f990d84-f13c-4ed8-a20b-1c009ec94c95",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What dark-sky compliance criteria must exterior luminaires meet in a sensitive landscape setting?",
+    "answer": "Luminaires shall be full-cutoff (0 % uplight), with correlated colour temperature ≤ 3000 K and shielding that limits light trespass beyond the site boundary. Aim for a maximum upward light ratio of 0 %.",
+    "topic": "Lighting & Electrical",
+    "id": "b66e056f-88c5-4798-baf8-4445993785af",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What are the standard playing dimensions for a multi-use outdoor basketball court?",
+    "answer": "Playing area 28.00 m length × 15.00 m width. Provide a minimum 2.00 m clear safety zone on all sides free of fixed obstacles.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "d6e34852-eeee-4b4f-9ca5-007850d8fda6",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What are the official dimensions of a full-size association football (soccer) pitch for senior play?",
+    "answer": "Length 100–110 m; width 64–75 m. Goal size 7.32 m wide × 2.44 m high. Provide run-off areas of at least 3.00 m beyond the touchlines and goal lines.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "785fa871-306b-49b8-952a-ffa215f6af0c",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What minimum fall-zone (safety zone) radius is required around a swing set for children aged 3–12 years?",
+    "answer": "Provide a clear fall zone extending 1.80 m in all directions from the extreme extent of the swing arc, measured from the outermost seat position. Surface impact attenuation must meet critical fall height requirements.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "794f60a8-53d8-419f-87de-666c9b66cf79",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the required clear spacing between adjacent swing seats and from seats to supporting frames?",
+    "answer": "Minimum 600 mm clear between adjacent swing seats and minimum 750 mm clear from the side of each seat to the nearest support post or frame member.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "de817a7d-65f8-40a7-9efd-9f8e30b362d1",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard height of a tennis court net at the centre and at the posts?",
+    "answer": "Net height 0.914 m at the centre and 1.07 m at the posts. Court playing dimensions 23.77 m × 10.97 m for doubles.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "26f8ca35-3dd8-48b6-9efc-d5cdef42bb9c",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What impact-attenuating surface depth is typically required under playground equipment with a critical fall height of 2.00 m?",
+    "answer": "For loose-fill materials such as wood chips or sand, provide a minimum uncompacted depth of 300 mm. For unitary rubber surfaces, thickness is determined by certified critical fall height rating, commonly 40–80 mm.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "19398cf8-7b90-4674-927d-45479eabd6bb",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What mainline pipe diameter is commonly specified for a medium-sized automatic irrigation system serving a public park?",
+    "answer": "Mainline diameters typically range from 63 mm to 110 mm PE or PVC, selected to keep flow velocity between 0.5 and 1.5 m/s at peak demand.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "760c1b67-ee91-4aa6-b6e3-354d46c361c2",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What typical operating pressure and flow rate range apply to a standard pop-up turf rotor sprinkler?",
+    "answer": "Operating pressure 2.5–4.0 bar; flow rates commonly 0.3–3.0 m³/h depending on nozzle and arc setting. Maintain precipitation rates matched to soil infiltration capacity.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "1b69cbf2-ee85-4149-9429-94a8df2ee2ef",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What centre-to-centre spacing is recommended for rotary sprinklers on a rectangular turf area to achieve head-to-head coverage?",
+    "answer": "Space sprinklers at 50–60 % of the listed radius for triangular patterns or at the full listed radius for square patterns, ensuring complete overlap under design wind conditions.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "bf10f2f3-7119-474d-b0a9-f38750138d24",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What burial depth is required for drip irrigation laterals in a planted landscape bed?",
+    "answer": "Install drip laterals 50–100 mm below finished grade in planting beds, or deeper (150–200 mm) under turf when subsurface drip is used, to protect tubing from mechanical damage and UV exposure.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "9c1046b5-925a-42e5-b3e2-96240226ca05",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What minimum internal clear dimensions and cover depth apply to an irrigation valve box housing two solenoid valves?",
+    "answer": "Use a rectangular valve box of approximately 300 × 450 mm internal clear opening with a minimum 100–150 mm of soil cover over the box lid in non-trafficked areas; increase cover and use traffic-rated boxes under paving.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "cf216018-894d-4974-96a3-2060d5347dd3",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended post size and embedment depth for a freestanding timber pergola supporting a light climbing frame?",
+    "answer": "Use minimum 150 × 150 mm treated timber posts, embedded 600–800 mm into concrete footings or to frost depth, whichever is greater, with a clear height of 2.40–2.70 m under the beams.",
+    "topic": "Construction Details",
+    "id": "2e902970-90fa-4599-b96e-57fc52b194b3",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What standard height and post spacing are used for a solid timber privacy fence along a residential boundary?",
+    "answer": "Fence height 1.80–2.00 m above finished grade. Space posts at 2.00–2.40 m centres, set in concrete footings extending below frost line.",
+    "topic": "Construction Details",
+    "id": "fc193cc3-2ba8-4d5a-befb-05b3203ea256",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What clear opening width is required for a single-leaf pedestrian gate in a public landscape path?",
+    "answer": "Provide a minimum clear opening of 900 mm; preferably 1000–1100 mm to accommodate wheelchairs and maintenance equipment. Gate must open fully clear of the path.",
+    "topic": "Construction Details",
+    "id": "9cf74269-54cd-4e83-995b-9943bab943ff",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What are the dimensional requirements for outdoor landscape stairs serving public access?",
+    "answer": "Riser height 140–170 mm; tread depth (going) 280–350 mm. Maintain consistent riser and tread dimensions throughout the flight. Provide handrails on both sides when the flight has more than three risers.",
+    "topic": "Construction Details",
+    "id": "8323c2bf-8593-4027-9337-613367efe987",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What minimum thickness and reinforcement are specified for a concrete paving slab supporting light pedestrian and occasional maintenance vehicle loads?",
+    "answer": "Provide 150 mm thick concrete slab on compacted sub-base, reinforced with A142 mesh (or equivalent) placed at mid-depth, with control joints at maximum 4.50–6.00 m centres.",
+    "topic": "Construction Details",
+    "id": "acf18717-4d12-4925-8d7a-692c139517d1",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What joist size and spacing are typically used for a timber deck supporting residential pedestrian loads?",
+    "answer": "Use 50 × 150 mm or 50 × 200 mm treated softwood joists at 400–600 mm centres, spanning according to species and grade tables, with decking boards fixed with 5–8 mm gaps for drainage.",
+    "topic": "Construction Details",
+    "id": "65a28b9b-4998-4507-a0d3-db90aa7b621f",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What freeboard and overflow capacity should be provided in a formal fountain basin to prevent flooding of adjacent paving?",
+    "answer": "Design freeboard of 50–100 mm above normal operating water level and size the overflow to handle the full pump discharge rate plus rainfall without raising water above the coping level.",
+    "topic": "Water Features & Pools",
+    "id": "d9da9977-5d3a-429f-a01a-169cc46d584e",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What material and finish are preferred for the wetted surfaces of a public interactive water feature to minimise algal growth and facilitate cleaning?",
+    "answer": "Use dense, non-porous materials such as polished granite, glazed ceramic, or high-quality stainless steel with smooth surfaces. Avoid porous stone or rough finishes that trap organic matter.",
+    "topic": "Water Features & Pools",
+    "id": "9d4b4b81-2e7b-4d51-8d4e-777866964714",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended maximum height of a seat wall in a public landscape that can also serve as informal seating?",
+    "answer": "Seat-wall height 400–450 mm above adjacent paving. Width of seating surface 350–450 mm. Provide a slight outward slope (1–2 %) for drainage.",
+    "topic": "Urban Furniture & Signage",
+    "id": "633d8df7-f28e-4d74-8e8f-b9a58a26e40c",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What clear height is required under a pedestrian bridge or elevated walkway in a landscape setting?",
+    "answer": "Minimum clear height 2.40 m for pedestrian-only routes; increase to 2.70–3.00 m where maintenance vehicles or cyclists may pass beneath.",
+    "topic": "Construction Details",
+    "id": "f2e2e12e-9bed-4097-912b-45738c5b6c42",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What illuminance level is typically specified for outdoor sports courts used for evening recreational play?",
+    "answer": "Provide 100–200 lux average maintained illuminance on the playing surface for recreational basketball or tennis, with uniformity (min/avg) ≥ 0.5 and careful glare control for players.",
+    "topic": "Lighting & Electrical",
+    "id": "7e1fc035-7afd-4c1d-9b93-74699ae9e702",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard diameter and wall thickness for a galvanised steel bollard intended for light vehicle protection?",
+    "answer": "Commonly 114 mm or 168 mm outside diameter with 5–8 mm wall thickness, filled with concrete and set in a foundation of minimum 400 × 400 × 600 mm depth.",
+    "topic": "Urban Furniture & Signage",
+    "id": "d20eea5d-b27c-4a11-b6fd-0ec00c43e1e1",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What maximum longitudinal gradient is acceptable for an accessible pedestrian path in landscape works?",
+    "answer": "Maximum running slope 1:20 (5 %). Where steeper gradients are unavoidable, provide intermediate landings every 10 m of rise and ensure cross-fall does not exceed 1:50 (2 %).",
+    "topic": "Construction Details",
+    "id": "d1700e27-f832-4554-a702-b4ac896c2dcb",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What pipe material and pressure rating are preferred for buried irrigation mainlines in public landscapes?",
+    "answer": "Use polyethylene (PE100) or PVC-U pipe with a minimum pressure rating of PN10 (10 bar) for mainlines, with solvent-weld or electrofusion joints as appropriate to the material.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "676acde2-df17-427f-a324-70a1e13c1e12",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the typical nozzle precipitation rate range for matched-precipitation-rate spray heads used in small turf areas?",
+    "answer": "Matched precipitation rates typically fall between 30 and 50 mm/h. Select nozzles so that all heads in a zone deliver the same precipitation rate regardless of arc.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "f37c0959-8747-4c37-bae7-412605a44f72",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What safety surface and fall-height rating are required under a climbing frame with a maximum fall height of 2.50 m?",
+    "answer": "Provide an impact-attenuating surface certified for a critical fall height of at least 2.50 m. Loose-fill depth shall be a minimum of 300 mm after settlement; unitary surfaces must carry the corresponding HIC rating.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "12f6c6d2-735f-487d-99de-e5b031a7176f",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended clear width of a maintenance access path through dense planting to reach an irrigation valve or lighting control cabinet?",
+    "answer": "Provide a minimum clear width of 800–900 mm of firm, stable surface, free of low branches and obstacles, allowing a technician to reach equipment without damaging planting.",
+    "topic": "Construction Details",
+    "id": "28feb1bf-3d7c-4f85-8761-08737a3fe629",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard height of a basketball backboard and the diameter of the rim above the playing surface?",
+    "answer": "Rim height 3.05 m above the finished court surface. Backboard size typically 1.80 m wide × 1.05 m high for outdoor recreational courts.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "1d47b6d6-b932-4aac-a742-06c907d74669",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What trench depth and bedding are required for a 90 mm irrigation mainline under a pedestrian paved area?",
+    "answer": "Excavate to provide minimum 600 mm cover over the pipe. Place the pipe on 100 mm of sand or fine gravel bedding and surround with the same material before backfilling.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "8aaba3e8-a33e-4282-a320-a0b61bf42190",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the preferred edge detail for a raised timber deck adjoining a lawn or planting bed?",
+    "answer": "Provide a continuous fascia board or edge beam that conceals the joist ends, with a 10–20 mm drip gap between decking and fascia. Finish grade should be 50–100 mm below the deck surface to allow drainage and prevent rot.",
+    "topic": "Construction Details",
+    "id": "84417dd4-375a-4464-9b04-036484db0602",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What minimum illuminance is required at the face of a primary outdoor wayfinding sign for night-time legibility?",
+    "answer": "Provide 50–100 lux vertical illuminance on the sign face, with careful control of glare to approaching pedestrians and avoidance of upward light spill.",
+    "topic": "Lighting & Electrical",
+    "id": "5e05fffe-e244-414b-913c-3a2931401b61",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the typical spacing of expansion joints in a large concrete plaza pavement?",
+    "answer": "Space expansion joints at 20–30 m centres in both directions, with intermediate contraction joints at 4–6 m centres. Joint width and sealant shall accommodate expected thermal movement.",
+    "topic": "Construction Details",
+    "id": "8a28f78f-ad15-4515-ae7d-326459e55b43",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What clear opening and threshold detail are required for an accessible gate into a playground enclosure?",
+    "answer": "Minimum clear opening 1000 mm. Threshold shall be flush or with a maximum 10 mm upstand, and the gate must be operable with a force not exceeding 20 N and self-closing without slamming.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "9f917b76-2e7f-4cac-883a-ab9872b370e6",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended maximum height of a free-standing monument or sculptural plinth in a pedestrian plaza to maintain visual connection?",
+    "answer": "Keep the top of the plinth or base no higher than 1.20–1.50 m above surrounding grade so that the artwork remains within normal eye-level viewing range for most adults and children.",
+    "topic": "Urban Furniture & Signage",
+    "id": "9268e030-7460-4818-8b12-5245eecca470",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What pump chamber volume is advisable relative to the fountain display volume to ensure stable operation and reduce short-cycling?",
+    "answer": "Size the pump sump or wet well to hold at least 1.5 to 2 times the volume of water in the display feature at operating level, providing thermal mass and reducing frequent pump starts.",
+    "topic": "Water Features & Pools",
+    "id": "1f64a2bd-cf24-44b2-b406-efa163d24e22",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard height of a chain-link sports fence around a tennis court?",
+    "answer": "Fence height 3.00–3.60 m on the ends and 2.70–3.00 m along the sides. Provide a top rail and bottom tension wire, with posts set at maximum 3.00 m centres.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "98736313-c3a3-447e-8acd-411ae4497c6f",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What drip emitter flow rate and spacing are commonly used for individual shrubs in a landscape irrigation system?",
+    "answer": "Use 2–4 litre/hour pressure-compensating emitters, typically two emitters per shrub placed on opposite sides of the root ball, spaced 300–400 mm from the stem.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "3b9be55b-a9b3-4767-94f0-792020ac2d79",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum thickness of a reinforced concrete retaining wall stem for a wall 1.50 m high retaining granular backfill?",
+    "answer": "Stem thickness typically starts at 200–250 mm at the top and increases toward the base according to structural design; provide a minimum 300 mm thick footing extending both sides of the stem.",
+    "topic": "Construction Details",
+    "id": "976a9692-81ab-4b24-969a-82f86b999f29",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What colour temperature and CRI are preferred for landscape lighting of planting and architecture in a residential or park setting?",
+    "answer": "Specify 2700–3000 K warm-white sources with a colour rendering index (CRI) of at least 80, preferably 90+, to render foliage and materials naturally while remaining compatible with dark-sky goals.",
+    "topic": "Lighting & Electrical",
+    "id": "4c729a1f-8344-4e42-8149-9a570cf70eae",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the required clear height under the crossbar of a goal for five-a-side or mini-soccer?",
+    "answer": "Crossbar height 2.00 m above the playing surface for standard mini-soccer goals; width of goal opening typically 3.00–5.00 m depending on age group and governing body rules.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "0d3f4cf5-5bcd-42a1-82c9-fb89c5d1a567",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What backflow prevention device is mandatory on a public landscape irrigation system connected to a potable water supply?",
+    "answer": "Install a reduced-pressure-zone (RPZ) backflow preventer or equivalent air-gap device, located above grade in an accessible, drained enclosure and tested annually.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "257d02f3-0c8e-40a6-9170-b6089aa76c35",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the typical cross-fall provided on a pedestrian paved path for surface drainage?",
+    "answer": "Provide a cross-fall of 1–2 % (1:100 to 1:50) toward the adjacent drainage channel or permeable edge. Avoid falls steeper than 2.5 % that could affect accessibility.",
+    "topic": "Construction Details",
+    "id": "24de8ee2-c1bf-403d-8912-eeb710234401",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What mounting height is recommended for wall-mounted luminaires illuminating a building façade or courtyard from the ground?",
+    "answer": "Mount luminaires between 2.00 m and 3.50 m above finished grade, carefully aimed to wash the surface without producing excessive glare or light trespass beyond the property.",
+    "topic": "Lighting & Electrical",
+    "id": "589c5b6d-ea60-4632-be08-a66984a745c5",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum clear distance from the edge of a playground safety surface to any surrounding fence or fixed obstacle?",
+    "answer": "Maintain a minimum of 1.80 m clear from the perimeter of the impact-attenuating surface to any fence, wall or other fixed object that could present a secondary impact hazard.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "a3996593-660d-4539-926e-63b1ae88f05f",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What valve box size is appropriate for a single irrigation control valve and quick-coupler combination?",
+    "answer": "A 250–300 mm diameter round or 300 × 300 mm square valve box provides adequate working space. Set the box so the lid is flush with or slightly above finished grade in planting areas.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "682f94c9-f30c-45f0-bcef-eaf5a91c2b6f",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended height of a handrail on outdoor landscape stairs and ramps?",
+    "answer": "Handrail height 900–1000 mm measured vertically from the nosing of the tread or from the ramp surface to the top of the gripping surface. Provide continuous gripping surface of 40–50 mm diameter.",
+    "topic": "Construction Details",
+    "id": "028dbe11-1875-456b-a6c7-8b674c1891de",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the typical diameter and spacing of timber posts supporting a simple horizontal pergola beam structure?",
+    "answer": "Posts 120–150 mm square or diameter, spaced 2.40–3.60 m centres depending on beam section and load. Embed posts minimum 600 mm or to frost depth in concrete footings.",
+    "topic": "Construction Details",
+    "id": "434dd3b3-91ec-4220-ab35-49d3a661fc4f",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What water depth is appropriate for a shallow interactive splash pad or wet-play area intended for young children?",
+    "answer": "Maximum standing water depth shall not exceed 100–150 mm at any point. All spray features must be designed so that water drains rapidly when the system is off.",
+    "topic": "Water Features & Pools",
+    "id": "cfea84b2-51b8-417a-b267-a6af8b3cb947",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard height of a litter bin aperture above finished grade for ease of use by both adults and children?",
+    "answer": "Position the centre of the aperture between 900 mm and 1100 mm above finished surface. Provide a secondary lower aperture or side opening where specifically required for children.",
+    "topic": "Urban Furniture & Signage",
+    "id": "2fb39fd0-5f22-49b3-acbc-c0da1e5e6ead",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What minimum cover is required over irrigation lateral pipes under a grassed area subject to occasional pedestrian traffic?",
+    "answer": "Provide minimum 300–400 mm of cover over laterals in turf areas. Increase to 450–600 mm where light vehicular traffic may occur.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "9f43b2aa-e397-4c2b-808c-e4af82dec58d",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended maximum height of a solid screen wall or fence adjacent to a public footpath to avoid creating an oppressive corridor effect?",
+    "answer": "Limit solid screening to 1.50–1.80 m in height where the path is narrow. Above this height introduce transparency, planting or setbacks to maintain a sense of openness and safety.",
+    "topic": "Urban Furniture & Signage",
+    "id": "9f72e655-9d8d-44a5-9544-43d5fa05c8e1",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What illuminance uniformity ratio is targeted for pedestrian pathways lit by bollard or post-top luminaires?",
+    "answer": "Aim for a minimum-to-average uniformity ratio of 0.25 or better, and a minimum-to-maximum ratio of approximately 0.1, to avoid dark patches between luminaires.",
+    "topic": "Lighting & Electrical",
+    "id": "db4fea63-a9d9-4b1d-afdf-54fed8319353",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What are the playing dimensions of a standard outdoor volleyball court?",
+    "answer": "Court 18.00 m long × 9.00 m wide. Net height 2.43 m for men and 2.24 m for women at the centre. Provide free zone of at least 3.00 m beyond the sidelines and 5.00 m beyond the end lines for recreational play.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "549d81eb-fb01-4566-879c-b77382ba7214",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What concrete strength class is commonly specified for external paving slabs and footings in landscape works?",
+    "answer": "Specify C25/30 or C30/37 concrete for most external slabs and foundations, with appropriate air-entrainment or admixtures for freeze–thaw resistance where climate requires.",
+    "topic": "Construction Details",
+    "id": "bb855d1d-27bf-458b-81fe-e40d672277fa",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the typical operating pressure range for a drip irrigation zone serving mixed shrub and groundcover planting?",
+    "answer": "Regulate zone pressure to 1.0–2.0 bar at the emitters. Higher pressures require pressure-compensating emitters or additional regulation to prevent emitter blow-out and uneven distribution.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "301b3f2e-5b4b-4640-a5b6-3b9cbb48b9be",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What clear width is required for a double-leaf service gate providing maintenance vehicle access into a park?",
+    "answer": "Provide a minimum clear opening of 3.00–3.50 m between gate posts. Gates should open fully clear of the access route and be capable of being secured in the open position.",
+    "topic": "Construction Details",
+    "id": "9871c781-ae2a-4ad5-8e92-56453a0b7ef5",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended height of a tactile warning strip or blister paving at the edge of a flush pedestrian crossing or pool edge?",
+    "answer": "Install tactile paving in a band 800–1200 mm wide, with the surface of the blister profile set flush with or no more than 6 mm above the adjacent paving.",
+    "topic": "Water Features & Pools",
+    "id": "f37bbce6-bba7-4319-9d82-2388ad0a8e92",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What pole height and outreach are typical for a single-arm street lighting column serving a residential access road with footways?",
+    "answer": "Column height 6.00–8.00 m with outreach arm 0.5–1.5 m, positioned to achieve the required road and footway illuminance while minimising light spill into adjacent properties.",
+    "topic": "Lighting & Electrical",
+    "id": "3dc4f8b0-c71d-4627-bb33-eb4b61d98c43",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum thickness of a timber deck board for outdoor residential use spanning 400 mm joist centres?",
+    "answer": "Use minimum 28–32 mm thick deck boards (finished thickness) for softwood, or 22–25 mm for denser hardwoods, fixed with a 5–8 mm gap between boards for drainage and expansion.",
+    "topic": "Construction Details",
+    "id": "ab62ee68-d5f4-47c8-893c-e918b9f8888a",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What safety zone is required in front of and behind a slide bed for children?",
+    "answer": "Provide a clear area extending at least 2.00 m beyond the end of the slide chute and 1.00 m to each side of the chute, free of obstacles and surfaced with impact-attenuating material rated for the fall height.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "0379b5f1-cb5d-488f-8628-4dda259581d1",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the preferred location and height of an irrigation controller in a public landscape setting?",
+    "answer": "Mount the controller in a weatherproof, lockable enclosure at 1.40–1.60 m above finished grade for ease of reading and programming, preferably in a secure plant room or screened service area.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "4c16e753-658f-4103-8500-f87d3eb2e23c",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What maximum gap is permitted under a pedestrian gate or fence panel to prevent trapping hazards for children?",
+    "answer": "The clear gap between the bottom of the gate or fence and finished surface shall not exceed 100 mm. Larger gaps must be closed with additional rails or mesh.",
+    "topic": "Urban Furniture & Signage",
+    "id": "6ae1ebc6-234b-4280-8689-01d17cd7c3a2",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard height of a football goal crossbar for senior eleven-a-side play?",
+    "answer": "Crossbar height 2.44 m above the centre of the goal line. Goal opening width 7.32 m between the inside faces of the posts.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "1a119ff4-921d-4a0e-9b0a-0d9c2b3e700e",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What bedding and jointing method is recommended for large-format external stone paving subject to freeze–thaw cycles?",
+    "answer": "Lay slabs on a full mortar bed or permeable bound base with open or sealed joints according to the drainage strategy. Provide movement joints at structural interfaces and at maximum 6–8 m centres.",
+    "topic": "Construction Details",
+    "id": "09e5e696-9182-47b0-9bfd-fa718392d577",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What upward light ratio (ULR) limit is applied to luminaires in a dark-sky compliant landscape scheme?",
+    "answer": "ULR shall be 0 % for all luminaires. Any incidental upward light from reflected surfaces should be minimised by careful aiming and surface reflectance selection.",
+    "topic": "Lighting & Electrical",
+    "id": "66acb195-0dd3-42b4-8fe5-c5dda44cd933",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the typical flow velocity limit used when sizing irrigation mainline pipes to avoid excessive friction loss and water hammer?",
+    "answer": "Keep design velocity between 0.5 m/s and 1.5 m/s. Velocities above 1.8 m/s are generally avoided except in short, carefully designed sections.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "8d0e26e7-182a-484e-baf2-e2cf502da8d2",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What clear height is required beneath the lowest structural member of a pergola or shade structure over a pedestrian seating area?",
+    "answer": "Provide minimum 2.20 m clear height under beams or rafters in seating areas; 2.40 m is preferred where the space may also serve as a circulation route.",
+    "topic": "Construction Details",
+    "id": "094cef3a-9c73-4988-8205-3f50d5d6d098",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended diameter of a round picnic table for seating six to eight people in a public park?",
+    "answer": "Table diameter 1.50–1.80 m provides comfortable seating for six to eight adults with associated bench seating or individual seats arranged around the perimeter.",
+    "topic": "Urban Furniture & Signage",
+    "id": "29db634f-e199-4427-9451-80ae7862fe85",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What fall height and corresponding safety surface are required under a rotating play element such as a roundabout?",
+    "answer": "Determine the maximum free height of fall from the standing or seating surface. Provide impact-attenuating surfacing certified for that height, extending a minimum of 1.50–1.80 m beyond the perimeter of the moving equipment.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "7f92ecec-74d2-40a2-848e-7485f68f9120",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the minimum internal diameter of a drainage outlet from a fountain basin or reflecting pool?",
+    "answer": "Provide a minimum 50–75 mm diameter outlet, protected by a grated cover that prevents debris entry while allowing free discharge of the full design overflow rate.",
+    "topic": "Water Features & Pools",
+    "id": "503bfd18-6088-4a99-b0ca-745b7d1556f8",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What mounting height range is used for path lighting bollards to achieve both functional illumination and visual comfort?",
+    "answer": "Mount bollard luminaires so that the light source or optic is between 600 mm and 1000 mm above finished grade. Higher units increase glare risk; lower units reduce coverage.",
+    "topic": "Lighting & Electrical",
+    "id": "4ba5115e-ad1f-4e65-9e0f-acb221bcabc9",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What pressure rating and material are preferred for irrigation lateral pipes serving spray heads?",
+    "answer": "Use PE or PVC laterals rated PN6 to PN10, typically 25–50 mm diameter, sized so that friction loss within the lateral remains within acceptable limits for uniform nozzle performance.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "65acf17a-4fcc-461b-9248-f764b4c8bf10",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the required clear width of an accessible route through a playground or park for wheelchair users?",
+    "answer": "Maintain a continuous clear width of at least 1.50 m; 1.80 m is preferred on primary routes. Passing places of 1.80 m width should be provided at intervals not exceeding 50 m on narrower paths.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "ab47cc24-4435-4e6f-9b31-64f0335f93aa",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the typical thickness of a concrete footing for a lighting column 6–8 m high in firm ground?",
+    "answer": "Provide a concrete foundation approximately 600–800 mm square or diameter and 800–1200 mm deep, designed for the specific column wind load and soil bearing capacity.",
+    "topic": "Lighting & Electrical",
+    "id": "0c207910-091b-4298-a19f-064973e085f3",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What edge restraint is required for unbound gravel or self-binding gravel paths in landscape works?",
+    "answer": "Install a continuous rigid edge restraint of timber, steel, concrete or stone, set flush with or slightly above the path surface, to prevent lateral migration of the gravel under use and weather.",
+    "topic": "Construction Details",
+    "id": "6f055e5a-b57b-4b3c-a2ba-12a220b33bda",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended maximum water depth in a formal canal or rill that is accessible to the public without barriers?",
+    "answer": "Limit accessible water depth to 150–300 mm. Deeper channels must be protected by barriers, planting, or level changes that prevent easy entry.",
+    "topic": "Water Features & Pools",
+    "id": "9846f09a-46ff-48a8-b356-bcf08a9fc672",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the standard height of a basketball ring above the playing surface for junior or mini-basketball?",
+    "answer": "For mini-basketball (younger children) the ring is set at 2.60 m; intermediate heights of 2.75 m or 2.90 m are used for progressive age groups before reaching the senior height of 3.05 m.",
+    "topic": "Sports, Playgrounds & Recreation",
+    "id": "61ef7f08-75ae-4a4d-8db6-d1870fd0558d",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What clear space is required in front of an irrigation controller or electrical cabinet for safe maintenance access?",
+    "answer": "Provide a minimum clear working space of 900 mm depth in front of the enclosure and 600 mm to either side, free of planting or fixed obstacles.",
+    "topic": "Irrigation & Hydraulics",
+    "id": "901c5cf7-16b1-46f3-a7e2-cb8f2683af25",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the preferred joint width between large-format external paving slabs to accommodate thermal movement and laying tolerances?",
+    "answer": "Joint widths typically range from 6 mm to 10 mm for precision-cut stone or concrete flags. Wider joints (10–15 mm) may be used with permeable jointing materials.",
+    "topic": "Construction Details",
+    "id": "07632193-c034-4088-b858-edeef79db72c",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the maximum permitted height of a free-standing sign or information board in a pedestrian zone without requiring structural calculation for wind load beyond simple design?",
+    "answer": "Signs not exceeding 2.40 m overall height and of modest sail area can often be designed with standard foundation details; taller or larger signs require specific wind-load structural design.",
+    "topic": "Urban Furniture & Signage",
+    "id": "b304cbc0-fa7e-4d1c-b2f5-275d7d33b0b0",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What is the recommended spacing of expansion joints in a long linear concrete drainage channel or kerb?",
+    "answer": "Provide expansion joints at maximum 10–12 m centres in continuous concrete channels, with intermediate contraction joints at 3–4 m centres, sealed with flexible jointing compound.",
+    "topic": "Construction Details",
+    "id": "5cd7835e-ddd6-4313-bb04-592c9d8cd060",
+    "source_type": "ai_derived"
+  },
+  {
+    "question": "What slip-resistance classification is required for wet-area paving around a public swimming pool or interactive water feature?",
+    "answer": "Specify a minimum pendulum test value of 40 (wet) or R11/R12 rating. Surfaces must retain this performance after prolonged exposure to water and cleaning regimes.",
+    "topic": "Water Features & Pools",
+    "id": "c18895ed-08dd-4bb3-bb10-302cd8c51229",
+    "source_type": "ai_derived"
+  }
+]
