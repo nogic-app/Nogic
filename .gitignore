@@ -121,3 +121,7 @@ backend/*.db.before-*
 # Raw planning artifacts (never published; ADR-153 section 7 publishes decision docs only)
 docs/planning/**/learned-qa-*.json
 docs/planning/**/eval-history/
+
+# Tauri signing keys (never commit)
+**/.tauri/
+*.key
