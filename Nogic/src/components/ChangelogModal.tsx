@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { Button } from "./ui/button.tsx";
 import { useTranslation } from "react-i18next";
 
-export const CURRENT_APP_VERSION = "1.3.0";
+export const CURRENT_APP_VERSION = "1.3.1";
 
 interface ChangelogModalProps {
   open: boolean;
@@ -33,7 +33,7 @@ export function ChangelogModal({ open, onClose }: ChangelogModalProps) {
       >
         <div className="flex items-center justify-between">
           <h2 id="changelog-title" className="text-title font-medium text-[var(--text-primary)]">
-            What's New in v1.3.0
+            What's New in v1.3.1
           </h2>
           <button type="button" aria-label="Close" onClick={onClose} className="sidebar-icon-button rounded-md p-1">
             <X size={18} aria-hidden="true" />

@@ -52,7 +52,7 @@ const DOCUMENT_TITLE_KEYS: Record<string, string> = {
 
 export function SettingsAbout({ onOpenChangelog }: { onOpenChangelog?: () => void }) {
   const { t } = useTranslation();
-  const [appVersion, setAppVersion] = useState("1.2.0");
+  const [appVersion, setAppVersion] = useState("1.3.1");
   const [activeDocPath, setActiveDocPath] = useState<string | null>(null);
   const [linkError, setLinkError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
